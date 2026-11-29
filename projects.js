@@ -3,7 +3,7 @@
 //  नया project जोड़ना आसान है: नीचे list में एक नया block
 //  copy करके नाम, details, tags, रंग और links बदल दो।
 //  category के options: 'android-apps', 'android-games',
-//                       'web-games', 'web-apps'
+//                       'web-games', 'web-apps', 'study-notes'
 //  हर card को अपना अलग रंग color / color2 से मिलता है।
 // ============================================================
 
@@ -43,6 +43,18 @@ const PROJECTS = [
     color2: "#06b6d4",
     open: "apps/computer-pathshala.html",
     download: "apps/computer-pathshala.html"
+  },
+  {
+    id: "bstc-2027-notes",
+    category: "study-notes",
+    icon: "📚",
+    name: "राजस्थान BSTC 2027 — विस्तृत स्टडी नोट्स",
+    desc: "Pre D.El.Ed 2027 की पूरी तैयारी हिंदी में — मानसिक योग्यता, राजस्थान GK, शिक्षण अभिक्षमता, English, हिंदी और संस्कृत। हल सहित उदाहरण, तथ्य-तालिकाएँ, 60 अभ्यास प्रश्न, 90-दिन की योजना और Revision checklist। 2027 की अधिसूचना अभी जारी नहीं हुई है — नोट्स आधिकारिक 2026 सिलेबस पर आधारित हैं।",
+    tags: ["BSTC", "Pre D.El.Ed", "Hindi", "Study Notes", "Rajasthan"],
+    color: "#4f46e5",
+    color2: "#1e1b4b",
+    open: "apps/bstc-2027.html",
+    download: "apps/bstc-2027.html"
   },
   {
     id: "water-supply-demo",
