@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wallpapers — SP Launcher</title>
+<meta name="description" content="SP Launcher ke liye free HD wallpapers — download karein aur apne phone par lagayein.">
+<style>
+  :root {
+    --bg: #121212;
+    --surface: #1e1e1e;
+    --surface-2: #2a2a2a;
+    --text: #f5f5f5;
+    --muted: #b0b0b0;
+    --accent: #ff9800;
+    --accent-2: #ffb74d;
+    --border: #333;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    min-height: 100vh;
+  }
+  header {
+    text-align: center;
+    padding: 28px 16px 8px;
+  }
+  header h1 { font-size: 1.6rem; margin-bottom: 6px; }
+  header h1 span { color: var(--accent); }
+  header p { color: var(--muted); font-size: 0.95rem; }
+  .count {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+    padding: 10px 0 4px;
+  }
+
+  /* ---- Grid ---- */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+    padding: 16px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  @media (min-width: 600px) {
+    .grid { grid-template-columns: repeat(3, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .grid { grid-template-columns: repeat(5, 1fr); }
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .card img {
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    object-fit: cover;
+    display: block;
+    cursor: pointer;
+    background: #000;
+  }
+  .card-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+  .card-name { font-size: 0.95rem; font-weight: 600; text-align: center; }
+  .card-actions { display: flex; gap: 8px; }
+  .btn {
+    flex: 1;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    display: inline-block;
+  }
+  .btn-download { background: var(--accent); color: #1a1a1a; }
+  .btn-download:active { background: var(--accent-2); }
+  .btn-share { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); }
+  .btn-share:active { background: #3a3a3a; }
+
+  /* ---- Pagination ---- */
+  .pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    padding: 10px 12px 28px;
+  }
+  .pagination button {
+    min-width: 40px;
+    height: 40px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    font-size: 0.95rem;
+    cursor: pointer;
+  }
+  .pagination button:hover:not(:disabled) { border-color: var(--accent); }
+  .pagination button.active {
+    background: var(--accent);
+    color: #1a1a1a;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .pagination button:disabled { opacity: 0.35; cursor: default; }
+
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.8rem;
+    padding: 0 16px 24px;
+  }
+  footer a { color: var(--accent-2); }
+
+  /* ---- Lightbox ---- */
+  .lightbox {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.96);
+    display: none;
+    flex-direction: column;
+    z-index: 100;
+  }
+  .lightbox.open { display: flex; }
+  .lightbox-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 16px;
+    gap: 10px;
+  }
+  .lightbox-name { font-size: 1.05rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .lightbox-close {
+    background: var(--surface-2);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    width: 40px; height: 40px;
+    font-size: 1.2rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lightbox-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 0;
+    padding: 0 4px;
+  }
+  .lightbox-body img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    border-radius: 8px;
+  }
+  .lightbox-nav {
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 44px; height: 44px;
+    font-size: 1.3rem;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .lightbox-nav:active { background: rgba(255, 255, 255, 0.25); }
+  .lightbox-actions {
+    display: flex;
+    gap: 10px;
+    padding: 14px 16px calc(16px + env(safe-area-inset-bottom, 0px));
+    max-width: 480px;
+    width: 100%;
+    margin: 0 auto;
+  }
+  .lightbox-actions .btn { padding: 12px 6px; font-size: 0.95rem; }
+
+  /* ---- Toast ---- */
+  .toast {
+    position: fixed;
+    left: 50%;
+    bottom: 28px;
+    transform: translateX(-50%) translateY(20px);
+    background: #333;
+    color: #fff;
+    padding: 10px 18px;
+    border-radius: 24px;
+    font-size: 0.9rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s, transform 0.2s;
+    z-index: 200;
+    max-width: 90vw;
+    text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SP Launcher <span>Wallpapers</span></h1>
+  <p>Free HD wallpapers — Download karein, apne phone par lagayein</p>
+</header>
+
+<div class="count" id="count"></div>
+
+<main class="grid" id="grid"></main>
+
+<nav class="pagination" id="pagination" aria-label="Pages"></nav>
+
+<footer>
+  SP Launcher ke liye banaye gaye wallpapers &middot;
+  <a href="https://sp-dev-22.github.io/">sp-dev-22.github.io</a>
+</footer>
+
+<!-- Full-screen viewer -->
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Wallpaper preview">
+  <div class="lightbox-top">
+    <div class="lightbox-name" id="lightboxName"></div>
+    <button class="lightbox-close" id="lightboxClose" aria-label="Band karein">&times;</button>
+  </div>
+  <div class="lightbox-body">
+    <button class="lightbox-nav" id="lightboxPrev" aria-label="Pichhla wallpaper">&#8249;</button>
+    <img id="lightboxImg" alt="">
+    <button class="lightbox-nav" id="lightboxNext" aria-label="Agla wallpaper">&#8250;</button>
+  </div>
+  <div class="lightbox-actions">
+    <a class="btn btn-download" id="lightboxDownload" download>⬇ Download</a>
+    <button class="btn btn-share" id="lightboxShare">↗ Share</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+"use strict";
+
+/* ============================================================
+   DATA — wallpaper add karna ho to bas yahan ek line add karein:
+   { name: "Naya Naam", file: "img_17_naya.jpg" }
+   JPG ko images/ aur thumbs/ folders mein bhi daalna hai.
+   ============================================================ */
+const WALLPAPERS = [
+  { name: "Bubbles Blue",      file: "img_01_bubbles_blue.jpg" },
+  { name: "Bubbles Pink",      file: "img_02_bubbles_pink.jpg" },
+  { name: "Bubbles Gold",      file: "img_03_bubbles_gold.jpg" },
+  { name: "Bubbles Teal",      file: "img_04_bubbles_teal.jpg" },
+  { name: "Diamond",           file: "img_05_shapes_diamond.jpg" },
+  { name: "Triangles",         file: "img_06_shapes_triangles.jpg" },
+  { name: "Circles",           file: "img_07_shapes_circles.jpg" },
+  { name: "Waves",             file: "img_08_shapes_waves.jpg" },
+  { name: "Mandala Gold",      file: "img_09_mandala_gold.jpg" },
+  { name: "Block Print",       file: "img_10_blockprint.jpg" },
+  { name: "Paisley",           file: "img_11_paisley.jpg" },
+  { name: "Rangoli",           file: "img_12_rangoli.jpg" },
+  { name: "Dunes",             file: "img_13_dunes.jpg" },
+  { name: "Mountains",         file: "img_14_mountains.jpg" },
+  { name: "Aurora",            file: "img_15_aurora.jpg" },
+  { name: "Lotus",             file: "img_16_lotus.jpg" }
+];
+
+/* ---- Settings ---- */
+const PAGE_SIZE = 10;   // ek page par kitne wallpapers
+const PAGE_JUMP = 10;   // << / >> kitne pages jump karein
+const PAGE_WINDOW = 10; // pagination mein ek saath kitne page numbers dikhayein
+
+const IMG_DIR = "images/";   // full-quality JPGs
+const THUMB_DIR = "thumbs/"; // chhote previews (grid ke liye)
+
+const totalPages = Math.max(1, Math.ceil(WALLPAPERS.length / PAGE_SIZE));
+let currentPage = 1;
+
+const gridEl = document.getElementById("grid");
+const paginationEl = document.getElementById("pagination");
+const countEl = document.getElementById("count");
+
+/* ---- Helpers ---- */
+function clampPage(p) {
+  return Math.min(totalPages, Math.max(1, p));
+}
+function fullUrl(file) {
+  return new URL(IMG_DIR + file, window.location.href).href;
+}
+let toastTimer = null;
+function toast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+/* ---- Share: Web Share API, warna link copy ---- */
+async function shareWallpaper(wp) {
+  const url = fullUrl(wp.file);
+  const data = { title: "SP Launcher Wallpaper — " + wp.name, text: wp.name + " wallpaper", url: url };
+  if (navigator.share) {
+    try { await navigator.share(data); return; }
+    catch (e) { if (e && e.name === "AbortError") return; /* neeche fallback */ }
+  }
+  try {
+    await navigator.clipboard.writeText(url);
+    toast("Link copy ho gaya — share karein");
+  } catch (e) {
+    // Clipboard bhi na chale to link dikha dein
+    window.prompt("Link copy karein:", url);
+  }
+}
+
+/* ---- Grid render ---- */
+function renderPage(page) {
+  currentPage = clampPage(page);
+
+  const start = (currentPage - 1) * PAGE_SIZE;
+  const items = WALLPAPERS.slice(start, start + PAGE_SIZE);
+
+  gridEl.innerHTML = "";
+  items.forEach((wp, i) => {
+    const index = start + i; // lightbox ke liye poori list ka index
+    const card = document.createElement("div");
+    card.className = "card";
+
+    const img = document.createElement("img");
+    img.src = THUMB_DIR + wp.file;
+    img.alt = wp.name + " wallpaper";
+    img.loading = "lazy";
+    img.addEventListener("click", () => openLightbox(index));
+    card.appendChild(img);
+
+    const body = document.createElement("div");
+    body.className = "card-body";
+
+    const name = document.createElement("div");
+    name.className = "card-name";
+    name.textContent = wp.name;
+    body.appendChild(name);
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
+
+    const dl = document.createElement("a");
+    dl.className = "btn btn-download";
+    dl.href = IMG_DIR + wp.file;
+    dl.download = wp.file;
+    dl.textContent = "⬇ Download";
+    actions.appendChild(dl);
+
+    const sh = document.createElement("button");
+    sh.className = "btn btn-share";
+    sh.textContent = "↗ Share";
+    sh.addEventListener("click", () => shareWallpaper(wp));
+    actions.appendChild(sh);
+
+    body.appendChild(actions);
+    card.appendChild(body);
+    gridEl.appendChild(card);
+  });
+
+  countEl.textContent = "Page " + currentPage + " / " + totalPages +
+    "  •  " + WALLPAPERS.length + " wallpapers";
+
+  renderPagination();
+
+  // URL mein page yaad rakhein (reload/share par wahi page khule)
+  const url = new URL(window.location.href);
+  url.searchParams.set("page", currentPage);
+  history.replaceState(null, "", url);
+
+  window.scrollTo({ top: 0 });
+}
+
+/* ---- Pagination bar: << < 1 2 3 ... > >> ---- */
+function renderPagination() {
+  paginationEl.innerHTML = "";
+
+  function addBtn(label, target, opts) {
+    opts = opts || {};
+    const b = document.createElement("button");
+    b.textContent = label;
+    b.disabled = !!opts.disabled;
+    if (opts.active) b.classList.add("active");
+    if (opts.aria) b.setAttribute("aria-label", opts.aria);
+    if (!opts.disabled) b.addEventListener("click", () => renderPage(target));
+    paginationEl.appendChild(b);
+  }
+
+  // << : 10 pages peeche (pehle page par atak jaye)
+  addBtn("«", clampPage(currentPage - PAGE_JUMP),
+    { disabled: currentPage === 1, aria: "10 pages peeche" });
+  // < : ek page peeche
+  addBtn("‹", currentPage - 1,
+    { disabled: currentPage === 1, aria: "Pichhla page" });
+
+  // Page numbers: 10 ka window, current page usi window mein
+  const windowStart = Math.floor((currentPage - 1) / PAGE_WINDOW) * PAGE_WINDOW + 1;
+  const windowEnd = Math.min(windowStart + PAGE_WINDOW - 1, totalPages);
+  for (let p = windowStart; p <= windowEnd; p++) {
+    addBtn(String(p), p, { active: p === currentPage, aria: "Page " + p });
+  }
+
+  // > : ek page aage
+  addBtn("›", currentPage + 1,
+    { disabled: currentPage === totalPages, aria: "Agla page" });
+  // >> : 10 pages aage (aakhri page par atak jaye)
+  addBtn("»", clampPage(currentPage + PAGE_JUMP),
+    { disabled: currentPage === totalPages, aria: "10 pages aage" });
+}
+
+/* ---- Lightbox (full quality) ---- */
+const lightboxEl = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightboxImg");
+const lightboxName = document.getElementById("lightboxName");
+const lightboxDownload = document.getElementById("lightboxDownload");
+const lightboxShare = document.getElementById("lightboxShare");
+let lightboxIndex = 0;
+
+function showLightboxItem(index) {
+  // Wrap around: aakhri ke baad pehla, pehle se pehle aakhri
+  lightboxIndex = ((index % WALLPAPERS.length) + WALLPAPERS.length) % WALLPAPERS.length;
+  const wp = WALLPAPERS[lightboxIndex];
+  lightboxImg.src = IMG_DIR + wp.file; // FULL quality
+  lightboxImg.alt = wp.name + " wallpaper";
+  lightboxName.textContent = wp.name;
+  lightboxDownload.href = IMG_DIR + wp.file;
+  lightboxDownload.download = wp.file;
+}
+function openLightbox(index) {
+  showLightboxItem(index);
+  lightboxEl.classList.add("open");
+  document.body.style.overflow = "hidden";
+}
+function closeLightbox() {
+  lightboxEl.classList.remove("open");
+  document.body.style.overflow = "";
+}
+
+document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+document.getElementById("lightboxPrev").addEventListener("click", () => showLightboxItem(lightboxIndex - 1));
+document.getElementById("lightboxNext").addEventListener("click", () => showLightboxItem(lightboxIndex + 1));
+lightboxShare.addEventListener("click", () => shareWallpaper(WALLPAPERS[lightboxIndex]));
+// Background par tap = band karein (image/buttons par nahi)
+lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) closeLightbox(); });
+document.addEventListener("keydown", (e) => {
+  if (!lightboxEl.classList.contains("open")) return;
+  if (e.key === "Escape") closeLightbox();
+  if (e.key === "ArrowLeft") showLightboxItem(lightboxIndex - 1);
+  if (e.key === "ArrowRight") showLightboxItem(lightboxIndex + 1);
+});
+
+/* ---- Start: ?page=N ho to wahi page kholein ---- */
+const startPage = parseInt(new URLSearchParams(window.location.search).get("page") || "1", 10);
+renderPage(isNaN(startPage) ? 1 : startPage);
+</script>
+</body>
+</html>
