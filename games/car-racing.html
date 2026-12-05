@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Car Racing | SP DEV 22</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,#0b1020,#1e1b4b 55%,#0b1020);color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+header{text-align:center;margin-bottom:10px}
+header h1{font-size:24px;color:#fff}
+header p{color:#a5b4fc;font-size:13px;margin-top:2px}
+.stats{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:center}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px 14px;text-align:center;min-width:76px}
+.box small{display:block;font-size:11px;color:#a5b4fc}
+.box b{font-size:18px;color:#fff}
+#gameCanvas{background:#1e293b;border-radius:14px;width:min(94vw,360px);height:480px;display:block;touch-action:none}
+.controls{display:flex;gap:10px;margin-top:12px;width:min(94vw,360px)}
+.controls button{padding:14px 10px;border:0;border-radius:12px;font-size:20px;font-weight:700;cursor:pointer;flex:1}
+#leftBtn{background:#0891b2;color:#fff}
+#rightBtn{background:#0891b2;color:#fff}
+#startBtn{background:#16a34a;color:#fff;flex:1.4;font-size:16px}
+button:active{transform:scale(.96)}
+.hint{color:#94a3b8;font-size:13px;text-align:center;margin-top:10px;line-height:1.6}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10}
+#overlay.show{display:flex}
+.panel{background:#fff;color:#1e293b;border-radius:18px;padding:28px 22px;text-align:center;max-width:320px;margin:16px}
+.panel h2{font-size:24px;margin-bottom:8px}
+.panel p{font-size:15px;line-height:1.6;color:#475569;margin-bottom:16px}
+.panel button{background:#0891b2;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+footer{margin-top:auto;padding-top:20px;color:#64748b;font-size:12px}
+a{color:#a5b4fc}
+</style>
+</head>
+<body>
+<header><h1>🏎️ Car Racing</h1><p>SP DEV 22 • Traffic se bachkar tez daudo!</p></header>
+<div class="stats">
+  <div class="box"><small>Distance</small><b id="score">0 m</b></div>
+  <div class="box"><small>Coins 🪙</small><b id="coins">0</b></div>
+  <div class="box"><small>Lives ❤️</small><b id="lives">❤️❤️❤️</b></div>
+  <div class="box"><small>Best</small><b id="best">0 m</b></div>
+</div>
+<canvas id="gameCanvas" width="360" height="480"></canvas>
+<div class="controls">
+  <button id="leftBtn">⬅️</button>
+  <button id="startBtn">▶ Start</button>
+  <button id="rightBtn">➡️</button>
+</div>
+<p class="hint">⌨️ ← → arrow keys se gaadi modho • 📱 Screen buttons dabakar rakho<br>🚗 Traffic se takrao to 1 life jayegi • 🪙 Coins = +50 • Speed badhti jayegi!</p>
+<div id="overlay"><div class="panel"><h2 id="overlayTitle">💥 Crash!</h2><p id="overlayText"></p><button id="overlayBtn">🔄 Phir Se Khelo</button></div></div>
+<footer>© 2026 SP DEV 22 • <a href="../index.html">← Main Page</a></footer>
+<script>
+var canvas=document.getElementById('gameCanvas'), ctx=canvas.getContext('2d');
+var scoreEl=document.getElementById('score'), coinsEl=document.getElementById('coins'), livesEl=document.getElementById('lives'), bestEl=document.getElementById('best');
+var overlay=document.getElementById('overlay'), overlayTitle=document.getElementById('overlayTitle'), overlayText=document.getElementById('overlayText');
+var W=360,H=480,ROAD_X=60,ROAD_W=240,LANES=[95,180,265];
+var running=false, gameOver=false, speed=4, dist=0, coins=0, lives=3, frame=0;
+var best=+(localStorage.getItem('sp_car_best')||0);
+var car={x:180,y:380,w:44,h:72,lane:1};
+var traffic=[], coinsArr=[], dashes=[];
+bestEl.textContent=best+' m';
+for(var d=0;d<8;d++)dashes.push(d*60);
+function reset(){
+  dist=0;coins=0;lives=3;speed=4;frame=0;gameOver=false;
+  car.x=180;car.lane=1;traffic=[];coinsArr=[];
+  updateHUD();overlay.classList.remove('show');
+}
+function updateHUD(){
+  scoreEl.textContent=Math.floor(dist)+' m';
+  coinsEl.textContent=coins;
+  livesEl.textContent='❤️'.repeat(lives)||'0';
+  bestEl.textContent=best+' m';
+}
+function spawnTraffic(){
+  var lane=Math.floor(Math.random()*3);
+  var colors=['#dc2626','#f59e0b','#9333ea','#ec4899','#64748b'];
+  traffic.push({x:LANES[lane],y:-90,w:44,h:72,color:colors[Math.floor(Math.random()*colors.length)]});
+}
+function spawnCoin(){
+  var lane=Math.floor(Math.random()*3);
+  coinsArr.push({x:LANES[lane],y:-30});
+}
+function rectsOverlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+function moveCar(dir){
+  if(!running||gameOver)return;
+  car.lane=Math.max(0,Math.min(2,car.lane+dir));
+  car.x=LANES[car.lane];
+}
+function endGame(){
+  gameOver=true;running=false;
+  var total=Math.floor(dist)+coins*50;
+  if(total>best){best=total;localStorage.setItem('sp_car_best',best);}
+  overlayTitle.textContent='💥 Game Over!';
+  overlayText.textContent='Distance: '+Math.floor(dist)+' m • Coins: '+coins+' • Total: '+total+' • Best: '+best+' m';
+  overlay.classList.add('show');
+  document.getElementById('startBtn').textContent='▶ Start';
+  updateHUD();
+}
+function loop(){
+  if(!running)return;
+  requestAnimationFrame(loop);
+  frame++;dist+=speed*0.12;
+  if(frame%900===0)speed+=0.6;
+  if(frame%55===0)spawnTraffic();
+  if(frame%120===0)spawnCoin();
+  for(var i=0;i<dashes.length;i++){dashes[i]+=speed;if(dashes[i]>H)dashes[i]-=480;}
+  var k;
+  for(k=traffic.length-1;k>=0;k--){traffic[k].y+=speed;if(traffic[k].y>H+100)traffic.splice(k,1);}
+  for(k=coinsArr.length-1;k>=0;k--){coinsArr[k].y+=speed;if(coinsArr[k].y>H+40)coinsArr.splice(k,1);}
+  // collisions
+  var carBox={x:car.x-22,y:car.y-36,w:44,h:72};
+  for(k=traffic.length-1;k>=0;k--){
+    var t=traffic[k];
+    if(rectsOverlap(carBox,{x:t.x-22,y:t.y-36,w:44,h:72})){
+      traffic.splice(k,1);lives--;
+      if(lives<=0){updateHUD();endGame();return;}
+      updateHUD();break;
+    }
+  }
+  for(k=coinsArr.length-1;k>=0;k--){
+    var c=coinsArr[k];
+    if(rectsOverlap(carBox,{x:c.x-14,y:c.y-14,w:28,h:28})){coinsArr.splice(k,1);coins++;}
+  }
+  updateHUD();draw();
+}
+function drawCar(x,y,color){
+  ctx.fillStyle=color;
+  ctx.fillRect(x-22,y-36,44,72);
+  ctx.fillStyle='#0f172a';ctx.fillRect(x-18,y-20,36,22); // windshield
+  ctx.fillStyle='#e2e8f0';ctx.fillRect(x-16,y+8,32,10); // rear window
+  ctx.fillStyle='#facc15';ctx.fillRect(x-20,y-36,10,6);ctx.fillRect(x+10,y-36,10,6); // headlights
+  ctx.fillStyle='#dc2626';ctx.fillRect(x-20,y+30,10,6);ctx.fillRect(x+10,y+30,10,6); // tail lights
+  ctx.fillStyle='#111';ctx.fillRect(x-25,y-28,4,18);ctx.fillRect(x+21,y-28,4,18);ctx.fillRect(x-25,y+10,4,18);ctx.fillRect(x+21,y+10,4,18); // wheels
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  // grass
+  ctx.fillStyle='#15803d';ctx.fillRect(0,0,60,H);ctx.fillRect(300,0,60,H);
+  // road
+  ctx.fillStyle='#334155';ctx.fillRect(ROAD_X,0,ROAD_W,H);
+  // lane dashes
+  ctx.fillStyle='#facc15';
+  for(var i=0;i<dashes.length;i++){ctx.fillRect(137,dashes[i],6,32);ctx.fillRect(217,dashes[i],6,32);}
+  // coins
+  for(var c=0;c<coinsArr.length;c++){ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(coinsArr[c].x,coinsArr[c].y,12,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a16207';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#a16207';ctx.font='bold 13px sans-serif';ctx.textAlign='center';ctx.fillText('₹',coinsArr[c].x,coinsArr[c].y+4);}
+  // traffic
+  for(var t=0;t<traffic.length;t++)drawCar(traffic[t].x,traffic[t].y,traffic[t].color);
+  // player car
+  drawCar(car.x,car.y,'#0ea5e9');
+  if(!running&&!gameOver){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('Start dabao aur daudo! 🏁',180,230);}
+}
+document.getElementById('startBtn').addEventListener('click',function(){
+  if(running)return;reset();running=true;this.textContent='⏸ Running...';requestAnimationFrame(loop);
+});
+document.getElementById('overlayBtn').addEventListener('click',function(){reset();running=true;document.getElementById('startBtn').textContent='⏸ Running...';requestAnimationFrame(loop);});
+document.getElementById('leftBtn').addEventListener('click',function(){moveCar(-1);});
+document.getElementById('rightBtn').addEventListener('click',function(){moveCar(1);});
+document.addEventListener('keydown',function(e){
+  if(e.key==='ArrowLeft'){e.preventDefault();moveCar(-1);}
+  if(e.key==='ArrowRight'){e.preventDefault();moveCar(1);}
+});
+reset();draw();
+</script>
+</body>
+</html>

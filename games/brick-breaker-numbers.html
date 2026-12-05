@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Brick Breaker — Numbers | SP DEV 22</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,#0b1020,#1e1b4b 55%,#0b1020);color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+header{text-align:center;margin-bottom:10px}
+header h1{font-size:24px;color:#fff}
+header p{color:#a5b4fc;font-size:13px;margin-top:2px}
+.stats{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:center}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px 14px;text-align:center;min-width:70px}
+.box small{display:block;font-size:11px;color:#a5b4fc}
+.box b{font-size:18px;color:#fff}
+#comboBox b{color:#facc15}
+#gameCanvas{background:#0f172a;border-radius:14px;width:min(94vw,480px);height:400px;display:block;touch-action:none}
+.controls{display:flex;gap:10px;margin-top:12px;width:min(94vw,480px)}
+.controls button{padding:13px 10px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer;flex:1}
+#leftBtn{background:#7c3aed;color:#fff}
+#rightBtn{background:#7c3aed;color:#fff}
+#startBtn{background:#16a34a;color:#fff;flex:1.4}
+button:active{transform:scale(.96)}
+.hint{color:#94a3b8;font-size:13px;text-align:center;margin-top:10px;line-height:1.6}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10}
+#overlay.show{display:flex}
+.panel{background:#fff;color:#1e293b;border-radius:18px;padding:28px 22px;text-align:center;max-width:320px;margin:16px}
+.panel h2{font-size:24px;margin-bottom:8px}
+.panel p{font-size:15px;line-height:1.6;color:#475569;margin-bottom:16px}
+.panel button{background:#7c3aed;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+footer{margin-top:auto;padding-top:20px;color:#64748b;font-size:12px}
+a{color:#a5b4fc}
+</style>
+</head>
+<body>
+<header><h1>🧱 Brick Breaker — Numbers</h1><p>SP DEV 22 • Numbered bricks todo, combo banao!</p></header>
+<div class="stats">
+  <div class="box"><small>Score</small><b id="score">0</b></div>
+  <div class="box"><small>Level</small><b id="level">1</b></div>
+  <div class="box"><small>Lives ❤️</small><b id="lives">❤️❤️❤️</b></div>
+  <div class="box" id="comboBox"><small>Combo ×</small><b id="combo">1</b></div>
+  <div class="box"><small>Best</small><b id="best">0</b></div>
+</div>
+<canvas id="gameCanvas" width="480" height="400"></canvas>
+<div class="controls">
+  <button id="leftBtn">⬅️</button>
+  <button id="startBtn">▶ Start</button>
+  <button id="rightBtn">➡️</button>
+</div>
+<p class="hint">⌨️ ← → / Mouse / Touch se paddle ghumao • 🧱 Har brick ka number = uske points<br>🔢 Bricks ko <b>ascending order</b> (chhota → bada) me todne par combo ×2, ×3...!</p>
+<div id="overlay"><div class="panel"><h2 id="overlayTitle">Game Over!</h2><p id="overlayText"></p><button id="overlayBtn">🔄 Phir Se Khelo</button></div></div>
+<footer>© 2026 SP DEV 22 • <a href="../index.html">← Main Page</a></footer>
+<script>
+var canvas=document.getElementById('gameCanvas'), ctx=canvas.getContext('2d');
+var scoreEl=document.getElementById('score'), levelEl=document.getElementById('level'), livesEl=document.getElementById('lives'), comboEl=document.getElementById('combo'), bestEl=document.getElementById('best');
+var overlay=document.getElementById('overlay'), overlayTitle=document.getElementById('overlayTitle'), overlayText=document.getElementById('overlayText');
+var W=480,H=400;
+var running=false, gameOver=false, levelComplete=false;
+var score=0, level=1, lives=3, combo=1, lastNum=0;
+var best=+(localStorage.getItem('sp_brick_best')||0);
+var paddle={x:W/2-45,w:90,h:12,y:H-30,speed:8};
+var ball={x:W/2,y:H-50,r:8,dx:3,dy:-3,stuck:true};
+var bricks=[], BRICK_ROWS=4, BRICK_COLS=6, BW=70, BH=26, GAP=6, TOP=50;
+var COLORS=['#f59e0b','#0ea5e9','#22c55e','#ec4899','#8b5cf6','#ef4444'];
+bestEl.textContent=best;
+function buildBricks(){
+  bricks=[];
+  var nums=[];
+  for(var n=1;n<=BRICK_ROWS*BRICK_COLS;n++)nums.push(n);
+  // shuffle numbers so ascending hunt is a real challenge
+  for(var i=nums.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=nums[i];nums[i]=nums[j];nums[j]=t;}
+  var idx=0;
+  for(var r=0;r<BRICK_ROWS;r++)for(var c=0;c<BRICK_COLS;c++){
+    bricks.push({x:18+c*(BW+GAP),y:TOP+r*(BH+GAP),w:BW,h:BH,num:nums[idx++],alive:true,color:COLORS[r%COLORS.length]});
+  }
+}
+function resetAll(){
+  score=0;level=1;lives=3;combo=1;lastNum=0;gameOver=false;levelComplete=false;
+  buildBricks();resetBall();updateHUD();overlay.classList.remove('show');
+}
+function resetBall(){
+  ball.x=paddle.x+paddle.w/2;ball.y=H-50;ball.stuck=true;
+  var sp=3+level*0.5;ball.dx=sp*(Math.random()<0.5?-1:1);ball.dy=-sp;
+}
+function updateHUD(){
+  scoreEl.textContent=score;levelEl.textContent=level;
+  livesEl.textContent='❤️'.repeat(lives)||'0';comboEl.textContent=combo;bestEl.textContent=best;
+}
+function endGame(win){
+  gameOver=true;running=false;
+  if(score>best){best=score;localStorage.setItem('sp_brick_best',best);}
+  overlayTitle.textContent=win?'🏆 Sab Levels Clear!':'😢 Game Over!';
+  overlayText.textContent='Score: '+score+' • Level: '+level+' • Best: '+best;
+  document.getElementById('overlayBtn').textContent='🔄 Phir Se Khelo';
+  overlay.classList.add('show');
+  document.getElementById('startBtn').textContent='▶ Start';
+  updateHUD();
+}
+function nextLevel(){
+  level++;combo=1;lastNum=0;buildBricks();resetBall();updateHUD();
+  running=false;levelComplete=false;
+  document.getElementById('startBtn').textContent='▶ Level '+level+' Start';
+}
+function loop(){
+  if(!running)return;
+  requestAnimationFrame(loop);
+  // paddle follows keys via flags below; ball move
+  if(ball.stuck){ball.x=paddle.x+paddle.w/2;ball.y=paddle.y-10;}
+  else{
+    ball.x+=ball.dx;ball.y+=ball.dy;
+    if(ball.x-ball.r<0||ball.x+ball.r>W){ball.dx*=-1;ball.x=Math.max(ball.r,Math.min(W-ball.r,ball.x));}
+    if(ball.y-ball.r<0){ball.dy*=-1;ball.y=ball.r;}
+    // paddle hit
+    if(ball.dy>0&&ball.y+ball.r>=paddle.y&&ball.y+ball.r<=paddle.y+paddle.h+8&&ball.x>=paddle.x&&ball.x<=paddle.x+paddle.w){
+      var hit=(ball.x-(paddle.x+paddle.w/2))/(paddle.w/2);
+      ball.dy=-Math.abs(ball.dy);ball.dx=hit*4;ball.y=paddle.y-ball.r;
+    }
+    // brick hit
+    for(var i=0;i<bricks.length;i++){
+      var b=bricks[i];
+      if(!b.alive)continue;
+      if(ball.x+ball.r>b.x&&ball.x-ball.r<b.x+b.w&&ball.y+ball.r>b.y&&ball.y-ball.r<b.y+b.h){
+        b.alive=false;ball.dy*=-1;
+        if(b.num===lastNum+1){combo=Math.min(combo+1,8);}else{combo=1;}
+        lastNum=b.num;
+        score+=b.num*10*combo;
+        break;
+      }
+    }
+    // ball lost
+    if(ball.y-ball.r>H){
+      lives--;
+      if(lives<=0){updateHUD();endGame(false);return;}
+      combo=1;lastNum=0;resetBall();updateHUD();
+    }
+    // level cleared?
+    if(bricks.every(function(b){return !b.alive;})){
+      running=false;levelComplete=true;
+      overlayTitle.textContent='🎉 Level '+level+' Clear!';
+      overlayText.textContent='Score: '+score+' • Agla level aur tez hoga!';
+      overlay.classList.add('show');
+      document.getElementById('overlayBtn').textContent='➡️ Next Level';
+      updateHUD();return;
+    }
+  }
+  updateHUD();draw();
+}
+function draw(){
+  ctx.clearRect(0,0,W,H);
+  for(var i=0;i<bricks.length;i++){
+    var b=bricks[i];if(!b.alive)continue;
+    ctx.fillStyle=b.color;ctx.fillRect(b.x,b.y,b.w,b.h);
+    ctx.fillStyle='#fff';ctx.font='bold 15px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText(b.num,b.x+b.w/2,b.y+b.h/2+1);
+  }
+  ctx.fillStyle='#e2e8f0';ctx.fillRect(paddle.x,paddle.y,paddle.w,paddle.h);
+  ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(ball.x,ball.y,ball.r,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle='#94a3b8';ctx.font='13px sans-serif';ctx.textAlign='left';ctx.textBaseline='alphabetic';
+  ctx.fillText('Next number: '+(lastNum+1),10,H-8);
+  if(!running&&!gameOver&&!levelComplete){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 20px sans-serif';ctx.textAlign='center';ctx.fillText('Start dabao aur khelo! 🎮',W/2,200);}
+}
+var keys={};
+document.addEventListener('keydown',function(e){
+  keys[e.key]=true;
+  if(e.key==='ArrowLeft'||e.key==='ArrowRight')e.preventDefault();
+  if(e.key===' '){e.preventDefault();if(running&&ball.stuck)ball.stuck=false;}
+  if(e.key==='ArrowLeft')paddle.x=Math.max(0,paddle.x-paddle.speed);
+  if(e.key==='ArrowRight')paddle.x=Math.min(W-paddle.w,paddle.x+paddle.speed);
+});
+document.addEventListener('keyup',function(e){keys[e.key]=false;});
+function movePaddleTo(clientX){
+  var rect=canvas.getBoundingClientRect();
+  var x=(clientX-rect.left)*(W/rect.width);
+  paddle.x=Math.max(0,Math.min(W-paddle.w,x-paddle.w/2));
+}
+canvas.addEventListener('mousemove',function(e){movePaddleTo(e.clientX);});
+canvas.addEventListener('touchmove',function(e){e.preventDefault();movePaddleTo(e.touches[0].clientX);},{passive:false});
+canvas.addEventListener('touchstart',function(e){e.preventDefault();if(running&&ball.stuck)ball.stuck=false;},{passive:false});
+canvas.addEventListener('click',function(){if(running&&ball.stuck)ball.stuck=false;});
+document.getElementById('leftBtn').addEventListener('click',function(){paddle.x=Math.max(0,paddle.x-30);});
+document.getElementById('rightBtn').addEventListener('click',function(){paddle.x=Math.min(W-paddle.w,paddle.x+30);});
+document.getElementById('startBtn').addEventListener('click',function(){
+  if(running)return;
+  if(gameOver){resetAll();}
+  running=true;ball.stuck=false;this.textContent='⏸ Running...';
+  requestAnimationFrame(loop);
+});
+document.getElementById('overlayBtn').addEventListener('click',function(){
+  overlay.classList.remove('show');
+  if(levelComplete){nextLevel();running=true;ball.stuck=false;document.getElementById('startBtn').textContent='⏸ Running...';requestAnimationFrame(loop);}
+  else{resetAll();running=true;ball.stuck=false;document.getElementById('startBtn').textContent='⏸ Running...';requestAnimationFrame(loop);}
+  this.textContent='🔄 Phir Se Khelo';
+});
+resetAll();draw();
+</script>
+</body>
+</html>

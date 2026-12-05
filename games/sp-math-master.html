@@ -1,0 +1,1595 @@
+<!DOCTYPE html>
+<html lang="hi" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="description" content="SP MATH MASTER - Fast Calculation Practice Game">
+    <title>SP MATH MASTER v1.0.0</title>
+
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-dark: #4f46e5;
+            --accent: #06b6d4;
+            --bg: #0f172a;
+            --surface: #1e293b;
+            --surface-card: #334155;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --border: #334155;
+            --success: #22c55e;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.4);
+            --font-system: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+            --radius-lg: 20px;
+            --radius-md: 14px;
+        }
+
+        [data-theme="light"] {
+            --primary: #4f46e5;
+            --primary-dark: #3730a3;
+            --accent: #0284c7;
+            --bg: #f8fafc;
+            --surface: #ffffff;
+            --surface-card: #f1f5f9;
+            --text-main: #0f172a;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+            -webkit-user-select: none;
+            outline: none;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-system);
+            background-color: var(--bg);
+            color: var(--text-main);
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        .hidden { display: none !important; }
+        .rotate-180 { transform: rotate(180deg); }
+
+        #home-screen {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px 16px 100px 16px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .brand-header {
+            text-align: center;
+            margin-top: 10px;
+            margin-bottom: 20px;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .version-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            color: #ffffff;
+            font-size: 0.7rem;
+            font-weight: 900;
+            padding: 4px 12px;
+            border-radius: 99px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            box-shadow: 0 2px 8px rgba(99, 102, 241, 0.4);
+        }
+
+        .app-title {
+            font-size: 2.2rem;
+            font-weight: 900;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #818cf8, #38bdf8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.1;
+        }
+
+        [data-theme="light"] .app-title {
+            background: linear-gradient(135deg, #4f46e5, #0284c7);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .app-tagline {
+            font-size: 0.85rem;
+            color: var(--text-sub);
+            font-weight: 700;
+            margin-top: 4px;
+            letter-spacing: 0.5px;
+        }
+
+        .section-label {
+            width: 100%;
+            max-width: 520px;
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--text-sub);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 10px;
+            padding-left: 4px;
+        }
+
+        .mode-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 20px;
+        }
+
+        .mode-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 6px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .mode-card:active { transform: scale(0.95); }
+
+        .mode-card.active {
+            border-color: var(--primary);
+            background: rgba(99, 102, 241, 0.12);
+        }
+
+        .mode-icon { font-size: 1.5rem; }
+
+        .mode-title {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(115px, 1fr));
+            gap: 10px;
+            width: 100%;
+            max-width: 520px;
+            margin-bottom: 24px;
+        }
+
+        .cat-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px 8px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: var(--shadow);
+            text-align: center;
+        }
+
+        .cat-card:active {
+            transform: scale(0.95);
+            border-color: var(--primary);
+        }
+
+        .cat-icon-circle {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: white;
+            font-weight: 900;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+        }
+
+        .cat-name {
+            font-size: 0.78rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.2;
+        }
+
+        /* Category Gradient Colors */
+        .bg-add { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+        .bg-sub { background: linear-gradient(135deg, #ef4444, #b91c1c); }
+        .bg-mul { background: linear-gradient(135deg, #10b981, #047857); }
+        .bg-div { background: linear-gradient(135deg, #f59e0b, #b45309); }
+        .bg-bodmas { background: linear-gradient(135deg, #8b5cf6, #6d28d9); }
+        .bg-sq { background: linear-gradient(135deg, #ec4899, #db2777); }
+        .bg-sqrt { background: linear-gradient(135deg, #14b8a6, #0d9488); }
+        .bg-cube { background: linear-gradient(135deg, #6366f1, #4f46e5); }
+        .bg-cbrt { background: linear-gradient(135deg, #06b6d4, #0891b2); }
+        .bg-pct { background: linear-gradient(135deg, #f97316, #ea580c); }
+        .bg-lcm { background: linear-gradient(135deg, #8b5cf6, #4c1d95); }
+        .bg-hcf { background: linear-gradient(135deg, #a855f7, #6b21a8); }
+        .bg-frac { background: linear-gradient(135deg, #0284c7, #0369a1); }
+        .bg-profit { background: linear-gradient(135deg, #16a34a, #15803d); }
+        .bg-si { background: linear-gradient(135deg, #d97706, #b45309); }
+        .bg-ratio { background: linear-gradient(135deg, #7c3aed, #5b21b6); }
+        .bg-avg { background: linear-gradient(135deg, #db2777, #9d174d); }
+        .bg-alg { background: linear-gradient(135deg, #2563eb, #1e40af); }
+        .bg-series { background: linear-gradient(135deg, #e11d48, #9f1239); }
+        .bg-pow { background: linear-gradient(135deg, #4f46e5, #3730a3); }
+        .bg-disc { background: linear-gradient(135deg, #059669, #047857); }
+        .bg-analogy { background: linear-gradient(135deg, #6366f1, #4338ca); }
+        .bg-odd { background: linear-gradient(135deg, #f43f5e, #be123c); }
+        .bg-letter { background: linear-gradient(135deg, #ec4899, #be185d); }
+        .bg-coding { background: linear-gradient(135deg, #14b8a6, #0f766e); }
+        .bg-clock { background: linear-gradient(135deg, #eab308, #ca8a04); }
+        .bg-ranking { background: linear-gradient(135deg, #06b6d4, #0e7490); }
+
+        .credits-card {
+            width: 100%;
+            max-width: 520px;
+            background: var(--surface);
+            border: 1px dashed var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            text-align: center;
+            margin-top: auto;
+        }
+
+        .credits-text {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--text-sub);
+            line-height: 1.4;
+        }
+
+        .credits-highlight {
+            color: var(--primary);
+            font-weight: 900;
+        }
+
+        .fab-bar {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 12px;
+            z-index: 100;
+            background: var(--surface);
+            padding: 6px 12px;
+            border-radius: 99px;
+            border: 2px solid var(--border);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .fab-btn {
+            background: transparent;
+            border: none;
+            color: var(--text-main);
+            padding: 10px 16px;
+            border-radius: 99px;
+            font-weight: 800;
+            font-size: 0.85rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: background 0.2s;
+        }
+
+        .fab-btn:active { background: var(--surface-card); }
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 200;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            backdrop-filter: blur(4px);
+        }
+
+        .modal-card {
+            background: var(--surface);
+            width: 100%;
+            max-width: 360px;
+            border-radius: var(--radius-lg);
+            padding: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border);
+            animation: modalPop 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes modalPop {
+            0% { transform: scale(0.85); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .modal-title {
+            font-size: 1.25rem;
+            font-weight: 900;
+            margin-bottom: 18px;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .setting-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .setting-label {
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--text-main);
+        }
+
+        .setting-desc {
+            font-size: 0.7rem;
+            color: var(--text-sub);
+            font-weight: 600;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 48px;
+            height: 26px;
+        }
+
+        .switch input { opacity: 0; width: 0; height: 0; }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background-color: var(--surface-card);
+            transition: .3s;
+            border-radius: 34px;
+            border: 2px solid var(--border);
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 2px;
+            bottom: 2px;
+            background-color: white;
+            transition: .3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .slider { background-color: var(--primary); border-color: var(--primary); }
+        input:checked + .slider:before { transform: translateX(22px); }
+
+        .input-box {
+            width: 100%;
+            padding: 10px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border);
+            background: var(--bg);
+            color: var(--text-main);
+            font-size: 0.95rem;
+            font-weight: 700;
+        }
+
+        .btn-main {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border: none;
+            padding: 14px;
+            border-radius: var(--radius-md);
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            margin-top: 10px;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            transition: transform 0.1s;
+        }
+
+        .btn-main:active { transform: scale(0.96); }
+
+        .game-screen {
+            position: fixed;
+            inset: 0;
+            background: var(--bg);
+            z-index: 150;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .game-header {
+            background: var(--surface);
+            padding: 12px 16px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            box-shadow: var(--shadow);
+        }
+
+        .top-status-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .icon-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--surface-card);
+            border: 2px solid var(--border);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+        .icon-btn:active { transform: scale(0.9); }
+
+        .game-title-box { text-align: center; }
+        .game-cat-name { font-size: 0.75rem; font-weight: 900; color: var(--text-sub); text-transform: uppercase; }
+        .game-lives { font-size: 1rem; letter-spacing: 2px; }
+
+        .score-box { text-align: right; }
+        .score-label { font-size: 0.65rem; font-weight: 800; color: var(--text-sub); }
+        .score-num { font-size: 1.5rem; font-weight: 900; color: var(--primary); line-height: 1; }
+
+        .timer-track {
+            width: 100%;
+            height: 8px;
+            background: var(--surface-card);
+            border-radius: 4px;
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            background: var(--primary);
+            width: 100%;
+            transition: width 0.1s linear;
+        }
+
+        .game-body {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        .question-card {
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 30px;
+            text-align: center;
+            line-height: 1.25;
+            text-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .opt-btn {
+            background: var(--surface);
+            border: 3px solid var(--border);
+            padding: 18px 8px;
+            border-radius: var(--radius-md);
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--text-main);
+            cursor: pointer;
+            text-align: center;
+            box-shadow: 0 4px 0 var(--border);
+            transition: all 0.1s ease;
+        }
+
+        .opt-btn:active:not(.disabled) {
+            transform: translateY(4px);
+            box-shadow: none;
+        }
+
+        .opt-btn.correct {
+            background: var(--success) !important;
+            color: white !important;
+            border-color: var(--success) !important;
+            box-shadow: 0 4px 0 #15803d !important;
+        }
+
+        .opt-btn.wrong {
+            background: var(--danger) !important;
+            color: white !important;
+            border-color: var(--danger) !important;
+            box-shadow: 0 4px 0 #b91c1c !important;
+        }
+
+        .opt-btn.disabled { pointer-events: none; opacity: 0.85; }
+
+        .dual-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .p-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 16px;
+            position: relative;
+            justify-content: space-between;
+        }
+
+        .p1-bg { background: rgba(239, 68, 68, 0.08); border-bottom: 2px solid var(--border); }
+        .p2-bg { background: rgba(34, 197, 94, 0.08); border-top: 2px solid var(--border); }
+
+        .dual-mid-bar {
+            height: 44px;
+            background: var(--surface-card);
+            border-top: 1px solid var(--border);
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 16px;
+            font-weight: 900;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            z-index: 10;
+        }
+
+        .dual-q {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin: auto 0;
+            color: var(--text-main);
+            white-space: pre-wrap;
+            line-height: 1.2;
+        }
+
+        .dual-opts {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .dual-btn {
+            padding: 12px;
+            border-radius: var(--radius-md);
+            border: 2px solid var(--border);
+            background: var(--surface);
+            color: var(--text-main);
+            font-weight: 900;
+            font-size: 1.25rem;
+            box-shadow: 0 3px 0 var(--border);
+        }
+
+        .res-icon { font-size: 3.8rem; margin-bottom: 10px; }
+        .res-title { font-size: 1.6rem; font-weight: 900; color: var(--text-main); }
+        .res-score { font-size: 1.1rem; font-weight: 800; color: var(--primary); margin-top: 6px; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+
+    <div id="home-screen">
+        <header class="brand-header">
+            <div class="version-badge">v1.0.0 • OFFLINE EDITION</div>
+            <h1 class="app-title">SP MATH MASTER</h1>
+            <p class="app-tagline">Improve Your Calculation Speed</p>
+        </header>
+
+        <div class="section-label">1. गेम मोड चुनें (Select Mode)</div>
+        <div class="mode-grid">
+            <div class="mode-card active" id="mode-solo" onclick="selectMode('solo')">
+                <div class="mode-icon">👤</div>
+                <div class="mode-title">SOLO</div>
+            </div>
+            <div class="mode-card" id="mode-vs_ai" onclick="selectMode('vs_ai')">
+                <div class="mode-icon">🤖</div>
+                <div class="mode-title">DUO (VS AI)</div>
+            </div>
+            <div class="mode-card" id="mode-pass_play" onclick="selectMode('pass_play')">
+                <div class="mode-icon">👥</div>
+                <div class="mode-title">PASS & PLAY</div>
+            </div>
+        </div>
+
+        <div class="section-label">2. विषय चुनें (Calculation Type)</div>
+        <div class="cat-grid" id="cat-grid-container">
+            <!-- Rendered dynamically -->
+        </div>
+
+        <div class="credits-card">
+            <div class="credits-text">
+                This App Designed By <span class="credits-highlight">SOMDATT PRAJAPAT</span><br>
+                & Made By <span class="credits-highlight">Gemini Ai</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Floating Bar -->
+    <div class="fab-bar">
+        <button class="fab-btn" onclick="toggleTheme()"><span id="theme-icon">🌙</span> थीम्</button>
+        <button class="fab-btn" onclick="openModal('settings-modal')">⚙️ सेटिंग्स</button>
+    </div>
+
+    <!-- Settings Modal -->
+    <div id="settings-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-title">
+                <span>गेम सेटिंग्स</span>
+                <span style="cursor:pointer;" onclick="closeModal('settings-modal')">✕</span>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">साउंड प्रभाव (Sound Effects)</div>
+                    <div class="setting-desc">Web Audio बीप ध्वनियाँ</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="set-sound" onchange="updateSettings()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row">
+                <div>
+                    <div class="setting-label">वाइब्रेशन (Vibration)</div>
+                    <div class="setting-desc">स्पर्श व उत्तर पर वाइब्रेट करें</div>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" id="set-vib" onchange="updateSettings()">
+                    <span class="slider"></span>
+                </label>
+            </div>
+
+            <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+                <div class="setting-label">प्रश्नों का समय (Timer seconds)</div>
+                <select class="input-box" id="set-timer" onchange="updateSettings()">
+                    <option value="0">अनंत समय (No Timer)</option>
+                    <option value="5">5 सेकंड (फास्ट)</option>
+                    <option value="10">10 सेकंड (सामान्य)</option>
+                    <option value="15">15 सेकंड (आसान)</option>
+                </select>
+            </div>
+
+            <div class="setting-row" style="flex-direction: column; align-items: flex-start; gap: 6px;">
+                <div class="setting-label">संख्या सीमा (Number Range Min - Max)</div>
+                <div style="display: flex; gap: 10px; width: 100%;">
+                    <input type="number" class="input-box" id="set-min" placeholder="Min" value="1" min="1" max="100" onchange="updateSettings()">
+                    <input type="number" class="input-box" id="set-max" placeholder="Max" value="20" min="5" max="500" onchange="updateSettings()">
+                </div>
+            </div>
+
+            <button class="btn-main" onclick="closeModal('settings-modal')">सेव करें</button>
+        </div>
+    </div>
+
+    <!-- Solo Game Screen -->
+    <div id="solo-game-screen" class="game-screen hidden">
+        <div class="game-header">
+            <div class="top-status-row">
+                <button class="icon-btn" onclick="exitGame()">✕</button>
+                <div class="game-title-box">
+                    <div class="game-cat-name" id="solo-cat-display">ADDITION</div>
+                    <div class="game-lives" id="solo-lives-display">❤️❤️❤️</div>
+                </div>
+                <div class="score-box">
+                    <div class="score-label">SCORE</div>
+                    <div class="score-num" id="solo-score-display">0</div>
+                </div>
+            </div>
+            <div class="timer-track" id="solo-timer-track">
+                <div class="timer-bar" id="solo-timer-bar"></div>
+            </div>
+        </div>
+
+        <div class="game-body">
+            <div class="question-card" id="solo-question-text">12 + 15</div>
+            <div class="options-grid" id="solo-options-container"></div>
+        </div>
+    </div>
+
+    <!-- Dual / Pass & Play / VS AI Game Screen -->
+    <div id="dual-game-screen" class="game-screen hidden">
+        <div class="dual-container">
+            <!-- Player 1 / AI Area -->
+            <div class="p-area p1-bg" id="p1-area-box">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:900; font-size:0.85rem; color:var(--danger);" id="p1-name">PLAYER 1</span>
+                    <span style="font-size:1.6rem; font-weight:900; color:var(--danger);" id="p1-score">0</span>
+                </div>
+                <div class="timer-track" style="margin: 8px 0;"><div class="timer-bar" style="background:var(--danger)" id="p1-timer-bar"></div></div>
+                <div class="dual-q" id="p1-question">0 + 0</div>
+                <div class="dual-opts" id="p1-options"></div>
+            </div>
+
+            <!-- Divider Bar -->
+            <div class="dual-mid-bar">
+                <button class="icon-btn" style="width:32px; height:32px; font-size:0.8rem;" onclick="exitGame()">✕</button>
+                <span>लक्ष्य स्कोर: <span id="dual-target-score">10</span></span>
+                <span>VS</span>
+            </div>
+
+            <!-- Player 2 Area -->
+            <div class="p-area p2-bg">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <span style="font-weight:900; font-size:0.85rem; color:var(--success);" id="p2-name">PLAYER 2</span>
+                    <span style="font-size:1.6rem; font-weight:900; color:var(--success);" id="p2-score">0</span>
+                </div>
+                <div class="timer-track" style="margin: 8px 0;"><div class="timer-bar" style="background:var(--success)" id="p2-timer-bar"></div></div>
+                <div class="dual-q" id="p2-question">0 + 0</div>
+                <div class="dual-opts" id="p2-options"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Result Modal -->
+    <div id="result-modal" class="modal-overlay hidden">
+        <div class="modal-card" style="text-align: center;">
+            <div class="res-icon" id="res-emoji">🏆</div>
+            <div class="res-title" id="res-heading">गेम ओवर!</div>
+            <div class="res-score" id="res-sub">अंतिम स्कोर: 0</div>
+            <button class="btn-main" onclick="exitGame()">मुख्य मेनू पर जाएँ</button>
+        </div>
+    </div>
+
+    <script>
+        const DB_KEY = 'SP_Math_Master_DB_1.0';
+
+        const CATEGORIES = [
+            { id: 'add', name: 'जोड़ (+)', icon: '+', color: 'bg-add' },
+            { id: 'sub', name: 'घटाव (-)', icon: '−', color: 'bg-sub' },
+            { id: 'mul', name: 'गुणा (×)', icon: '×', color: 'bg-mul' },
+            { id: 'div', name: 'भाग (÷)', icon: '÷', color: 'bg-div' },
+            { id: 'bodmas', name: 'मिश्रित (BODMAS)', icon: 'B', color: 'bg-bodmas' },
+            { id: 'sq', name: 'वर्ग (x²)', icon: 'x²', color: 'bg-sq' },
+            { id: 'sqrt', name: 'वर्गमूल (√)', icon: '√', color: 'bg-sqrt' },
+            { id: 'cube', name: 'घन (x³)', icon: 'x³', color: 'bg-cube' },
+            { id: 'cbrt', name: 'घनमूल (∛)', icon: '∛', color: 'bg-cbrt' },
+            { id: 'pct', name: 'प्रतिशत (%)', icon: '%', color: 'bg-pct' },
+            { id: 'lcm', name: 'LCM', icon: 'L', color: 'bg-lcm' },
+            { id: 'hcf', name: 'HCF', icon: 'H', color: 'bg-hcf' },
+            { id: 'frac', name: 'भिन्न (Fraction)', icon: '½', color: 'bg-frac' },
+            { id: 'profit', name: 'लाभ-हानि', icon: '₹', color: 'bg-profit' },
+            { id: 'si', name: 'साधारण ब्याज', icon: 'SI', color: 'bg-si' },
+            { id: 'ratio', name: 'अनुपात (Ratio)', icon: ':', color: 'bg-ratio' },
+            { id: 'avg', name: 'औसत (Avg)', icon: 'A', color: 'bg-avg' },
+            { id: 'alg', name: 'समीकरण (Find x)', icon: 'x=', color: 'bg-alg' },
+            { id: 'series', name: 'संख्या श्रृंखला', icon: '...', color: 'bg-series' },
+            { id: 'pow', name: 'घात (Powers)', icon: 'aⁿ', color: 'bg-pow' },
+            { id: 'disc', name: 'छूट (Discount)', icon: '🏷️', color: 'bg-disc' },
+            { id: 'analogy', name: 'सादृश्यता (Analogy)', icon: '::', color: 'bg-analogy' },
+            { id: 'odd_one', name: 'विजातीय छांटना', icon: '≠', color: 'bg-odd' },
+            { id: 'letter_series', name: 'अक्षर श्रृंखला', icon: 'A-Z', color: 'bg-letter' },
+            { id: 'coding', name: 'कोडिंग-डिकोडिंग', icon: 'A=1', color: 'bg-coding' },
+            { id: 'clock', name: 'घड़ी व कोण', icon: '🕒', color: 'bg-clock' },
+            { id: 'ranking', name: 'क्रम परीक्षण', icon: '📊', color: 'bg-ranking' }
+        ];
+
+        let state = {
+            mode: 'solo',
+            cat: 'add',
+            score: 0,
+            lives: 3,
+            p1Score: 0,
+            p2Score: 0,
+            targetScore: 10,
+            currentQuestion: null,
+            p1Q: null,
+            p2Q: null,
+            isGameOver: false,
+            db: {
+                theme: 'dark',
+                sound: true,
+                vibration: true,
+                timerSec: 10,
+                minNum: 1,
+                maxNum: 20
+            },
+            timers: { solo: null, p1: null, p2: null, ai: null }
+        };
+
+        let audioCtx = null;
+
+        function initAudio() {
+            if (!audioCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) audioCtx = new AudioContextClass();
+            }
+            if (audioCtx && audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+        }
+
+        function playBeep(type) {
+            if (!state.db.sound) return;
+            initAudio();
+            if (!audioCtx) return;
+
+            try {
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                const now = audioCtx.currentTime;
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.15);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.2);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'wrong') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(140, now + 0.2);
+                    gain.gain.setValueAtTime(0.25, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.25);
+                } else if (type === 'click') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(400, now);
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.05);
+                    osc.start(now);
+                    osc.stop(now + 0.05);
+                } else if (type === 'win') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(440, now);
+                    osc.frequency.setValueAtTime(554.37, now + 0.1);
+                    osc.frequency.setValueAtTime(659.25, now + 0.2);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                }
+            } catch (e) {
+                console.log("Audio error", e);
+            }
+        }
+
+        function triggerVibration(pattern) {
+            if (state.db.vibration && navigator.vibrate) {
+                navigator.vibrate(pattern);
+            }
+        }
+
+        function loadDatabase() {
+            try {
+                const saved = localStorage.getItem(DB_KEY);
+                if (saved) {
+                    state.db = { ...state.db, ...JSON.parse(saved) };
+                }
+            } catch (e) {
+                console.error("DB Load failed", e);
+            }
+            applyDatabaseSettings();
+        }
+
+        function saveDatabase() {
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(state.db));
+            } catch (e) {
+                console.error("DB Save failed", e);
+            }
+        }
+
+        function applyDatabaseSettings() {
+            document.documentElement.setAttribute('data-theme', state.db.theme);
+            document.getElementById('theme-icon').innerText = state.db.theme === 'dark' ? '☀️' : '🌙';
+            document.getElementById('set-sound').checked = state.db.sound;
+            document.getElementById('set-vib').checked = state.db.vibration;
+            document.getElementById('set-timer').value = state.db.timerSec;
+            document.getElementById('set-min').value = state.db.minNum || 1;
+            document.getElementById('set-max').value = state.db.maxNum || 20;
+        }
+
+        function updateSettings() {
+            state.db.sound = document.getElementById('set-sound').checked;
+            state.db.vibration = document.getElementById('set-vib').checked;
+            state.db.timerSec = parseInt(document.getElementById('set-timer').value) || 0;
+            state.db.minNum = Math.max(1, parseInt(document.getElementById('set-min').value) || 1);
+            state.db.maxNum = Math.max(state.db.minNum + 2, parseInt(document.getElementById('set-max').value) || 20);
+            saveDatabase();
+        }
+
+        function toggleTheme() {
+            state.db.theme = state.db.theme === 'dark' ? 'light' : 'dark';
+            saveDatabase();
+            applyDatabaseSettings();
+            playBeep('click');
+        }
+
+        window.onload = () => {
+            loadDatabase();
+            renderCategoryGrid();
+            document.addEventListener('touchstart', initAudio, { once: true });
+            document.addEventListener('click', initAudio, { once: true });
+        };
+
+        function renderCategoryGrid() {
+            const container = document.getElementById('cat-grid-container');
+            container.innerHTML = CATEGORIES.map(c => `
+                <div class="cat-card" onclick="startGame('${c.id}')">
+                    <div class="cat-icon-circle ${c.color}">${c.icon}</div>
+                    <div class="cat-name">${c.name}</div>
+                </div>
+            `).join('');
+        }
+
+        function selectMode(m) {
+            state.mode = m;
+            playBeep('click');
+            triggerVibration(20);
+            document.querySelectorAll('.mode-card').forEach(el => el.classList.remove('active'));
+            document.getElementById(`mode-${m}`).classList.add('active');
+        }
+
+        function openModal(id) {
+            playBeep('click');
+            document.getElementById(id).classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            playBeep('click');
+            document.getElementById(id).classList.add('hidden');
+        }
+
+        function gcd(a, b) {
+            return !b ? a : gcd(b, a % b);
+        }
+
+        function generateMathProblem(cat) {
+            const min = state.db.minNum || 1;
+            const max = state.db.maxNum || 20;
+            const r = (a, b) => Math.floor(Math.random() * (b - a + 1)) + a;
+
+            let n1, n2, text, ans;
+
+            switch (cat) {
+                case 'add':
+                    n1 = r(min, max); n2 = r(min, max);
+                    text = `${n1} + ${n2}`;
+                    ans = n1 + n2;
+                    break;
+
+                case 'sub':
+                    n1 = r(min, max); n2 = r(min, max);
+                    if (n1 < n2) [n1, n2] = [n2, n1];
+                    text = `${n1} - ${n2}`;
+                    ans = n1 - n2;
+                    break;
+
+                case 'mul':
+                    n1 = r(min, Math.min(max, 50)); n2 = r(2, 15);
+                    text = `${n1} × ${n2}`;
+                    ans = n1 * n2;
+                    break;
+
+                case 'div':
+                    n2 = r(2, 12);
+                    ans = r(min, Math.min(max, 30));
+                    n1 = ans * n2;
+                    text = `${n1} ÷ ${n2}`;
+                    break;
+
+                case 'bodmas': {
+                    let type = r(0, 1);
+                    if (type === 0) {
+                        n1 = r(2, 15); n2 = r(2, 10); let n3 = r(2, 5);
+                        text = `${n1} + ${n2} × ${n3}`;
+                        ans = n1 + (n2 * n3);
+                    } else {
+                        n1 = r(10, 30); n2 = r(2, 10); let n3 = r(2, 5);
+                        if (n1 < n2 * n3) n1 = (n2 * n3) + r(1, 10);
+                        text = `${n1} - ${n2} × ${n3}`;
+                        ans = n1 - (n2 * n3);
+                    }
+                    break;
+                }
+
+                case 'sq':
+                    n1 = r(min, Math.min(max, 30));
+                    text = `${n1}²`;
+                    ans = n1 * n1;
+                    break;
+
+                case 'sqrt':
+                    ans = r(min, Math.min(max, 30));
+                    let sqVal = ans * ans;
+                    text = `√${sqVal}`;
+                    break;
+
+                case 'cube':
+                    n1 = r(Math.max(1, min), Math.min(max, 15));
+                    text = `${n1}³`;
+                    ans = n1 * n1 * n1;
+                    break;
+
+                case 'cbrt':
+                    ans = r(Math.max(1, min), Math.min(max, 15));
+                    let cbVal = ans * ans * ans;
+                    text = `∛${cbVal}`;
+                    break;
+
+                case 'pct': {
+                    const pcts = [10, 20, 25, 30, 40, 50, 75, 80];
+                    n1 = pcts[r(0, pcts.length - 1)];
+                    n2 = r(1, Math.max(2, Math.floor(max / 10))) * 10;
+                    text = `${n2} का ${n1}%`;
+                    ans = (n1 / 100) * n2;
+                    break;
+                }
+
+                case 'lcm':
+                    n1 = r(2, Math.min(max, 20));
+                    n2 = r(2, Math.min(max, 20));
+                    ans = (n1 * n2) / gcd(n1, n2);
+                    text = `LCM (${n1}, ${n2})`;
+                    break;
+
+                case 'hcf':
+                    n1 = r(2, Math.min(max, 30));
+                    n2 = r(2, Math.min(max, 30));
+                    ans = gcd(n1, n2);
+                    text = `HCF (${n1}, ${n2})`;
+                    break;
+
+                case 'frac': {
+                    let d = r(2, 8);
+                    let a = r(1, d - 1);
+                    let b = r(1, d - 1);
+                    text = `${a}/${d} + ${b}/${d}`;
+                    let sum = a + b;
+                    let g = gcd(sum, d);
+                    let num = sum / g;
+                    let den = d / g;
+                    ans = den === 1 ? `${num}` : `${num}/${den}`;
+                    break;
+                }
+
+                case 'profit': {
+                    let cp = r(2, 20) * 50;
+                    let pPct = [10, 20, 25, 30, 50][r(0, 4)];
+                    let isProfit = Math.random() > 0.4;
+                    if (isProfit) {
+                        text = `CP = ₹${cp}\nलाभ = ${pPct}%\nSP = ?`;
+                        ans = cp + (cp * pPct / 100);
+                    } else {
+                        text = `CP = ₹${cp}\nहानि = ${pPct}%\nSP = ?`;
+                        ans = cp - (cp * pPct / 100);
+                    }
+                    break;
+                }
+
+                case 'si': {
+                    let p = r(2, 20) * 100;
+                    let rate = [5, 10, 12, 15, 20][r(0, 4)];
+                    let time = r(1, 5);
+                    text = `P = ₹${p}, R = ${rate}%, T = ${time} वर्ष\nसाधारण ब्याज (SI) = ?`;
+                    ans = (p * rate * time) / 100;
+                    break;
+                }
+
+                case 'ratio': {
+                    let r1 = r(1, 5);
+                    let r2 = r(1, 5);
+                    while (r1 === r2) r2 = r(1, 5);
+                    let multiplier = r(2, 10) * 5;
+                    let total = (r1 + r2) * multiplier;
+                    let askFirst = Math.random() > 0.5;
+                    text = `A:B = ${r1}:${r2}\nकुल योग = ${total}\n${askFirst ? 'A' : 'B'} = ?`;
+                    ans = askFirst ? r1 * multiplier : r2 * multiplier;
+                    break;
+                }
+
+                case 'avg': {
+                    let count = r(3, 5);
+                    let targetAvg = r(10, 40);
+                    let nums = [];
+                    let sum = 0;
+                    for (let i = 0; i < count - 1; i++) {
+                        let dev = r(-5, 5);
+                        nums.push(targetAvg + dev);
+                        sum += (targetAvg + dev);
+                    }
+                    let lastNum = (targetAvg * count) - sum;
+                    nums.push(lastNum);
+                    text = `औसत ज्ञात करें:\n${nums.join(', ')}`;
+                    ans = targetAvg;
+                    break;
+                }
+
+                case 'alg': {
+                    ans = r(1, 20);
+                    let coef = r(2, 6);
+                    let constant = r(2, 15);
+                    let rhs = (coef * ans) + constant;
+                    text = `${coef}x + ${constant} = ${rhs}\nx = ?`;
+                    break;
+                }
+
+                case 'series': {
+                    let type = r(0, 2);
+                    if (type === 0) {
+                        let start = r(2, 10);
+                        let diff = r(2, 8);
+                        text = `${start}, ${start + diff}, ${start + (diff * 2)}, ${start + (diff * 3)}, ?`;
+                        ans = start + (diff * 4);
+                    } else if (type === 1) {
+                        let start = r(1, 6);
+                        text = `${start*start}, ${(start+1)*(start+1)}, ${(start+2)*(start+2)}, ${(start+3)*(start+3)}, ?`;
+                        ans = (start + 4) * (start + 4);
+                    } else {
+                        let base = r(2, 5);
+                        text = `${base}, ${base*2}, ${base*4}, ${base*8}, ?`;
+                        ans = base * 16;
+                    }
+                    break;
+                }
+
+                case 'pow': {
+                    let base = r(2, 5);
+                    let exp = base === 2 ? r(2, 8) : (base === 3 ? r(2, 5) : r(2, 4));
+                    text = `${base}<sup>${exp}</sup>`;
+                    ans = Math.pow(base, exp);
+                    break;
+                }
+
+                case 'disc': {
+                    let mrp = r(2, 20) * 50;
+                    let discPct = [10, 20, 25, 30, 50][r(0, 4)];
+                    text = `MRP = ₹${mrp}\nछूट = ${discPct}%\nछूट राशि = ?`;
+                    ans = (mrp * discPct) / 100;
+                    break;
+                }
+
+                case 'analogy': {
+                    let type = r(0, 2);
+                    if (type === 0) {
+                        n1 = r(2, 10);
+                        n2 = r(2, 12);
+                        text = `${n1} : ${n1 * n1} :: ${n2} : ?`;
+                        ans = n2 * n2;
+                    } else if (type === 1) {
+                        n1 = r(2, 10);
+                        let mult = r(3, 8);
+                        n2 = r(3, 12);
+                        text = `${n1} : ${n1 * mult} :: ${n2} : ?`;
+                        ans = n2 * mult;
+                    } else {
+                        n1 = r(2, 5);
+                        n2 = r(2, 5);
+                        while (n1 === n2) n2 = r(2, 5);
+                        text = `${n1} : ${n1 * n1 * n1} :: ${n2} : ?`;
+                        ans = n2 * n2 * n2;
+                    }
+                    break;
+                }
+
+                case 'odd_one': {
+                    let type = r(0, 1);
+                    if (type === 0) {
+                        let nums = [4, 9, 16, 25, 36, 49, 64, 81];
+                        let selected = [];
+                        while (selected.length < 3) {
+                            let item = nums[r(0, nums.length - 1)];
+                            if (!selected.includes(item)) selected.push(item);
+                        }
+                        ans = selected[0] + r(1, 3);
+                        let all = [...selected, ans].sort(() => Math.random() - 0.5);
+                        text = `विजातीय संख्या चुनें:\n${all.join(', ')}`;
+                    } else {
+                        let base = r(2, 8);
+                        let mults = [base * 2, base * 3, base * 4];
+                        ans = (base * 5) + 1;
+                        let all = [...mults, ans].sort(() => Math.random() - 0.5);
+                        text = `विजातीय संख्या चुनें:\n${all.join(', ')}`;
+                    }
+                    break;
+                }
+
+                case 'letter_series': {
+                    const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                    let step = r(2, 4);
+                    let start = r(0, 12);
+                    let s1 = alpha[start];
+                    let s2 = alpha[start + step];
+                    let s3 = alpha[start + (step * 2)];
+                    text = `${s1}, ${s2}, ${s3}, ?`;
+                    ans = alpha[start + (step * 3)];
+                    break;
+                }
+
+                case 'coding': {
+                    const alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                    const words = ["CAT", "DOG", "BAT", "PEN", "CUP", "BUS", "BOX"];
+                    let targetWord = words[r(0, words.length - 1)];
+                    let sum = 0;
+                    for (let ch of targetWord) {
+                        sum += (alpha.indexOf(ch) + 1);
+                    }
+                    text = `यदि A=1, B=2 ...\n${targetWord} = ?`;
+                    ans = sum;
+                    break;
+                }
+
+                case 'clock': {
+                    const times = [
+                        { q: "3:00 बजे सुइयों के बीच कोण?", a: "90°" },
+                        { q: "6:00 बजे सुइयों के बीच कोण?", a: "180°" },
+                        { q: "4:00 बजे सुइयों के बीच कोण?", a: "120°" },
+                        { q: "2:00 बजे सुइयों के बीच कोण?", a: "60°" },
+                        { q: "1 घंटे में मिनट की सुई कितना घूमती है?", a: "360°" },
+                        { q: "1 मिनट में मिनट की सुई कितना घूमती है?", a: "6°" }
+                    ];
+                    let chosen = times[r(0, times.length - 1)];
+                    text = chosen.q;
+                    ans = chosen.a;
+                    break;
+                }
+
+                case 'ranking': {
+                    let top = r(3, 15);
+                    let bot = r(5, 20);
+                    text = `मोहन ऊपर से ${top}वाँ और नीचे से ${bot}वाँ है।\nकुल छात्र = ?`;
+                    ans = top + bot - 1;
+                    break;
+                }
+
+                default:
+                    n1 = r(1, 10); n2 = r(1, 10);
+                    text = `${n1} + ${n2}`;
+                    ans = n1 + n2;
+                    break;
+            }
+
+            return { text, ans };
+        }
+
+        function startGame(catId) {
+            playBeep('click');
+            triggerVibration(40);
+            state.cat = catId;
+            state.score = 0;
+            state.lives = 3;
+            state.p1Score = 0;
+            state.p2Score = 0;
+            state.isGameOver = false;
+
+            if (state.mode === 'solo') {
+                document.getElementById('solo-game-screen').classList.remove('hidden');
+                document.getElementById('solo-cat-display').innerText = CATEGORIES.find(c => c.id === catId).name;
+                updateLivesDisplay();
+                nextSoloQuestion();
+            } else {
+                document.getElementById('dual-game-screen').classList.remove('hidden');
+                document.getElementById('p1-name').innerText = state.mode === 'vs_ai' ? '🤖 AI' : 'PLAYER 1';
+                document.getElementById('p2-name').innerText = state.mode === 'vs_ai' ? '🧑 YOU' : 'PLAYER 2';
+                
+                let p1Box = document.getElementById('p1-area-box');
+                if (state.mode === 'pass_play') {
+                    p1Box.classList.add('rotate-180');
+                } else {
+                    p1Box.classList.remove('rotate-180');
+                }
+
+                nextDualQuestion(1);
+                nextDualQuestion(2);
+            }
+        }
+
+        function exitGame() {
+            playBeep('click');
+            state.isGameOver = true;
+            Object.values(state.timers).forEach(clearInterval);
+            clearTimeout(state.timers.ai);
+
+            document.getElementById('solo-game-screen').classList.add('hidden');
+            document.getElementById('dual-game-screen').classList.add('hidden');
+            document.getElementById('result-modal').classList.add('hidden');
+        }
+
+        function gameOver(title, subText, emoji) {
+            state.isGameOver = true;
+            Object.values(state.timers).forEach(clearInterval);
+            clearTimeout(state.timers.ai);
+
+            document.getElementById('res-emoji').innerText = emoji;
+            document.getElementById('res-heading').innerText = title;
+            document.getElementById('res-sub').innerText = subText;
+
+            openModal('result-modal');
+        }
+
+        function nextSoloQuestion() {
+            if (state.isGameOver) return;
+            clearInterval(state.timers.solo);
+
+            let q = generateMathProblem(state.cat);
+            state.currentQuestion = q;
+
+            document.getElementById('solo-question-text').innerHTML = q.text;
+            document.getElementById('solo-score-display').innerText = state.score;
+
+            renderOptions(document.getElementById('solo-options-container'), q.ans, 0);
+
+            if (state.db.timerSec > 0) {
+                startTimer('solo', state.db.timerSec);
+            } else {
+                document.getElementById('solo-timer-bar').style.width = '100%';
+            }
+        }
+
+        function renderOptions(container, correctAns, player) {
+            let opts = new Set([correctAns]);
+            let isNumeric = typeof correctAns === 'number';
+
+            if (isNumeric) {
+                let attempts = 0;
+                let spread = Math.max(3, Math.floor(Math.abs(correctAns) * 0.35));
+
+                while (opts.size < 4 && attempts < 40) {
+                    attempts++;
+                    let dev = Math.floor(Math.random() * spread) + 1;
+                    let val = Math.random() > 0.5 ? correctAns + dev : correctAns - dev;
+                    if (correctAns >= 0 && val < 0) continue;
+                    opts.add(val);
+                }
+
+                let extra = 1;
+                while (opts.size < 4) {
+                    opts.add(correctAns + extra);
+                    extra++;
+                }
+            } else if (String(correctAns).endsWith('°')) {
+                let numericVal = parseInt(correctAns);
+                let angles = [30, 60, 90, 120, 150, 180, 210, 240, 270, 300, 330, 360];
+                angles.forEach(ang => {
+                    if (opts.size < 4 && ang !== numericVal) opts.add(`${ang}°`);
+                });
+            } else if (typeof correctAns === 'string' && correctAns.length === 1 && /[A-Z]/.test(correctAns)) {
+                let alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+                let idx = alpha.indexOf(correctAns);
+                let offsets = [1, -1, 2, -2, 3, -3];
+                for (let off of offsets) {
+                    if (opts.size >= 4) break;
+                    let targetIdx = (idx + off + 26) % 26;
+                    opts.add(alpha[targetIdx]);
+                }
+            } else {
+                // String / Fraction Options
+                let parts = String(correctAns).split('/');
+                if (parts.length === 2) {
+                    let n = parseInt(parts[0]);
+                    let d = parseInt(parts[1]);
+                    opts.add(`${n + 1}/${d}`);
+                    opts.add(`${Math.max(1, n - 1)}/${d}`);
+                    opts.add(`${n}/${d + 1}`);
+                } else {
+                    opts.add("1/2");
+                    opts.add("3/4");
+                    opts.add("2/3");
+                }
+            }
+
+            let arr = Array.from(opts).sort(() => Math.random() - 0.5);
+
+            container.innerHTML = arr.map(v => `
+                <button class="opt-btn ${player !== 0 ? 'dual-btn' : ''}" onclick="handleAnswer('${v}', this, ${player})">${v}</button>
+            `).join('');
+        }
+
+        function updateLivesDisplay() {
+            document.getElementById('solo-lives-display').innerText = '❤️'.repeat(state.lives) + '🖤'.repeat(3 - state.lives);
+        }
+
+        function handleAnswer(val, btn, player) {
+            if (state.isGameOver || btn.classList.contains('disabled')) return;
+
+            let parent = btn.parentElement;
+            Array.from(parent.children).forEach(b => b.classList.add('disabled'));
+
+            let targetQ = player === 0 ? state.currentQuestion : (player === 1 ? state.p1Q : state.p2Q);
+            let isCorrect = String(val) === String(targetQ.ans);
+
+            if (isCorrect) {
+                btn.classList.add('correct');
+                playBeep('correct');
+                triggerVibration([30, 30]);
+            } else {
+                btn.classList.add('wrong');
+                playBeep('wrong');
+                triggerVibration(150);
+
+                Array.from(parent.children).forEach(b => {
+                    if (String(b.innerText) === String(targetQ.ans)) b.classList.add('correct');
+                });
+            }
+
+            if (player === 0) {
+                if (isCorrect) {
+                    state.score++;
+                    setTimeout(nextSoloQuestion, 400);
+                } else {
+                    state.lives--;
+                    updateLivesDisplay();
+                    if (state.lives <= 0) {
+                        setTimeout(() => {
+                            playBeep('win');
+                            gameOver('गेम ओवर!', `आपका अंतिम स्कोर: ${state.score}`, '💔');
+                        }, 500);
+                    } else {
+                        setTimeout(nextSoloQuestion, 800);
+                    }
+                }
+            } else {
+                if (isCorrect) {
+                    if (player === 1) state.p1Score++; else state.p2Score++;
+                } else {
+                    if (player === 1) state.p1Score = Math.max(0, state.p1Score - 1);
+                    else state.p2Score = Math.max(0, state.p2Score - 1);
+                }
+
+                document.getElementById('p1-score').innerText = state.p1Score;
+                document.getElementById('p2-score').innerText = state.p2Score;
+
+                if (checkDualWin()) return;
+                setTimeout(() => nextDualQuestion(player), 600);
+            }
+        }
+
+        function nextDualQuestion(player) {
+            if (state.isGameOver) return;
+
+            let q = generateMathProblem(state.cat);
+            if (player === 1) state.p1Q = q; else state.p2Q = q;
+
+            document.getElementById(`p${player}-question`).innerHTML = q.text;
+            renderOptions(document.getElementById(`p${player}-options`), q.ans, player);
+
+            if (state.db.timerSec > 0) {
+                startTimer(player === 1 ? 'p1' : 'p2', state.db.timerSec);
+            }
+
+            if (player === 1 && state.mode === 'vs_ai') {
+                triggerAIResponse();
+            }
+        }
+
+        function triggerAIResponse() {
+            clearTimeout(state.timers.ai);
+            if (state.isGameOver || state.mode !== 'vs_ai') return;
+
+            const heavyCats = ['lcm', 'hcf', 'bodmas', 'cube', 'cbrt', 'si', 'profit', 'alg', 'series'];
+            const isComplex = heavyCats.includes(state.cat);
+
+            let minDelay = isComplex ? 1400 : 900;
+            let maxDelay = isComplex ? 2800 : 1800;
+
+            if (state.p2Score > state.p1Score) {
+                minDelay = Math.max(600, minDelay - 300);
+                maxDelay = Math.max(1200, maxDelay - 500);
+            }
+
+            const delay = Math.floor(Math.random() * (maxDelay - minDelay + 1)) + minDelay;
+
+            state.timers.ai = setTimeout(() => {
+                if (state.isGameOver || state.mode !== 'vs_ai') return;
+
+                let opts = document.getElementById('p1-options').children;
+                if (!opts || opts.length === 0) return;
+
+                let isCorrect = Math.random() < 0.90;
+                let targetVal = isCorrect ? state.p1Q.ans : opts[Math.floor(Math.random() * opts.length)].innerText;
+                let btn = Array.from(opts).find(b => String(b.innerText) === String(targetVal)) || opts[0];
+
+                handleAnswer(targetVal, btn, 1);
+            }, delay);
+        }
+
+        function checkDualWin() {
+            const target = state.targetScore;
+            let p1Title = state.mode === 'vs_ai' ? '🤖 AI' : 'PLAYER 1';
+            let p2Title = state.mode === 'vs_ai' ? '🧑 YOU' : 'PLAYER 2';
+
+            if (state.p1Score >= target) {
+                playBeep('win');
+                gameOver(`${p1Title} जीता!`, `${p1Title}: ${state.p1Score} | ${p2Title}: ${state.p2Score}`, '🏆');
+                return true;
+            } else if (state.p2Score >= target) {
+                playBeep('win');
+                gameOver(`${p2Title} जीता!`, `${p2Title}: ${state.p2Score} | ${p1Title}: ${state.p1Score}`, '🎉');
+                return true;
+            }
+            return false;
+        }
+
+        function startTimer(type, seconds) {
+            clearInterval(state.timers[type]);
+            let bar = document.getElementById(`${type}-timer-bar`);
+            if (!bar) return;
+
+            bar.style.transition = 'none';
+            bar.style.width = '100%';
+            void bar.offsetWidth;
+
+            bar.style.transition = `width ${seconds}s linear`;
+            bar.style.width = '0%';
+
+            state.timers[type] = setTimeout(() => {
+                if (state.isGameOver) return;
+                playBeep('wrong');
+                if (type === 'solo') {
+                    state.lives--;
+                    updateLivesDisplay();
+                    if (state.lives <= 0) {
+                        gameOver('समय समाप्त!', `अंतिम स्कोर: ${state.score}`, '⏰');
+                    } else {
+                        nextSoloQuestion();
+                    }
+                } else {
+                    nextDualQuestion(type === 'p1' ? 1 : 2);
+                }
+            }, seconds * 1000);
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SP Mario Run | SP DEV 22</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,sans-serif;background:linear-gradient(160deg,#0b1020,#1e1b4b 55%,#0b1020);color:#e2e8f0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:16px}
+header{text-align:center;margin-bottom:10px}
+header h1{font-size:24px;color:#fff}
+header p{color:#a5b4fc;font-size:13px;margin-top:2px}
+.stats{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap;justify-content:center}
+.box{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:12px;padding:6px 14px;text-align:center;min-width:76px}
+.box small{display:block;font-size:11px;color:#a5b4fc}
+.box b{font-size:18px;color:#fff}
+#gameCanvas{background:linear-gradient(#38bdf8,#bae6fd);border-radius:14px;width:min(94vw,640px);height:300px;display:block;touch-action:none}
+.controls{display:flex;gap:10px;margin-top:12px}
+.controls button{padding:13px 20px;border:0;border-radius:12px;font-size:16px;font-weight:700;cursor:pointer}
+#jumpBtn{background:#dc2626;color:#fff;flex:1}
+#startBtn{background:#16a34a;color:#fff}
+button:active{transform:scale(.96)}
+.hint{color:#94a3b8;font-size:13px;text-align:center;margin-top:10px;line-height:1.6}
+#overlay{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:10}
+#overlay.show{display:flex}
+.panel{background:#fff;color:#1e293b;border-radius:18px;padding:28px 22px;text-align:center;max-width:320px;margin:16px}
+.panel h2{font-size:24px;margin-bottom:8px}
+.panel p{font-size:15px;line-height:1.6;color:#475569;margin-bottom:16px}
+.panel button{background:#dc2626;color:#fff;padding:12px 22px;border:0;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer}
+footer{margin-top:auto;padding-top:20px;color:#64748b;font-size:12px}
+a{color:#a5b4fc}
+</style>
+</head>
+<body>
+<header><h1>🍄 SP Mario Run</h1><p>SP DEV 22 • Daudo, kudo, coins collect karo!</p></header>
+<div class="stats">
+  <div class="box"><small>Score</small><b id="score">0</b></div>
+  <div class="box"><small>Coins 🪙</small><b id="coins">0</b></div>
+  <div class="box"><small>Lives ❤️</small><b id="lives">3</b></div>
+  <div class="box"><small>Best</small><b id="best">0</b></div>
+</div>
+<canvas id="gameCanvas" width="640" height="300"></canvas>
+<div class="controls">
+  <button id="jumpBtn">⬆️ JUMP</button>
+  <button id="startBtn">▶ Start</button>
+</div>
+<p class="hint">⌨️ Space / ↑ dabakar kudo • 🪙 Coins = +10 • 👾 Enemy par kudkar stomp karo = +25<br>🕳️ Gaddhe me giro ya enemy se takrao to 1 life jayegi • Speed badhti jayegi!</p>
+<div id="overlay"><div class="panel"><h2 id="overlayTitle">Game Over!</h2><p id="overlayText"></p><button id="overlayBtn">🔄 Phir Se Khelo</button></div></div>
+<footer>© 2026 SP DEV 22 • <a href="../index.html">← Main Page</a> • Original art — koi copyrighted sprite nahi</footer>
+<script>
+var canvas=document.getElementById('gameCanvas'), ctx=canvas.getContext('2d');
+var scoreEl=document.getElementById('score'), coinsEl=document.getElementById('coins'), livesEl=document.getElementById('lives'), bestEl=document.getElementById('best');
+var overlay=document.getElementById('overlay'), overlayTitle=document.getElementById('overlayTitle'), overlayText=document.getElementById('overlayText');
+var score=0, coins=0, lives=3, bonus=0, best=+(localStorage.getItem('sp_mario_best')||0);
+var running=false, gameOver=false, speed=4, frame=0, dist=0;
+var groundY=250;
+var player={x:80,y:groundY-44,w:30,h:44,vy:0,onGround:true};
+var enemies=[], coinsArr=[], pits=[], clouds=[];
+bestEl.textContent=best;
+function reset(){
+  score=0;coins=0;lives=3;speed=4;frame=0;dist=0;bonus=0;gameOver=false;
+  player.y=groundY-44;player.vy=0;player.onGround=true;
+  enemies=[];coinsArr=[];pits=[];clouds=[];
+  for(var i=0;i<4;i++)clouds.push({x:Math.random()*640,y:30+Math.random()*60,s:0.6+Math.random()*0.7});
+  updateHUD();overlay.classList.remove('show');
+}
+function updateHUD(){scoreEl.textContent=score;coinsEl.textContent=coins;livesEl.textContent='❤️'.repeat(lives)||'0';bestEl.textContent=best;}
+function spawn(){
+  var r=Math.random();
+  if(r<0.4)enemies.push({x:660,w:30,h:26,y:groundY-26});
+  else if(r<0.7)coinsArr.push({x:660,y:groundY-70,got:false});
+  else pits.push({x:660,w:70+Math.random()*40});
+}
+function jump(){if(!running||gameOver)return;if(player.onGround){player.vy=-13;player.onGround=false;}}
+function loseLife(msg){
+  lives--;updateHUD();
+  if(lives<=0){endGame();}
+  else{player.x=80;player.y=groundY-44;player.vy=0;player.onGround=true;enemies=[];pits=[];}
+}
+function endGame(){
+  gameOver=true;running=false;
+  if(score>best){best=score;localStorage.setItem('sp_mario_best',best);}
+  bestEl.textContent=best;
+  overlayTitle.textContent='🏁 Game Over!';
+  overlayText.textContent='Score: '+score+' • Coins: '+coins+' • Best: '+best;
+  overlay.classList.add('show');
+  document.getElementById('startBtn').textContent='▶ Start';
+}
+function rectsOverlap(a,b){return a.x<b.x+b.w&&a.x+a.w>b.x&&a.y<b.y+b.h&&a.y+a.h>b.y;}
+function loop(){
+  if(!running)return;
+  requestAnimationFrame(loop);
+  frame++;dist+=speed;score=Math.floor(dist/10)+coins*10+bonus;
+  if(frame%90===0)spawn();
+  if(frame%600===0)speed+=0.5;
+  // physics
+  player.vy+=0.7;player.y+=player.vy;
+  if(player.y>=groundY-player.h){player.y=groundY-player.h;player.vy=0;player.onGround=true;}
+  // clouds
+  for(var i=0;i<clouds.length;i++){clouds[i].x-=0.5;if(clouds[i].x<-60){clouds[i].x=660;clouds[i].y=30+Math.random()*60;}}
+  // move objects
+  var k;
+  for(k=enemies.length-1;k>=0;k--){enemies[k].x-=speed;if(enemies[k].x<-40)enemies.splice(k,1);}
+  for(k=coinsArr.length-1;k>=0;k--){coinsArr[k].x-=speed;if(coinsArr[k].x<-20)coinsArr.splice(k,1);}
+  for(k=pits.length-1;k>=0;k--){pits[k].x-=speed;if(pits[k].x+pits[k].w<-10)pits.splice(k,1);}
+  // collisions
+  for(k=enemies.length-1;k>=0;k--){
+    var e=enemies[k];
+    if(rectsOverlap(player,{x:e.x,y:e.y,w:e.w,h:e.h})){
+      if(player.vy>2&&player.y+player.h-e.y<18){enemies.splice(k,1);bonus+=25;player.vy=-9;coinsEl.textContent=coins;}
+      else{loseLife();break;}
+    }
+  }
+  for(k=coinsArr.length-1;k>=0;k--){
+    var c=coinsArr[k];
+    if(rectsOverlap(player,{x:c.x-10,y:c.y-10,w:20,h:20})){coinsArr.splice(k,1);coins++;}
+  }
+  // pit fall
+  var overPit=false;
+  for(k=0;k<pits.length;k++){if(player.x+player.w>pits[k].x+4&&player.x<pits[k].x+pits[k].w-4){overPit=true;}}
+  if(overPit&&player.onGround&&player.y>=groundY-player.h){loseLife();}
+  updateHUD();draw();
+}
+function draw(){
+  ctx.clearRect(0,0,640,300);
+  // sky clouds
+  ctx.fillStyle='rgba(255,255,255,.85)';
+  for(var i=0;i<clouds.length;i++){var cl=clouds[i];ctx.beginPath();ctx.ellipse(cl.x,cl.y,30*cl.s,14*cl.s,0,0,Math.PI*2);ctx.fill();}
+  // ground (skip pits)
+  ctx.fillStyle='#16a34a';ctx.fillRect(0,groundY,640,50);
+  ctx.fillStyle='#92400e';ctx.fillRect(0,groundY+14,640,36);
+  for(var p=0;p<pits.length;p++){ctx.fillStyle='#38bdf8';ctx.fillRect(pits[p].x,groundY,pits[p].w,50);}
+  // coins
+  for(var c=0;c<coinsArr.length;c++){ctx.fillStyle='#facc15';ctx.beginPath();ctx.arc(coinsArr[c].x,coinsArr[c].y,10,0,Math.PI*2);ctx.fill();ctx.strokeStyle='#a16207';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#a16207';ctx.font='bold 12px sans-serif';ctx.textAlign='center';ctx.fillText('₹',coinsArr[c].x,coinsArr[c].y+4);}
+  // enemies (green blobs)
+  for(var e=0;e<enemies.length;e++){var en=enemies[e];ctx.fillStyle='#22c55e';ctx.beginPath();ctx.arc(en.x+15,en.y+13,15,Math.PI,0);ctx.fill();ctx.fillRect(en.x,en.y+13,30,13);ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(en.x+9,en.y+10,4,0,Math.PI*2);ctx.arc(en.x+21,en.y+10,4,0,Math.PI*2);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(en.x+9,en.y+10,2,0,Math.PI*2);ctx.arc(en.x+21,en.y+10,2,0,Math.PI*2);ctx.fill();}
+  // player (original runner: red cap, blue overalls)
+  var px=player.x, py=player.y;
+  ctx.fillStyle='#dc2626';ctx.fillRect(px+2,py-2,26,10);ctx.fillRect(px+22,py+2,10,5); // cap
+  ctx.fillStyle='#fcd9b8';ctx.fillRect(px+4,py+8,22,14); // face
+  ctx.fillStyle='#111';ctx.fillRect(px+8,py+12,3,3);ctx.fillRect(px+19,py+12,3,3); // eyes
+  ctx.fillStyle='#2563eb';ctx.fillRect(px+2,py+22,26,16); // shirt/overalls
+  ctx.fillStyle='#facc15';ctx.fillRect(px+10,py+22,4,6);ctx.fillRect(px+16,py+22,4,6); // buttons
+  ctx.fillStyle='#1e293b';ctx.fillRect(px+4,py+38,10,6);ctx.fillRect(px+16,py+38,10,6); // shoes
+  // score pop handled by HUD
+  if(!running&&!gameOver){ctx.fillStyle='rgba(0,0,0,.55)';ctx.fillRect(0,0,640,300);ctx.fillStyle='#fff';ctx.font='bold 22px sans-serif';ctx.textAlign='center';ctx.fillText('Start dabao aur daudo! 🏃',320,140);}
+}
+document.getElementById('startBtn').addEventListener('click',function(){
+  if(running)return;reset();running=true;this.textContent='⏸ Running...';requestAnimationFrame(loop);
+});
+document.getElementById('jumpBtn').addEventListener('click',jump);
+document.getElementById('overlayBtn').addEventListener('click',function(){reset();running=true;document.getElementById('startBtn').textContent='⏸ Running...';requestAnimationFrame(loop);});
+document.addEventListener('keydown',function(e){if(e.code==='Space'||e.key==='ArrowUp'){e.preventDefault();jump();}});
+canvas.addEventListener('touchstart',function(e){e.preventDefault();jump();},{passive:false});
+reset();draw();
+</script>
+</body>
+</html>

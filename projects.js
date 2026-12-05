@@ -57,30 +57,6 @@ const PROJECTS = [
     download: "apps/bstc-2027.html"
   },
   {
-    id: "water-supply-demo",
-    category: "web-apps",
-    icon: "💧",
-    name: "Water Supply Demo — Suroth",
-    desc: "सुरोठ (हिंडौन, राजस्थान) के लिए water supply demo — User/Admin login (Demo PIN: 1234), bill देखो, notice board और complaint system के साथ।",
-    tags: ["Demo", "Hindi", "Utility"],
-    color: "#0284c7",
-    color2: "#0e7490",
-    open: "water-supply-demo.html",
-    download: "water-supply-demo.html"
-  },
-  {
-    id: "diwali-greeting",
-    category: "web-apps",
-    icon: "🪔",
-    name: "Diwali Greeting Page",
-    desc: "अपने नाम वाला Diwali wish page बनाओ और link दोस्तों को भेजो — खोलने पर नाम के साथ शुभकामनाएँ और आतिशबाज़ी दिखेगी!",
-    tags: ["Diwali", "Greeting", "Share"],
-    color: "#db2777",
-    color2: "#ea580c",
-    open: "diwali.html",
-    download: "diwali.html"
-  },
-  {
     id: "diwali-dhamaka",
     category: "web-games",
     icon: "🎆",
@@ -105,6 +81,66 @@ const PROJECTS = [
     download: "games/colours-crush.html"
   },
   {
+    id: "sp-math-master",
+    category: "web-games",
+    icon: "🧮",
+    name: "SP Math Master",
+    desc: "Maths ki speed badhao! CET / SSC style sawal — jod, ghatana, guna, bhag, HCF-LCM, profit-loss, average, algebra aur bhi bahut kuch. Timer, lives aur best score ke saath.",
+    tags: ["Maths", "Exam", "Quiz", "CET / SSC"],
+    color: "#0ea5e9",
+    color2: "#6366f1",
+    open: "games/sp-math-master.html",
+    download: "games/sp-math-master.html"
+  },
+  {
+    id: "game-2048",
+    category: "web-games",
+    icon: "🔢",
+    name: "2048 — Number Puzzle",
+    desc: "Tiles ko slide karke jodo aur 2048 banao! Keyboard ya swipe se khelo, best score save hota hai.",
+    tags: ["Game", "Puzzle", "Numbers"],
+    color: "#f59e0b",
+    color2: "#ea580c",
+    open: "games/2048.html",
+    download: "games/2048.html"
+  },
+  {
+    id: "mario-run",
+    category: "web-games",
+    icon: "🍄",
+    name: "SP Mario Run",
+    desc: "Side-scrolling platform adventure — daudo, kudo, coins collect karo aur enemies ko stomp karo! Keyboard ya touch buttons se khelo.",
+    tags: ["Game", "Platform", "Adventure"],
+    color: "#dc2626",
+    color2: "#16a34a",
+    open: "games/mario-run.html",
+    download: "games/mario-run.html"
+  },
+  {
+    id: "car-racing",
+    category: "web-games",
+    icon: "🏎️",
+    name: "Car Racing",
+    desc: "Traffic se bachkar tez daudo! Speed badhti jayegi, coins collect karo aur apna best distance banao.",
+    tags: ["Game", "Racing", "Arcade"],
+    color: "#0891b2",
+    color2: "#1e3a8a",
+    open: "games/car-racing.html",
+    download: "games/car-racing.html"
+  },
+  {
+    id: "brick-breaker-numbers",
+    category: "web-games",
+    icon: "🧱",
+    name: "Brick Breaker — Numbers",
+    desc: "Numbered bricks todo! Har brick ka number hi uske points hain — ascending order me todne par combo bonus. Paddle, ball aur levels ke saath.",
+    tags: ["Game", "Arcade", "Numbers"],
+    color: "#7c3aed",
+    color2: "#db2777",
+    open: "games/brick-breaker-numbers.html",
+    download: "games/brick-breaker-numbers.html"
+  },
+  {
     id: "sp-launcher",
     category: "android-apps",
     icon: "🚀",
@@ -117,5 +153,45 @@ const PROJECTS = [
     openLabel: "View on GitHub",
     download: "https://github.com/sp-dev-22/sp-launcher/releases",
     downloadLabel: "Download APK"
+  },
+  {
+    id: "sp-player",
+    category: "android-apps",
+    icon: "🎵",
+    name: "SP Player",
+    desc: "Bilkul offline, halka audio-video player — kam RAM wale phones ke liye. No internet, no ads, no account.",
+    tags: ["Android", "Music", "Video", "Offline"],
+    color: "#0ea5e9",
+    color2: "#0369a1",
+    open: "https://github.com/sp-dev-22/sp-player",
+    openLabel: "View on GitHub",
+    download: "https://github.com/sp-dev-22/sp-player/releases",
+    downloadLabel: "Download APK"
+  },
+  {
+    id: "my-pet-golu",
+    category: "android-apps",
+    icon: "🐶",
+    name: "Golu Study Buddy",
+    desc: "Golu — tumhara AI study buddy! Gemini se chat, PDFs se quiz/notes, voice talk, reader aur library. Home screen par rehne wala cute companion.",
+    tags: ["Android", "AI", "Study", "Gemini"],
+    color: "#f59e0b",
+    color2: "#ea580c",
+    open: "https://github.com/sp-dev-22/my-pet-golu",
+    openLabel: "View on GitHub",
+    download: "https://github.com/sp-dev-22/my-pet-golu/releases",
+    downloadLabel: "Download APK"
+  },
+  {
+    id: "sp-web-os",
+    category: "android-apps",
+    icon: "🌐",
+    name: "SP WEB OS",
+    desc: "Single-file HTML se APK banao — seedha phone par, bina PC ke! WebView template + on-device signing. APK GitHub Actions se milta hai.",
+    tags: ["Android", "Web App", "APK Builder"],
+    color: "#059669",
+    color2: "#0d9488",
+    open: "https://github.com/sp-dev-22/SP-WEB-OS",
+    openLabel: "View on GitHub"
   }
 ];
