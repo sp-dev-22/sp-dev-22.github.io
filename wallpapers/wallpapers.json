@@ -1,0 +1,404 @@
+{
+  "wallpapers": [
+    {
+      "id": "img_01_bubbles_blue",
+      "name": "Bubbles Blue"
+    },
+    {
+      "id": "img_02_bubbles_pink",
+      "name": "Bubbles Pink"
+    },
+    {
+      "id": "img_03_bubbles_gold",
+      "name": "Bubbles Gold"
+    },
+    {
+      "id": "img_04_bubbles_teal",
+      "name": "Bubbles Teal"
+    },
+    {
+      "id": "img_05_shapes_diamond",
+      "name": "Diamond"
+    },
+    {
+      "id": "img_06_shapes_triangles",
+      "name": "Triangles"
+    },
+    {
+      "id": "img_07_shapes_circles",
+      "name": "Circles"
+    },
+    {
+      "id": "img_08_shapes_waves",
+      "name": "Waves"
+    },
+    {
+      "id": "img_09_mandala_gold",
+      "name": "Mandala Gold"
+    },
+    {
+      "id": "img_10_blockprint",
+      "name": "Block Print"
+    },
+    {
+      "id": "img_11_paisley",
+      "name": "Paisley"
+    },
+    {
+      "id": "img_12_rangoli",
+      "name": "Rangoli"
+    },
+    {
+      "id": "img_13_dunes",
+      "name": "Dunes"
+    },
+    {
+      "id": "img_14_mountains",
+      "name": "Mountains"
+    },
+    {
+      "id": "img_15_aurora",
+      "name": "Aurora"
+    },
+    {
+      "id": "img_16_lotus",
+      "name": "Lotus"
+    },
+    {
+      "id": "img_17_rising-sun",
+      "name": "Rising Sun"
+    },
+    {
+      "id": "img_18_sand-dunes",
+      "name": "Desert Dunes"
+    },
+    {
+      "id": "img_19_boy-bicycle",
+      "name": "Bicycle Boy"
+    },
+    {
+      "id": "img_20_park-flowers",
+      "name": "Park Flowers"
+    },
+    {
+      "id": "img_21_robot-sp-ai-agent",
+      "name": "SP Ai Agent"
+    },
+    {
+      "id": "img_22_moonlit-lake",
+      "name": "Moonlit Lake"
+    },
+    {
+      "id": "img_23_peacock-feather",
+      "name": "Peacock Feather"
+    },
+    {
+      "id": "img_24_kites-sky",
+      "name": "Kites"
+    },
+    {
+      "id": "img_25_city-dusk",
+      "name": "City Dusk"
+    },
+    {
+      "id": "img_26_palm-beach",
+      "name": "Palm Beach"
+    },
+    {
+      "id": "img_27_forest-mist",
+      "name": "Forest Mist"
+    },
+    {
+      "id": "img_28_waterfall",
+      "name": "Waterfall"
+    },
+    {
+      "id": "img_29_starry-night",
+      "name": "Starry Night"
+    },
+    {
+      "id": "img_30_ocean-sunset",
+      "name": "Ocean Sunset"
+    },
+    {
+      "id": "img_31_autumn-path",
+      "name": "Autumn Path"
+    },
+    {
+      "id": "img_32_neural-network",
+      "name": "Neural Network"
+    },
+    {
+      "id": "img_33_future-city",
+      "name": "Future City"
+    },
+    {
+      "id": "img_34_astronaut",
+      "name": "Astronaut"
+    },
+    {
+      "id": "img_35_circuit-art",
+      "name": "Circuit Art"
+    },
+    {
+      "id": "img_36_drone-sky",
+      "name": "Drone Sky"
+    },
+    {
+      "id": "img_37_morning-tea",
+      "name": "Morning Tea"
+    },
+    {
+      "id": "img_38_sunset-road",
+      "name": "Sunset Road"
+    },
+    {
+      "id": "img_39_picnic-park",
+      "name": "Picnic Park"
+    },
+    {
+      "id": "img_40_cozy-reading",
+      "name": "Cozy Reading"
+    },
+    {
+      "id": "img_41_roses",
+      "name": "Roses"
+    },
+    {
+      "id": "img_42_butterfly",
+      "name": "Butterfly"
+    },
+    {
+      "id": "img_43_henna-hands",
+      "name": "Henna Hands"
+    },
+    {
+      "id": "img_44_friends-sunset",
+      "name": "Friends Sunset"
+    },
+    {
+      "id": "img_45_hands-together",
+      "name": "Hands Together"
+    },
+    {
+      "id": "img_46_two-coffees",
+      "name": "Two Coffees"
+    },
+    {
+      "id": "img_47_haar-mat-maano",
+      "name": "हार मत मानो"
+    },
+    {
+      "id": "img_48_mehnat-safalta",
+      "name": "मेहनत ही सफलता की कुंजी है"
+    },
+    {
+      "id": "img_49_sapne-bade",
+      "name": "सपने बड़े देखो"
+    },
+    {
+      "id": "img_50_aaj-ki-mehnat",
+      "name": "आज की मेहनत, कल की सफलता"
+    },
+    {
+      "id": "img_51_mountain-lake",
+      "name": "Mountain Lake"
+    },
+    {
+      "id": "img_52_desert-night",
+      "name": "Desert Night"
+    },
+    {
+      "id": "img_53_rain-window",
+      "name": "Rain Window"
+    },
+    {
+      "id": "img_54_cherry-blossom",
+      "name": "Cherry Blossom"
+    },
+    {
+      "id": "img_55_snowy-village",
+      "name": "Snowy Village"
+    },
+    {
+      "id": "img_56_tulip-field",
+      "name": "Tulip Field"
+    },
+    {
+      "id": "img_57_lighthouse",
+      "name": "Lighthouse"
+    },
+    {
+      "id": "img_58_forest-path-sun",
+      "name": "Forest Sunlight"
+    },
+    {
+      "id": "img_59_waterfall-rainbow",
+      "name": "Rainbow Falls"
+    },
+    {
+      "id": "img_60_golden-wheat",
+      "name": "Golden Wheat"
+    },
+    {
+      "id": "img_61_robot-friend",
+      "name": "Robot Friend"
+    },
+    {
+      "id": "img_62_ai-brain-city",
+      "name": "AI Brain City"
+    },
+    {
+      "id": "img_63_space-station",
+      "name": "Space Station"
+    },
+    {
+      "id": "img_64_vr-world",
+      "name": "VR World"
+    },
+    {
+      "id": "img_65_electric-car",
+      "name": "Electric Car"
+    },
+    {
+      "id": "img_66_smart-home",
+      "name": "Smart Home"
+    },
+    {
+      "id": "img_67_coding-night",
+      "name": "Coding Night"
+    },
+    {
+      "id": "img_68_drone-delivery",
+      "name": "Drone Delivery"
+    },
+    {
+      "id": "img_69_hologram",
+      "name": "Hologram"
+    },
+    {
+      "id": "img_70_future-train",
+      "name": "Future Train"
+    },
+    {
+      "id": "img_71_morning-yoga",
+      "name": "Morning Yoga"
+    },
+    {
+      "id": "img_72_cycling-hills",
+      "name": "Cycling Hills"
+    },
+    {
+      "id": "img_73_cooking-family",
+      "name": "Family Cooking"
+    },
+    {
+      "id": "img_74_book-cafe",
+      "name": "Book Cafe"
+    },
+    {
+      "id": "img_75_evening-walk",
+      "name": "Evening Walk"
+    },
+    {
+      "id": "img_76_guitar-evening",
+      "name": "Guitar Evening"
+    },
+    {
+      "id": "img_77_painting-artist",
+      "name": "Young Artist"
+    },
+    {
+      "id": "img_78_cricket-ground",
+      "name": "Cricket Ground"
+    },
+    {
+      "id": "img_79_chai-stall",
+      "name": "Chai Stall"
+    },
+    {
+      "id": "img_80_school-morning",
+      "name": "School Morning"
+    },
+    {
+      "id": "img_81_rose-garden",
+      "name": "Rose Garden"
+    },
+    {
+      "id": "img_82_peacock-dance",
+      "name": "Peacock Dance"
+    },
+    {
+      "id": "img_83_diwali-lights",
+      "name": "Diwali Lights"
+    },
+    {
+      "id": "img_84_holi-colours",
+      "name": "Holi Colours"
+    },
+    {
+      "id": "img_85_mehndi-design",
+      "name": "Mehndi Design"
+    },
+    {
+      "id": "img_86_silk-saree",
+      "name": "Silk Saree"
+    },
+    {
+      "id": "img_87_temple-morning",
+      "name": "Temple Morning"
+    },
+    {
+      "id": "img_88_boat-kerala",
+      "name": "Kerala Boat"
+    },
+    {
+      "id": "img_89_taj-sunrise",
+      "name": "Taj Sunrise"
+    },
+    {
+      "id": "img_90_marigold",
+      "name": "Marigold"
+    },
+    {
+      "id": "img_91_koshish-haar-nahi",
+      "name": "कोशिश करने वालों की कभी हार नहीं होती"
+    },
+    {
+      "id": "img_92_safalta-mehnat",
+      "name": "सफलता मेहनत से मिलती है"
+    },
+    {
+      "id": "img_93_har-din-mauka",
+      "name": "हर दिन एक नया मौका है"
+    },
+    {
+      "id": "img_94_dhairya-taakat",
+      "name": "धैर्य ही सबसे बड़ी ताकत है"
+    },
+    {
+      "id": "img_95_manzil-chalte-raho",
+      "name": "मंज़िल उन्हीं को मिलती है जो चलते रहते हैं"
+    },
+    {
+      "id": "img_96_aaj-ka-din",
+      "name": "आज का दिन सबसे अच्छा दिन है"
+    },
+    {
+      "id": "img_97_dosti-daulat",
+      "name": "दोस्ती ही असली दौलत है"
+    },
+    {
+      "id": "img_98_muskan-gehna",
+      "name": "मुस्कान सबसे सुंदर गहना है"
+    },
+    {
+      "id": "img_99_sapne-sach",
+      "name": "सपनों को सच करने का समय आ गया"
+    },
+    {
+      "id": "img_100_shubh-prabhat",
+      "name": "शुभ प्रभात — नया दिन, नई उम्मीद"
+    }
+  ]
+}
