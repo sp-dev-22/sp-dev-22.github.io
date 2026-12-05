@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC CHSL — Quantitative Aptitude Short Notes</title>
+<style>
+  * { box-sizing: border-box; }
+  body { font-family: "Segoe UI", "Noto Sans Devanagari", Arial, sans-serif; background: #f4f1ea; color: #222; margin: 0; padding: 0; line-height: 1.65; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 16px; }
+  header { background: linear-gradient(135deg, #1a5276, #2e86c1); color: #fff; border-radius: 14px; padding: 26px 22px; margin-bottom: 18px; }
+  header h1 { margin: 0 0 6px; font-size: 1.7rem; line-height: 1.3; }
+  header p { margin: 4px 0; opacity: .95; }
+  .badge { display: inline-block; background: #f9c74f; color: #333; font-weight: 700; font-size: .82rem; border-radius: 20px; padding: 3px 12px; margin-top: 8px; }
+  .back { display: inline-block; margin: 4px 0 14px; color: #1a5276; font-weight: 700; text-decoration: none; }
+  .back:hover { text-decoration: underline; }
+  nav.toc { background: #fff; border: 1px solid #e0d9c8; border-radius: 12px; padding: 18px 20px; margin-bottom: 20px; }
+  nav.toc h2 { margin: 0 0 10px; font-size: 1.15rem; color: #1a5276; }
+  nav.toc ol { columns: 2; margin: 0; padding-left: 22px; }
+  nav.toc li { margin: 3px 0; }
+  nav.toc a { color: #1a5276; text-decoration: none; }
+  nav.toc a:hover { text-decoration: underline; }
+  section.topic { background: #fff; border: 1px solid #e0d9c8; border-radius: 12px; padding: 18px 20px; margin-bottom: 16px; }
+  section.topic h2 { color: #1a5276; border-bottom: 2px solid #f9c74f; padding-bottom: 6px; margin: 0 0 12px; font-size: 1.3rem; }
+  section.topic h3 { color: #7d3c98; margin: 16px 0 6px; font-size: 1.05rem; }
+  .formula { background: #eaf2f8; border-left: 4px solid #2e86c1; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: .98rem; }
+  .trick { background: #fef9e7; border-left: 4px solid #f9c74f; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: .98rem; }
+  .pattern { background: #eafaf1; border-left: 4px solid #27ae60; padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 8px 0; font-size: .98rem; }
+  .formula b, .trick b, .pattern b { color: #1a5276; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: .95rem; }
+  th, td { border: 1px solid #d5d8dc; padding: 7px 9px; text-align: left; }
+  th { background: #1a5276; color: #fff; }
+  tr:nth-child(even) td { background: #f8f9f9; }
+  ul, ol { margin: 6px 0; padding-left: 22px; }
+  li { margin: 3px 0; }
+  .note { background: #fdf2e9; border: 1px dashed #e67e22; padding: 10px 14px; border-radius: 8px; margin: 10px 0; }
+  footer { text-align: center; color: #666; font-size: .85rem; padding: 14px 0 26px; }
+  @media (max-width: 600px) {
+    nav.toc ol { columns: 1; }
+    header h1 { font-size: 1.35rem; }
+    section.topic h2 { font-size: 1.15rem; }
+    .wrap { padding: 10px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>SSC CHSL — Quantitative Aptitude Short Notes</h1>
+  <p>मात्रात्मक योग्यता • Fully Exam Oriented • Short Notes</p>
+  <p>Tier-I और Tier-II दोनों के लिए — सूत्र + विधि + ट्रिक + प्रश्न पैटर्न</p>
+  <span class="badge">24 Topics • सभी सूत्र एक जगह</span>
+</header>
+
+<a class="back" href="index.html">← सभी विषयों की सूची पर वापस जाएँ</a>
+
+<nav class="toc">
+  <h2>📑 विषय-सूची (Table of Contents)</h2>
+  <ol>
+    <li><a href="#number-system">संख्या पद्धति (Number System)</a></li>
+    <li><a href="#hcf-lcm">महत्तम समापवर्तक व लघुत्तम समापवर्त्य (HCF–LCM)</a></li>
+    <li><a href="#simplification">सरलीकरण और BODMAS</a></li>
+    <li><a href="#percentage">प्रतिशत (Percentage)</a></li>
+    <li><a href="#ratio">अनुपात–समानुपात (Ratio–Proportion)</a></li>
+    <li><a href="#average">औसत (Average)</a></li>
+    <li><a href="#age">आयु संबंधी प्रश्न (Age Problems)</a></li>
+    <li><a href="#si">साधारण ब्याज (Simple Interest)</a></li>
+    <li><a href="#ci">चक्रवृद्धि ब्याज (Compound Interest)</a></li>
+    <li><a href="#profit-loss">लाभ–हानि (Profit–Loss)</a></li>
+    <li><a href="#discount">छूट (Discount)</a></li>
+    <li><a href="#time-work">समय और कार्य (Time &amp; Work)</a></li>
+    <li><a href="#pipes">नल और टंकी (Pipes &amp; Cisterns)</a></li>
+    <li><a href="#tsd">समय–गति–दूरी (Time–Speed–Distance)</a></li>
+    <li><a href="#trains">रेलगाड़ी (Trains)</a></li>
+    <li><a href="#boats">नाव और धारा (Boats &amp; Streams)</a></li>
+    <li><a href="#mensuration-2d">क्षेत्रमिति 2D (Mensuration)</a></li>
+    <li><a href="#mensuration-3d">क्षेत्रमिति 3D (Mensuration)</a></li>
+    <li><a href="#algebra">बीजगणित (Algebra)</a></li>
+    <li><a href="#geometry">ज्यामिति (Geometry)</a></li>
+    <li><a href="#trigonometry">त्रिकोणमिति (Trigonometry)</a></li>
+    <li><a href="#di">आँकड़ों का निर्वचन (Data Interpretation)</a></li>
+    <li><a href="#probability">प्रायिकता (Probability)</a></li>
+    <li><a href="#statistics">सांख्यिकी (Statistics — Tier-II)</a></li>
+  </ol>
+</nav>
+
+<!-- ============ 1. NUMBER SYSTEM ============ -->
+<section class="topic" id="number-system">
+  <h2>1. संख्या पद्धति (Number System)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • भाज्य = भाजक × भागफल + शेषफल (Dividend = Divisor × Quotient + Remainder)<br>
+    • 1 से n तक प्राकृत संख्याओं का योग = n(n+1)/2<br>
+    • 1 से n तक सम संख्याओं का योग = n(n+1) &nbsp;|&nbsp; विषम संख्याओं का योग = n²<br>
+    • पहले n प्राकृत संख्याओं के वर्गों का योग = n(n+1)(2n+1)/6<br>
+    • पहले n प्राकृत संख्याओं के घनों का योग = [n(n+1)/2]²
+  </div>
+  <h3>विधि</h3>
+  <p>विभाज्यता (divisibility) के नियम याद रखें — 2, 3, 4, 5, 6, 8, 9, 11 के नियम सबसे ज्यादा पूछे जाते हैं। इकाई अंक (unit digit) के प्रश्नों में चक्रीयता (cyclicity) देखें: 2, 3, 7, 8 की घात 4 में repeat होती है, 4 और 9 की घात 2 में।</p>
+  <table>
+    <tr><th>संख्या</th><th>विभाज्यता का नियम</th></tr>
+    <tr><td>3</td><td>अंकों का योग 3 से विभाज्य हो</td></tr>
+    <tr><td>4</td><td>अंतिम 2 अंक 4 से विभाज्य हों</td></tr>
+    <tr><td>8</td><td>अंतिम 3 अंक 8 से विभाज्य हों</td></tr>
+    <tr><td>9</td><td>अंकों का योग 9 से विभाज्य हो</td></tr>
+    <tr><td>11</td><td>सम और विषम स्थानों के अंकों के योग का अंतर 0 या 11 का गुणज हो</td></tr>
+  </table>
+  <div class="trick"><b>ट्रिक:</b> 1 से 100 तक अभाज्य (prime) संख्याएँ 25 होती हैं — 2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97। शेषफल के प्रश्नों में (aⁿ + bⁿ) का नियम याद रखें: n विषम हो तो a+b से विभाज्य।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> इकाई अंक ज्ञात करना • विभाज्यता • शेषफल • 1 से n तक का योग • सबसे छोटी/बड़ी संख्या • अंकों के योग से जुड़े प्रश्न</div>
+</section>
+
+<!-- ============ 2. HCF-LCM ============ -->
+<section class="topic" id="hcf-lcm">
+  <h2>2. महत्तम समापवर्तक व लघुत्तम समापवर्त्य (HCF–LCM)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • दो संख्याओं के लिए: HCF × LCM = पहली संख्या × दूसरी संख्या<br>
+    • भिन्नों का HCF = अंशों का HCF / हरों का LCM &nbsp;|&nbsp; भिन्नों का LCM = अंशों का LCM / हरों का HCF<br>
+    • संख्याएँ a और b, HCF = H हो तो संख्याएँ Hx और Hy (x, y सह-अभाज्य/co-prime)
+  </div>
+  <h3>विधि</h3>
+  <p>दो संख्याओं का HCF निकालने के लिए भाग विधि (division method) सबसे तेज़ है। "सबसे बड़ी संख्या जिससे भाग देने पर शेष x, y, z बचे" — पहले (संख्या − शेष) करें, फिर HCF निकालें। "सबसे छोटी संख्या जो x, y, z से भाग देने पर शेष r छोड़े" — LCM + r करें।</p>
+  <div class="trick"><b>ट्रिक:</b> घंटियाँ/ट्रैफिक लाइट एक साथ बजने का प्रश्न = LCM। सबसे बड़ा माप/सबसे बड़ी टाइल = HCF। संख्याएँ 3 हों तो HCF × LCM = गुणनफल वाला सूत्र लागू नहीं होता — सिर्फ 2 संख्याओं के लिए है।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> HCF/LCM सीधा निकालना • भिन्नों का HCF/LCM • शेष वाले प्रश्न • घंटियाँ एक साथ • सबसे बड़ी/छोटी संख्या</div>
+</section>
+
+<!-- ============ 3. SIMPLIFICATION ============ -->
+<section class="topic" id="simplification">
+  <h2>3. सरलीकरण और BODMAS</h2>
+  <div class="formula">
+    <b>क्रम (VBODMAS):</b> Vinculum (रेखा कोष्ठक —) → Bracket ( ) { } [ ] → Of (का) → Division (÷) → Multiplication (×) → Addition (+) → Subtraction (−)<br>
+    • √a × √b = √(ab) &nbsp;|&nbsp; √a / √b = √(a/b) &nbsp;|&nbsp; aᵐ × aⁿ = aᵐ⁺ⁿ &nbsp;|&nbsp; aᵐ / aⁿ = aᵐ⁻ⁿ &nbsp;|&nbsp; (aᵐ)ⁿ = aᵐⁿ
+  </div>
+  <h3>विधि</h3>
+  <p>हमेशा VBODMAS क्रम से हल करें। दशमलव वाले प्रश्नों में पहले भिन्न/दशमलव को सरल रूप में बदलें। वर्ग-घन की table (1–30 के वर्ग, 1–15 के घन) याद होने से गति दोगुनी हो जाती है।</p>
+  <div class="trick"><b>ट्रिक:</b> 1/2 = 0.5, 1/4 = 0.25, 1/8 = 0.125, 1/5 = 0.2, 1/20 = 0.05 — ये दशमलव तुरंत याद रखें। (a+b)² − (a−b)² = 4ab जैसे सर्वसमिका रूप तुरंत पहचानें। Approximation वाले प्रश्नों में नजदीकी पूर्णांक लें।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> लंबा BODMAS व्यंजक • वर्गमूल/घनमूल • घातांक नियम • दशमलव सरलीकरण • लुप्त संख्या (?) ज्ञात करना</div>
+</section>
+
+<!-- ============ 4. PERCENTAGE ============ -->
+<section class="topic" id="percentage">
+  <h2>4. प्रतिशत (Percentage)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • x का y% = (x × y)/100<br>
+    • प्रतिशत वृद्धि/कमी = (परिवर्तन / मूल मान) × 100<br>
+    • क्रमिक परिवर्तन: x% वृद्धि फिर y% कमी → कुल परिवर्तन = (x − y − xy/100)%<br>
+    • दो क्रमिक वृद्धि x% और y% → कुल = (x + y + xy/100)%<br>
+    • A, B से x% अधिक हो तो B, A से [x/(100+x)] × 100% कम
+  </div>
+  <h3>विधि</h3>
+  <p>प्रतिशत के प्रश्नों में मूल मान को 100 मानकर चलें — गणना आसान हो जाती है। "x% अधिक/कम" में आधार (base) हमेशा "से" के बाद वाली संख्या होती है।</p>
+  <table>
+    <tr><th>भिन्न</th><th>प्रतिशत</th><th>भिन्न</th><th>प्रतिशत</th></tr>
+    <tr><td>1/2</td><td>50%</td><td>1/6</td><td>16.67%</td></tr>
+    <tr><td>1/3</td><td>33.33%</td><td>1/7</td><td>14.28%</td></tr>
+    <tr><td>1/4</td><td>25%</td><td>1/8</td><td>12.5%</td></tr>
+    <tr><td>1/5</td><td>20%</td><td>1/9</td><td>11.11%</td></tr>
+    <tr><td>1/11</td><td>9.09%</td><td>3/8</td><td>37.5%</td></tr>
+  </table>
+  <div class="trick"><b>ट्रिक:</b> भिन्न ↔ प्रतिशत की table रट लें — आधे प्रश्न यहीं से हल हो जाते हैं। जनसंख्या/मूल्य वृद्धि-कमी के प्रश्नों में क्रमिक परिवर्तन का सूत्र सीधा लगाएँ।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> x का y% • प्रतिशत वृद्धि/कमी • क्रमिक परिवर्तन • परीक्षा उत्तीर्णांक • जनसंख्या वृद्धि • चुनाव/मतदान</div>
+</section>
+
+<!-- ============ 5. RATIO ============ -->
+<section class="topic" id="ratio">
+  <h2>5. अनुपात–समानुपात (Ratio–Proportion)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • a : b = c : d हो तो ad = bc (वज्र गुणन/cross multiplication)<br>
+    • योगानुपात (Componendo): (a+b)/(a−b) = (c+d)/(c−d), यदि a/b = c/d<br>
+    • a : b और b : c दिया हो तो a : b : c = a×b : b×b : b×c<br>
+    • A : B = x : y और B : C = p : q → A : B : C = xp : yp : yq<br>
+    • चतुर्थ समानुपाती (fourth proportional) = bc/a
+  </div>
+  <h3>विधि</h3>
+  <p>अनुपात के प्रश्नों में कुल भागों का योग निकालें, फिर 1 भाग का मान ज्ञात करके बाँटें। राशि बाँटने के प्रश्नों में अनुपात के भागों का योग = कुल राशि के भाग।</p>
+  <div class="trick"><b>ट्रिक:</b> "A का B से अनुपात" में A पहले आता है। सिक्कों/नोटों के प्रश्नों में संख्या × मूल्य का अनुपात बनाएँ। आयु के प्रश्नों में भी अनुपात विधि ही सबसे तेज़ है।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> राशि बाँटना • अनुपात में वृद्धि/कमी • मिश्रित अनुपात (a:b:c) • तृतीय/चतुर्थ समानुपाती • सिक्कों का अनुपात • आय-व्यय अनुपात</div>
+</section>
+
+<!-- ============ 6. AVERAGE ============ -->
+<section class="topic" id="average">
+  <h2>6. औसत (Average)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • औसत = सभी संख्याओं का योग / संख्याओं की गिनती<br>
+    • नया औसत = पुराना औसत ± (कुल परिवर्तन / गिनती)<br>
+    • समान दूरी, अलग गति: औसत गति = 2xy/(x+y)<br>
+    • पहली n प्राकृत संख्याओं का औसत = (n+1)/2<br>
+    • पहली n सम संख्याओं का औसत = n+1 &nbsp;|&nbsp; पहली n विषम संख्याओं का औसत = n
+  </div>
+  <h3>विधि</h3>
+  <p>औसत के प्रश्नों में कुल योग निकालकर चलें। कोई व्यक्ति आता/जाता है तो कुल योग में बदलाव से नया औसत निकालें — यह विधि सीधे सूत्र से तेज़ है।</p>
+  <div class="trick"><b>ट्रिक:</b> "x के जाने और y के आने से औसत z बढ़ा" → y = x + z × (कुल संख्या)। बल्लेबाज़ के औसत वाले प्रश्नों में: नई पारी के बाद औसत = (कुल रन + पारी के रन)/(पारियाँ + 1)।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> औसत ज्ञात करना • नया व्यक्ति जुड़ना/जाना • बल्लेबाज़ का औसत • औसत गति • तापमान/अंक औसत • गलत मान पढ़ा गया</div>
+</section>
+
+<!-- ============ 7. AGE ============ -->
+<section class="topic" id="age">
+  <h2>7. आयु संबंधी प्रश्न (Age Problems)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • वर्तमान आयु = x हो तो n वर्ष बाद आयु = x + n, n वर्ष पहले = x − n<br>
+    • पिता की आयु पुत्र की आयु की k गुनी: पिता = kx, पुत्र = x मानकर समीकरण बनाएँ<br>
+    • अनुपात विधि: वर्तमान अनुपात a : b, n वर्ष बाद अनुपात c : d → अंतर बराबर करके हल करें
+  </div>
+  <h3>विधि</h3>
+  <p>हमेशा वर्तमान आयु को x मानकर समीकरण बनाएँ। अनुपात वाले प्रश्नों में दोनों अनुपातों का अंतर बराबर करके 1 भाग का मान निकालें — यह सबसे तेज़ विधि है।</p>
+  <div class="trick"><b>ट्रिक:</b> "n वर्ष बाद आयु k गुनी होगी" वाले प्रश्नों में सीधा समीकरण: k(x + n) = y + n। दो व्यक्तियों की आयु का अंतर हमेशा समान रहता है — इसी पर कई प्रश्न बनते हैं।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> पिता–पुत्र की आयु • अनुपात से आयु • n वर्ष पहले/बाद • औसत आयु से आयु • परिवार की आयु का योग</div>
+</section>
+
+<!-- ============ 8. SIMPLE INTEREST ============ -->
+<section class="topic" id="si">
+  <h2>8. साधारण ब्याज (Simple Interest)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • SI = (P × R × T) / 100 &nbsp;|&nbsp; मिश्रधन A = P + SI<br>
+    • P = (SI × 100) / (R × T) &nbsp;|&nbsp; R = (SI × 100) / (P × T) &nbsp;|&nbsp; T = (SI × 100) / (P × R)<br>
+    • राशि n गुनी होने पर: R = (n − 1) × 100 / T &nbsp;|&nbsp; T = (n − 1) × 100 / R
+  </div>
+  <h3>विधि</h3>
+  <p>समय हमेशा वर्षों में रखें — महीने दिए हों तो /12 करें। दो अलग दरों/अवधियों के प्रश्नों में ब्याज का अंतर निकालकर मूलधन ज्ञात करें।</p>
+  <div class="trick"><b>ट्रिक:</b> "राशि T वर्षों में दोगुनी" → R = 100/T। किस्त (installment) वाले प्रश्नों में मूलधन पर ब्याज = किस्तों के ब्याज के योग के बराबर रखें।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> SI/A ज्ञात करना • दर/समय ज्ञात करना • राशि दोगुनी/तिगुनी • दो दरों का अंतर • किस्त वाले प्रश्न</div>
+</section>
+
+<!-- ============ 9. COMPOUND INTEREST ============ -->
+<section class="topic" id="ci">
+  <h2>9. चक्रवृद्धि ब्याज (Compound Interest)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • A = P(1 + R/100)ⁿ &nbsp;|&nbsp; CI = A − P<br>
+    • 2 वर्ष के लिए: CI − SI = P(R/100)²<br>
+    • 3 वर्ष के लिए: CI − SI = P(R/100)² × (3 + R/100)<br>
+    • अर्धवार्षिक: R/2, n×2 &nbsp;|&nbsp; त्रैमासिक: R/4, n×4<br>
+    • राशि n वर्षों में k गुनी → R = (k^(1/n) − 1) × 100
+  </div>
+  <h3>विधि</h3>
+  <p>2 वर्ष के प्रश्नों में CI − SI वाला सूत्र सीधा लगाएँ — यह CHSL में सबसे ज्यादा पूछा जाता है। दर 10% हो तो (1.1)ⁿ की table याद रखें: 1.1, 1.21, 1.331।</p>
+  <div class="trick"><b>ट्रिक:</b> R = 10%, n = 2 हो तो CI = P × 21%। R = 20%, n = 2 हो तो CI = P × 44%। अंतर वाले प्रश्नों में पहले P निकालें, फिर CI।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> CI/A ज्ञात करना • CI − SI का अंतर • अर्धवार्षिक/त्रैमासिक • राशि दोगुनी होने का समय • दर ज्ञात करना</div>
+</section>
+
+<!-- ============ 10. PROFIT-LOSS ============ -->
+<section class="topic" id="profit-loss">
+  <h2>10. लाभ–हानि (Profit–Loss)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • लाभ = SP − CP &nbsp;|&nbsp; हानि = CP − SP<br>
+    • लाभ% = (लाभ / CP) × 100 &nbsp;|&nbsp; हानि% = (हानि / CP) × 100<br>
+    • SP = CP × (100 ± लाभ/हानि%) / 100<br>
+    • CP = SP × 100 / (100 ± लाभ/हानि%)<br>
+    • x वस्तुएँ खरीदकर y बेचीं: लाभ% = (x − y)/y × 100
+  </div>
+  <h3>विधि</h3>
+  <p>लाभ/हानि प्रतिशत हमेशा क्रय मूल्य (CP) पर निकलता है — यही सबसे बड़ी गलती है। दो विक्रय मूल्य दिए हों तो CP = दोनों SP का अंतर / प्रतिशतों का अंतर × 100।</p>
+  <div class="trick"><b>ट्रिक:</b> समान SP पर एक वस्तु पर x% लाभ, दूसरी पर x% हानि → कुल हानि% = x²/100 (हमेशा हानि होती है)। बेईमान बाट (false weight) वाले प्रश्नों में: लाभ% = (वास्तविक − दिया गया)/दिया गया × 100।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> CP/SP ज्ञात करना • लाभ/हानि% • दो SP वाले प्रश्न • x% लाभ पर बेचना • गलत बाट • वस्तुएँ खरीद-बेच</div>
+</section>
+
+<!-- ============ 11. DISCOUNT ============ -->
+<section class="topic" id="discount">
+  <h2>11. छूट (Discount)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • छूट = MP − SP &nbsp;|&nbsp; छूट% = (छूट / MP) × 100<br>
+    • SP = MP × (100 − छूट%) / 100 &nbsp;|&nbsp; MP = SP × 100 / (100 − छूट%)<br>
+    • दो क्रमिक छूट x% और y% → कुल छूट% = x + y − xy/100<br>
+    • एकल समतुल्य छूट (single equivalent discount) = x + y − xy/100
+  </div>
+  <h3>विधि</h3>
+  <p>अंकित मूल्य (MP) को 100 मानकर चलें। "x% छूट के बाद भी y% लाभ" वाले प्रश्नों में MP/CP अनुपात निकालें: MP/CP = (100 + y)/(100 − x)।</p>
+  <div class="trick"><b>ट्रिक:</b> दो क्रमिक छूटों में हमेशा दूसरी छूट पहली छूट के बाद के मूल्य पर लगती है — सीधा जोड़ना गलत है। 20% + 10% छूट = 28% (30% नहीं)।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> SP/MP ज्ञात करना • क्रमिक छूट • छूट के बाद लाभ • समतुल्य छूट • अंकित मूल्य पर लाभ%</div>
+</section>
+
+<!-- ============ 12. TIME & WORK ============ -->
+<section class="topic" id="time-work">
+  <h2>12. समय और कार्य (Time &amp; Work)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • कार्य = दक्षता (efficiency) × समय &nbsp;|&nbsp; A, B मिलकर करें: 1/T = 1/A + 1/B<br>
+    • A अकेला x दिन, B अकेला y दिन → मिलकर = xy/(x+y) दिन<br>
+    • M₁D₁H₁/W₁ = M₂D₂H₂/W₂ (पुरुष–दिन–घंटे–कार्य सूत्र)<br>
+    • मजदूरी दक्षता के अनुपात में बाँटी जाती है
+  </div>
+  <h3>विधि</h3>
+  <p>LCM विधि सबसे तेज़ है: कुल कार्य = समयों का LCM मानें, फिर प्रत्येक की दक्षता = कुल कार्य/समय। कुछ दिन बाद कोई छोड़ दे तो बचा कार्य शेष दक्षता से बाँटें।</p>
+  <div class="trick"><b>ट्रिक:</b> A, B से n गुना तेज़ हो तो समय 1/n होगा। "A अकेला काम x दिन में, B के साथ y दिन में" → B अकेला = xy/(x−y) दिन।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> मिलकर काम • कोई बीच में छोड़े • बारी-बारी काम • पुरुष–महिला–बच्चे • मजदूरी बाँटना • दक्षता अनुपात</div>
+</section>
+
+<!-- ============ 13. PIPES ============ -->
+<section class="topic" id="pipes">
+  <h2>13. नल और टंकी (Pipes &amp; Cisterns)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • भरने वाला नल: +1/x &nbsp;|&nbsp; खाली करने वाला नल: −1/y<br>
+    • दोनों साथ: 1/T = 1/x − 1/y (यदि y &gt; x तो टंकी कभी नहीं भरेगी — उल्टा खाली होगी)<br>
+    • टंकी का भाग = समय × दर (1/x प्रति घंटा)
+  </div>
+  <h3>विधि</h3>
+  <p>यह Time &amp; Work का ही रूप है — भरने वाला = काम करने वाला, खाली करने वाला = काम बिगाड़ने वाला। LCM विधि से कुल क्षमता मानकर दक्षता निकालें।</p>
+  <div class="trick"><b>ट्रिक:</b> रिसाव (leak) वाले प्रश्नों में रिसाव को खाली करने वाले नल की तरह लें। "आधी टंकी भरने में समय" = पूरा समय/2 (दर समान रहे तो)।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> मिलकर भरना • भरना + खाली करना • रिसाव • नल बंद/खुला • आधी/चौथाई टंकी</div>
+</section>
+
+<!-- ============ 14. TSD ============ -->
+<section class="topic" id="tsd">
+  <h2>14. समय–गति–दूरी (Time–Speed–Distance)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • दूरी = गति × समय &nbsp;|&nbsp; गति = दूरी/समय &nbsp;|&nbsp; समय = दूरी/गति<br>
+    • km/h → m/s: × 5/18 &nbsp;|&nbsp; m/s → km/h: × 18/5<br>
+    • समान दिशा में सापेक्ष गति = v₁ − v₂ &nbsp;|&nbsp; विपरीत दिशा में = v₁ + v₂<br>
+    • समान दूरी, गति x और y: औसत गति = 2xy/(x+y)<br>
+    • दूरी समान हो तो गति और समय व्युत्क्रमानुपाती होते हैं
+  </div>
+  <h3>विधि</h3>
+  <p>इकाइयाँ (units) हमेशा एक समान रखें — km/h को m/s में बदलना न भूलें। देर/जल्दी पहुँचने वाले प्रश्नों में दोनों गतियों से समय का अंतर निकालकर दूरी ज्ञात करें: D = (v₁ × v₂ × Δt)/(v₁ − v₂)।</p>
+  <div class="trick"><b>ट्रिक:</b> "x km/h से जाए तो t₁ मिनट देर, y km/h से जाए तो t₂ मिनट जल्दी" → D = (x × y × (t₁+t₂)/60)/(y − x) km। औसत गति कभी भी दोनों गतियों का साधारण औसत नहीं होती।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> दूरी/गति/समय • औसत गति • देर–जल्दी • सापेक्ष गति • दौड़ (race) • वृत्ताकार पथ पर मिलना</div>
+</section>
+
+<!-- ============ 15. TRAINS ============ -->
+<section class="topic" id="trains">
+  <h2>15. रेलगाड़ी (Trains)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • ट्रेन द्वारा व्यक्ति/खंभा पार करना: समय = ट्रेन की लंबाई / ट्रेन की गति<br>
+    • पुल/प्लेटफॉर्म पार करना: समय = (ट्रेन की लंबाई + पुल की लंबाई) / ट्रेन की गति<br>
+    • दो ट्रेनें विपरीत दिशा: समय = (L₁ + L₂) / (v₁ + v₂) &nbsp;|&nbsp; समान दिशा: समय = (L₁ + L₂) / (v₁ − v₂)<br>
+    • ट्रेन की गति = (ट्रेन की लंबाई) / (खंभा पार करने का समय)
+  </div>
+  <h3>विधि</h3>
+  <p>व्यक्ति/खंभा/पेड़ की लंबाई शून्य मानें; पुल/प्लेटफॉर्म/दूसरी ट्रेन की लंबाई जोड़ें। गति हमेशा m/s में बदलकर हल करें (km/h × 5/18)।</p>
+  <div class="trick"><b>ट्रिक:</b> खंभा पार करने का समय दिया हो तो ट्रेन की लंबाई = गति × समय। दो ट्रेनों के मिलने का समय = दूरी/सापेक्ष गति।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> खंभा/व्यक्ति पार • पुल/प्लेटफॉर्म पार • दो ट्रेनें मिलना • ट्रेन की लंबाई/गति • सुरंग पार करना</div>
+</section>
+
+<!-- ============ 16. BOATS ============ -->
+<section class="topic" id="boats">
+  <h2>16. नाव और धारा (Boats &amp; Streams)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • धारा के अनुकूल (downstream) गति = नाव की गति + धारा की गति = u + v<br>
+    • धारा के प्रतिकूल (upstream) गति = u − v<br>
+    • नाव की गति (शांत जल में) u = (अनुकूल गति + प्रतिकूल गति)/2<br>
+    • धारा की गति v = (अनुकूल गति − प्रतिकूल गति)/2<br>
+    • आने-जाने का कुल समय: T = D/(u+v) + D/(u−v)
+  </div>
+  <h3>विधि</h3>
+  <p>पहले अनुकूल और प्रतिकूल गति निकालें, फिर u और v के सूत्र लगाएँ। "धारा की गति नाव की गति की n गुनी" जैसे प्रश्नों में अनुपात विधि अपनाएँ।</p>
+  <div class="trick"><b>ट्रिक:</b> अनुकूल गति और प्रतिकूल गति का औसत = नाव की गति; अंतर का आधा = धारा की गति। जाने-आने का समय बराबर न हो तो दूरी निकालने में दोनों गतियाँ अलग-अलग लें।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> नाव/धारा की गति • आने-जाने का समय • दूरी ज्ञात करना • धारा में तैराक • गति का अनुपात</div>
+</section>
+
+<!-- ============ 17. MENSURATION 2D ============ -->
+<section class="topic" id="mensuration-2d">
+  <h2>17. क्षेत्रमिति 2D (Mensuration — 2D)</h2>
+  <table>
+    <tr><th>आकृति</th><th>क्षेत्रफल (Area)</th><th>परिमाप (Perimeter)</th></tr>
+    <tr><td>वर्ग (Square)</td><td>a²</td><td>4a</td></tr>
+    <tr><td>आयत (Rectangle)</td><td>l × b</td><td>2(l + b)</td></tr>
+    <tr><td>त्रिभुज (Triangle)</td><td>½ × आधार × ऊँचाई</td><td>तीनों भुजाओं का योग</td></tr>
+    <tr><td>समबाहु त्रिभुज</td><td>(√3/4)a²</td><td>3a</td></tr>
+    <tr><td>वृत्त (Circle)</td><td>πr²</td><td>2πr (परिधि)</td></tr>
+    <tr><td>अर्धवृत्त</td><td>πr²/2</td><td>πr + 2r</td></tr>
+    <tr><td>समांतर चतुर्भुज</td><td>आधार × ऊँचाई</td><td>2(a + b)</td></tr>
+    <tr><td>समचतुर्भुज (Rhombus)</td><td>½ × d₁ × d₂</td><td>4a</td></tr>
+    <tr><td>समलंब (Trapezium)</td><td>½ × (समानांतर भुजाओं का योग) × ऊँचाई</td><td>चारों भुजाओं का योग</td></tr>
+  </table>
+  <div class="formula">
+    <b>अन्य सूत्र:</b> हीरोन का सूत्र: s = (a+b+c)/2, Area = √[s(s−a)(s−b)(s−c)] &nbsp;|&nbsp; वृत्त त्रिज्यखंड (sector): (θ/360°) × πr² &nbsp;|&nbsp; चाप की लंबाई = (θ/360°) × 2πr
+  </div>
+  <h3>विधि</h3>
+  <p>पहले आकृति पहचानें, फिर सूत्र लगाएँ। "भुजा दोगुनी करने पर क्षेत्रफल 4 गुना" — क्षेत्रफल भुजा के वर्ग के अनुपात में बढ़ता है। वृत्त वाले प्रश्नों में π = 22/7 लें (जब r, 7 का गुणज हो)।</p>
+  <div class="trick"><b>ट्रिक:</b> त्रिज्या n गुनी → क्षेत्रफल n² गुना, परिधि n गुना। वर्ग का विकर्ण = a√2, क्षेत्रफल = (विकर्ण²)/2। समबाहु त्रिभुज की ऊँचाई = (√3/2)a।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> क्षेत्रफल/परिमाप • रास्ता/बाउंड्री • तार मोड़ना (परिमाप समान) • भुजा बदलने पर क्षेत्रफल • वृत्त और वर्ग का संयोजन</div>
+</section>
+
+<!-- ============ 18. MENSURATION 3D ============ -->
+<section class="topic" id="mensuration-3d">
+  <h2>18. क्षेत्रमिति 3D (Mensuration — 3D)</h2>
+  <table>
+    <tr><th>ठोस</th><th>आयतन (Volume)</th><th>पृष्ठीय क्षेत्रफल (Surface Area)</th></tr>
+    <tr><td>घन (Cube), भुजा a</td><td>a³</td><td>6a² (कुल), 4a² (पार्श्व)</td></tr>
+    <tr><td>घनाभ (Cuboid) l×b×h</td><td>lbh</td><td>2(lb + bh + hl)</td></tr>
+    <tr><td>बेलन (Cylinder)</td><td>πr²h</td><td>2πr(r + h) कुल, 2πrh वक्र</td></tr>
+    <tr><td>शंकु (Cone)</td><td>(1/3)πr²h</td><td>πr(r + l), l = √(r² + h²)</td></tr>
+    <tr><td>गोला (Sphere)</td><td>(4/3)πr³</td><td>4πr²</td></tr>
+    <tr><td>अर्धगोला (Hemisphere)</td><td>(2/3)πr³</td><td>3πr² (कुल), 2πr² (वक्र)</td></tr>
+  </table>
+  <div class="formula">
+    <b>अन्य सूत्र:</b> घन का विकर्ण = a√3 &nbsp;|&nbsp; घनाभ का विकर्ण = √(l² + b² + h²) &nbsp;|&nbsp; पिघलाकर बनाना: आयतन समान रहता है
+  </div>
+  <h3>विधि</h3>
+  <p>पिघलाकर/काटकर बनाने वाले प्रश्नों में आयतन बराबर रखें। "छोटे घन/गोले बनाने" में संख्या = बड़े का आयतन / छोटे का आयतन।</p>
+  <div class="trick"><b>ट्रिक:</b> भुजा/त्रिज्या n गुनी → आयतन n³ गुना, क्षेत्रफल n² गुना। शंकु का आयतन समान आधार-ऊँचाई वाले बेलन का 1/3 होता है।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> आयतन/क्षेत्रफल • पिघलाकर बनाना • पानी भरना • डिब्बा/टंकी • छोटे ठोसों की संख्या • विकर्ण</div>
+</section>
+
+<!-- ============ 19. ALGEBRA ============ -->
+<section class="topic" id="algebra">
+  <h2>19. बीजगणित (Algebra)</h2>
+  <div class="formula">
+    <b>मुख्य सर्वसमिकाएँ:</b><br>
+    • (a + b)² = a² + 2ab + b² &nbsp;|&nbsp; (a − b)² = a² − 2ab + b²<br>
+    • a² − b² = (a + b)(a − b)<br>
+    • (a + b)³ = a³ + b³ + 3ab(a + b) &nbsp;|&nbsp; (a − b)³ = a³ − b³ − 3ab(a − b)<br>
+    • a³ + b³ = (a + b)(a² − ab + b²) &nbsp;|&nbsp; a³ − b³ = (a − b)(a² + ab + b²)<br>
+    • (a + b + c)² = a² + b² + c² + 2(ab + bc + ca)<br>
+    • यदि a + b + c = 0 तो a³ + b³ + c³ = 3abc
+  </div>
+  <h3>विधि</h3>
+  <p>x + 1/x = a दिया हो तो: x² + 1/x² = a² − 2; x³ + 1/x³ = a³ − 3a; x⁴ + 1/x⁴ = (a² − 2)² − 2। समीकरण हल करते समय पहले मान प्रतिस्थापित (substitute) करने की कोशिश करें।</p>
+  <div class="trick"><b>ट्रिक:</b> x + 1/x = 2 हो तो x = 1; x + 1/x = −2 हो तो x = −1। a + b = 5, ab = 6 हो तो a, b = 2, 3 (गुणनखंड से)। द्विघात समीकरण ax² + bx + c = 0 के मूल = [−b ± √(b² − 4ac)]/2a; मूलों का योग = −b/a, गुणनफल = c/a।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> x + 1/x वाले मान • सर्वसमिका से मान • समीकरण हल करना • a³ + b³ + c³ • द्विघात समीकरण के मूल • रैखिक समीकरण युग्म</div>
+</section>
+
+<!-- ============ 20. GEOMETRY ============ -->
+<section class="topic" id="geometry">
+  <h2>20. ज्यामिति (Geometry)</h2>
+  <div class="formula">
+    <b>त्रिभुज:</b> पाइथागोरस प्रमेय: a² + b² = c² (समकोण त्रिभुज, c = कर्ण) &nbsp;|&nbsp; क्षेत्रफल = ½ × आधार × ऊँचाई<br>
+    • केन्द्रक (centroid) माध्यिका को 2:1 में बाँटता है &nbsp;|&nbsp; अंतःकेन्द्र (incentre) = कोण समद्विभाजकों का मिलन बिंदु<br>
+    • परिवृत्त त्रिज्या R = abc/(4Δ) &nbsp;|&nbsp; अंतर्वृत्त त्रिज्या r = Δ/s<br>
+    • समरूप त्रिभुजों के क्षेत्रफलों का अनुपात = संगत भुजाओं के वर्गों का अनुपात
+  </div>
+  <div class="formula">
+    <b>वृत्त:</b> जीवा पर केन्द्र से डाला गया लंब जीवा को समद्विभाजित करता है &nbsp;|&nbsp; स्पर्श रेखा त्रिज्या पर लंब होती है<br>
+    • बाह्य बिंदु से खींची गई दो स्पर्श रेखाएँ बराबर होती हैं<br>
+    • अर्धवृत्त में बना कोण समकोण होता है &nbsp;|&nbsp; एक ही चाप पर बने कोण बराबर होते हैं<br>
+    • केन्द्र पर बना कोण परिधि पर बने कोण का दोगुना होता है
+  </div>
+  <h3>विधि</h3>
+  <p>चतुर्भुजों में विकर्णों के गुण याद रखें: समचतुर्भुज के विकर्ण एक-दूसरे को समकोण पर समद्विभाजित करते हैं; आयत के विकर्ण बराबर होते हैं; वर्ग के विकर्ण बराबर और लंबवत होते हैं।</p>
+  <div class="trick"><b>ट्रिक:</b> 3-4-5, 5-12-13, 8-15-17, 7-24-25 पाइथागोरस त्रिक (triplets) रट लें — प्रश्न सीधे हल होंगे। समबाहु त्रिभुज में केन्द्रक, अंतःकेन्द्र, परिकेन्द्र एक ही बिंदु होते हैं।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> पाइथागोरस • केन्द्रक/अंतःकेन्द्र • जीवा–स्पर्श रेखा • वृत्त में कोण • समरूप/सर्वांगसम त्रिभुज • चतुर्भुज के विकर्ण</div>
+</section>
+
+<!-- ============ 21. TRIGONOMETRY ============ -->
+<section class="topic" id="trigonometry">
+  <h2>21. त्रिकोणमिति (Trigonometry)</h2>
+  <table>
+    <tr><th>कोण</th><th>sin</th><th>cos</th><th>tan</th></tr>
+    <tr><td>0°</td><td>0</td><td>1</td><td>0</td></tr>
+    <tr><td>30°</td><td>1/2</td><td>√3/2</td><td>1/√3</td></tr>
+    <tr><td>45°</td><td>1/√2</td><td>1/√2</td><td>1</td></tr>
+    <tr><td>60°</td><td>√3/2</td><td>1/2</td><td>√3</td></tr>
+    <tr><td>90°</td><td>1</td><td>0</td><td>∞ (अपरिभाषित)</td></tr>
+  </table>
+  <div class="formula">
+    <b>मुख्य सर्वसमिकाएँ:</b><br>
+    • sin²θ + cos²θ = 1 &nbsp;|&nbsp; 1 + tan²θ = sec²θ &nbsp;|&nbsp; 1 + cot²θ = cosec²θ<br>
+    • sin(90° − θ) = cos θ &nbsp;|&nbsp; cos(90° − θ) = sin θ &nbsp;|&nbsp; tan(90° − θ) = cot θ<br>
+    • ऊँचाई–दूरी: ऊँचाई = दूरी × tan θ (उन्नयन कोण θ हो तो)
+  </div>
+  <h3>विधि</h3>
+  <p>पहले कोण की table याद रखें — 30°, 45°, 60° के मान बिना देखे आने चाहिए। ऊँचाई–दूरी के प्रश्नों में चित्र बनाकर समकोण त्रिभुज पहचानें: tan = लंब/आधार, sin = लंब/कर्ण।</p>
+  <div class="trick"><b>ट्रिक:</b> sin 30° = cos 60° = 1/2, sin 60° = cos 30° = √3/2 — जोड़े में याद रखें। (sin θ + cos θ)² = 1 + sin 2θ जैसे रूपों को पहचानें।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> मान ज्ञात करना (0°/30°/45°/60°/90°) • सर्वसमिका सिद्ध/सरल • ऊँचाई–दूरी (मीनार, खंभा) • अवनमन/उन्नयन कोण • पूरक कोण</div>
+</section>
+
+<!-- ============ 22. DATA INTERPRETATION ============ -->
+<section class="topic" id="di">
+  <h2>22. आँकड़ों का निर्वचन (Data Interpretation)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • पाई चार्ट में कोण = (मान / कुल) × 360° &nbsp;|&nbsp; प्रतिशत = (मान / कुल) × 100<br>
+    • 1% = 3.6° (पाई चार्ट में)<br>
+    • वृद्धि% = (नया − पुराना)/पुराना × 100 &nbsp;|&nbsp; औसत = कुल योग / मदों की संख्या
+  </div>
+  <h3>विधि</h3>
+  <p>पहले प्रश्न पढ़ें, फिर सिर्फ ज़रूरी आँकड़े देखें — पूरी table पढ़ने में समय बर्बाद न करें। पाई चार्ट में पहले 360° का मान (कुल) निकालें, फिर 1° का मान — उससे हर खंड का मान तुरंत मिलेगा। बार चार्ट में ऊँचाई की तुलना से अनुपात निकालें।</p>
+  <div class="trick"><b>ट्रिक:</b> DI में 5 प्रश्न एक ही आँकड़े पर आते हैं — एक बार कुल/औसत निकालकर सभी में इस्तेमाल करें। अनुमान (approximation) से विकल्प छाँटें — सटीक गणना सिर्फ आखिरी चरण में करें।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> Table से मान • Bar chart तुलना • Pie chart कोण/प्रतिशत • वृद्धि दर • औसत • अधिकतम/न्यूनतम • अनुपात</div>
+</section>
+
+<!-- ============ 23. PROBABILITY ============ -->
+<section class="topic" id="probability">
+  <h2>23. प्रायिकता (Probability)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • P(E) = अनुकूल परिणामों की संख्या / कुल संभावित परिणामों की संख्या<br>
+    • P(नहीं होने की) = 1 − P(होने की)<br>
+    • सिक्का: P(चित) = 1/2 &nbsp;|&nbsp; पासा: P(कोई अंक) = 1/6<br>
+    • ताश की गड्डी: कुल 52 पत्ते — 4 सूट (हुकुम, पान, ईंट, चिड़ी), प्रत्येक में 13 पत्ते; 4 इक्के, 4 बादशाह, 4 बेगम, 4 गुलाम; लाल 26, काले 26
+  </div>
+  <h3>विधि</h3>
+  <p>"कम से कम एक" वाले प्रश्नों में 1 − P(एक भी नहीं) का तरीका अपनाएँ। दो पासों का योग: कुल 36 परिणाम; योग 7 आने की प्रायिकता सबसे ज्यादा (6/36 = 1/6)।</p>
+  <div class="trick"><b>ट्रिक:</b> दो सिक्के उछालने पर: दोनों चित = 1/4, एक चित एक पट = 1/2, कम से कम एक चित = 3/4। "या" (OR) हो तो जोड़ें, "और" (AND) हो तो गुणा करें (स्वतंत्र घटनाओं में)।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> सिक्का उछालना • पासा फेंकना • ताश के पत्ते • गेंद निकालना (थैला) • कम से कम एक • दो घटनाएँ</div>
+</section>
+
+<!-- ============ 24. STATISTICS ============ -->
+<section class="topic" id="statistics">
+  <h2>24. सांख्यिकी (Statistics — Tier-II)</h2>
+  <div class="formula">
+    <b>मुख्य सूत्र:</b><br>
+    • माध्य (Mean) = Σx / n &nbsp;|&nbsp; वर्गीकृत आँकड़ों के लिए माध्य = Σfx / Σf<br>
+    • माध्यिका (Median): आँकड़ों को क्रम में लगाकर बीच का मान; n सम हो तो बीच के दो मानों का औसत<br>
+    • बहुलक (Mode): सबसे अधिक बार आने वाला मान<br>
+    • परास (Range) = अधिकतम मान − न्यूनतम मान<br>
+    • माध्य, माध्यिका, बहुलक का संबंध (अनुभवजन्य): Mode = 3 × Median − 2 × Mean
+  </div>
+  <h3>विधि</h3>
+  <p>माध्यिका के लिए आँकड़ों को आरोही क्रम में लगाना अनिवार्य है — बिना क्रम के उत्तर गलत होगा। वर्गीकृत आँकड़ों में माध्यिका वर्ग = (n/2)वाँ पद जिस वर्ग में पड़े।</p>
+  <div class="trick"><b>ट्रिक:</b> सभी मानों में समान संख्या जोड़ने/घटाने पर माध्य, माध्यिका, बहुलक उतने ही बदलते हैं; गुणा/भाग करने पर भी वही अनुपात लागू होता है। Mode = 3 Median − 2 Mean वाला संबंध CHSL Tier-II में सीधा पूछा जाता है।</div>
+  <div class="pattern"><b>प्रश्न पैटर्न:</b> माध्य/माध्यिका/बहुलक ज्ञात करना • वर्गीकृत आँकड़े • Mode–Median–Mean संबंध • परास • बारंबारता बंटन</div>
+</section>
+
+<div class="note">
+  <b>📝 Revision टिप:</b> परीक्षा से पहले हर topic के सूत्र एक बार ज़रूर दोहराएँ। Percentage, Profit–Loss, Time &amp; Work और Mensuration से सबसे ज्यादा प्रश्न आते हैं — इन पर extra practice करें। Mock test में गलत हुए प्रश्नों के सूत्र इसी पेज पर आकर देखें।
+</div>
+
+</div>
+<footer>
+  SSC CHSL — Quantitative Aptitude Short Notes • Hindi (Devanagari) • Exam Oriented<br>
+  <a href="index.html" style="color:#1a5276;">← सभी विषयों की सूची</a>
+</footer>
+</body>
+</html>
