@@ -57,18 +57,6 @@ const PROJECTS = [
     download: "apps/bstc-2027.html"
   },
   {
-    id: "diwali-dhamaka",
-    category: "web-games",
-    icon: "🎆",
-    name: "दीपावली धमाका — Thali Catch",
-    desc: "Diwali theme वाला मज़ेदार browser game — mobile और computer, दोनों पर बिना install किए खेलो!",
-    tags: ["Game", "Diwali", "Arcade"],
-    color: "#ea580c",
-    color2: "#f59e0b",
-    open: "games/diwali-dhamaka.html",
-    download: "games/diwali-dhamaka.html"
-  },
-  {
     id: "colours-crush",
     category: "web-games",
     icon: "🍬",
