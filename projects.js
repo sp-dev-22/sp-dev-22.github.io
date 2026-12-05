@@ -57,6 +57,18 @@ const PROJECTS = [
     download: "apps/bstc-2027.html"
   },
   {
+    id: "ssc-chsl-notes",
+    category: "study-notes",
+    icon: "📝",
+    name: "SSC CHSL — Hindi Short Notes",
+    desc: "SSC CHSL की पूरी तैयारी हिंदी में — Reasoning (19 topics), Maths (24 topics), English (19 sections) aur General Awareness (13 sections)। Exam-oriented short notes, ek jagah sab kuch।",
+    tags: ["SSC CHSL", "Hindi", "Study Notes", "Exam"],
+    color: "#059669",
+    color2: "#0d9488",
+    open: "ssc-chsl-notes/",
+    openLabel: "Open Notes"
+  },
+  {
     id: "colours-crush",
     category: "web-games",
     icon: "🍬",
