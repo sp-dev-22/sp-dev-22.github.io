@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Wallpapers — SP Launcher</title>
-<meta name="description" content="SP Launcher ke liye free HD wallpapers — download karein aur apne phone par lagayein.">
+<meta name="description" content="SP Launcher ke liye free HD wallpapers — categories, search aur tags ke saath. Download karein aur apne phone par lagayein.">
 <style>
   :root {
     --bg: #121212;
@@ -37,6 +37,130 @@
     padding: 10px 0 4px;
   }
 
+  /* ---- Search ---- */
+  .search-wrap {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 14px 16px 4px;
+    display: flex;
+    gap: 8px;
+  }
+  .search-wrap input {
+    flex: 1;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 12px;
+    padding: 12px 14px;
+    font-size: 1rem;
+    outline: none;
+  }
+  .search-wrap input:focus { border-color: var(--accent); }
+  .search-wrap input::placeholder { color: var(--muted); }
+  .clear-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 12px;
+    padding: 0 14px;
+    font-size: 1rem;
+    cursor: pointer;
+  }
+  .clear-btn:hover { color: var(--text); border-color: var(--accent); }
+
+  /* ---- Chips (popular tags) + category nav ---- */
+  .chips, .catnav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 10px 16px 2px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .chip, .catpill {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 20px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .chip:hover, .catpill:hover { border-color: var(--accent); }
+  .chip.active, .catpill.active {
+    background: var(--accent);
+    color: #1a1a1a;
+    border-color: var(--accent);
+    font-weight: 700;
+  }
+  .catnav { padding-top: 6px; }
+  .catnav-label { color: var(--muted); font-size: 0.85rem; align-self: center; }
+
+  /* ---- Category sections (home view) ---- */
+  .section { max-width: 900px; margin: 0 auto; padding: 6px 16px 0; }
+  .section-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 10px;
+    margin: 16px 0 2px;
+  }
+  .section-head h2 { font-size: 1.2rem; }
+  .section-head h2 .n { color: var(--muted); font-size: 0.9rem; font-weight: 400; }
+  .view-all {
+    background: none;
+    border: none;
+    color: var(--accent-2);
+    font-size: 0.9rem;
+    cursor: pointer;
+    white-space: nowrap;
+    padding: 4px 0;
+  }
+  .section-desc { color: var(--muted); font-size: 0.85rem; margin-bottom: 10px; }
+  .show-more {
+    width: 100%;
+    margin: 12px 0 4px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid var(--accent);
+    background: transparent;
+    color: var(--accent-2);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .show-more:active { background: rgba(255, 152, 0, 0.12); }
+
+  /* ---- Full category / search view ---- */
+  .view-head { max-width: 900px; margin: 0 auto; padding: 14px 16px 0; }
+  .back-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text);
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .back-btn:hover { border-color: var(--accent); }
+  .view-title { font-size: 1.3rem; margin-bottom: 4px; }
+  .view-desc { color: var(--muted); font-size: 0.9rem; margin-bottom: 4px; }
+  .empty { text-align: center; color: var(--muted); padding: 44px 16px; line-height: 1.6; }
+  .empty button {
+    margin-top: 14px;
+    background: var(--accent);
+    color: #1a1a1a;
+    border: none;
+    border-radius: 8px;
+    padding: 10px 18px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
   /* ---- Grid ---- */
   .grid {
     display: grid;
@@ -46,6 +170,7 @@
     max-width: 900px;
     margin: 0 auto;
   }
+  .section .grid, .view-grid { padding-left: 0; padding-right: 0; }
   @media (min-width: 600px) {
     .grid { grid-template-columns: repeat(3, 1fr); }
   }
@@ -70,6 +195,17 @@
   }
   .card-body { padding: 10px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
   .card-name { font-size: 0.95rem; font-weight: 600; text-align: center; }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; }
+  .tag {
+    background: var(--surface-2);
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 3px 8px;
+    font-size: 0.7rem;
+    cursor: pointer;
+  }
+  .tag:hover { color: var(--text); border-color: var(--accent); }
   .card-actions { display: flex; gap: 8px; }
   .btn {
     flex: 1;
@@ -217,11 +353,21 @@
   <p>Free HD wallpapers — Download karein, apne phone par lagayein</p>
 </header>
 
+<!-- Search: naam, colour, tag — sab match hota hai -->
+<div class="search-wrap">
+  <input id="search" type="search" placeholder="Search — naam, colour ya tag… jaise minimal, dark, night, blue, flowers" aria-label="Search wallpapers" autocomplete="off">
+  <button class="clear-btn" id="clearSearch" aria-label="Search saaf karein" title="Search saaf karein">✕</button>
+</div>
+
+<!-- Popular tags: tap karte hi filter lag jata hai -->
+<div class="chips" id="chips" aria-label="Popular tags"></div>
+
+<!-- Categories: tap karte hi poori category khulti hai -->
+<div class="catnav" id="catnav" aria-label="Categories"></div>
+
 <div class="count" id="count"></div>
 
-<main class="grid" id="grid"></main>
-
-<nav class="pagination" id="pagination" aria-label="Pages"></nav>
+<main id="main"></main>
 
 <footer>
   SP Launcher ke liye banaye gaye wallpapers &middot;
@@ -251,134 +397,160 @@
 "use strict";
 
 /* ============================================================
-   DATA — wallpaper add karna ho to bas yahan ek line add karein:
-   { name: "Naya Naam", file: "img_17_naya.jpg" }
-   JPG ko images/ aur thumbs/ folders mein bhi daalna hai.
+   DATA — wallpaper add karna ho to yahan ek line add karein (naam, file,
+   cat aur tags ke saath). JPG ko images/ aur thumbs/ folders mein bhi
+   daalna hai, aur wallpapers.json mein bhi wahi id + naam likhna hai.
+   cat: patterns | nature | tech | daily | beauty | quotes
    ============================================================ */
 const WALLPAPERS = [
-  { name: "Bubbles Blue",      file: "img_01_bubbles_blue.jpg" },
-  { name: "Bubbles Pink",      file: "img_02_bubbles_pink.jpg" },
-  { name: "Bubbles Gold",      file: "img_03_bubbles_gold.jpg" },
-  { name: "Bubbles Teal",      file: "img_04_bubbles_teal.jpg" },
-  { name: "Diamond",           file: "img_05_shapes_diamond.jpg" },
-  { name: "Triangles",         file: "img_06_shapes_triangles.jpg" },
-  { name: "Circles",           file: "img_07_shapes_circles.jpg" },
-  { name: "Waves",             file: "img_08_shapes_waves.jpg" },
-  { name: "Mandala Gold",      file: "img_09_mandala_gold.jpg" },
-  { name: "Block Print",       file: "img_10_blockprint.jpg" },
-  { name: "Paisley",           file: "img_11_paisley.jpg" },
-  { name: "Rangoli",           file: "img_12_rangoli.jpg" },
-  { name: "Dunes",             file: "img_13_dunes.jpg" },
-  { name: "Mountains",         file: "img_14_mountains.jpg" },
-  { name: "Aurora",            file: "img_15_aurora.jpg" },
-  { name: "Lotus",             file: "img_16_lotus.jpg" },
-  { name: "Rising Sun",        file: "img_17_rising-sun.jpg" },
-  { name: "Desert Dunes",      file: "img_18_sand-dunes.jpg" },
-  { name: "Bicycle Boy",       file: "img_19_boy-bicycle.jpg" },
-  { name: "Park Flowers",      file: "img_20_park-flowers.jpg" },
-  { name: "SP Ai Agent",       file: "img_21_robot-sp-ai-agent.jpg" },
-  { name: "Moonlit Lake",      file: "img_22_moonlit-lake.jpg" },
-  { name: "Peacock Feather",   file: "img_23_peacock-feather.jpg" },
-  { name: "Kites",             file: "img_24_kites-sky.jpg" },
-  { name: "City Dusk",         file: "img_25_city-dusk.jpg" },
-  { name: "Palm Beach",        file: "img_26_palm-beach.jpg" },
-  { name: "Forest Mist",       file: "img_27_forest-mist.jpg" },
-  { name: "Waterfall",         file: "img_28_waterfall.jpg" },
-  { name: "Starry Night",      file: "img_29_starry-night.jpg" },
-  { name: "Ocean Sunset",      file: "img_30_ocean-sunset.jpg" },
-  { name: "Autumn Path",       file: "img_31_autumn-path.jpg" },
-  { name: "Neural Network",    file: "img_32_neural-network.jpg" },
-  { name: "Future City",       file: "img_33_future-city.jpg" },
-  { name: "Astronaut",         file: "img_34_astronaut.jpg" },
-  { name: "Circuit Art",       file: "img_35_circuit-art.jpg" },
-  { name: "Drone Sky",         file: "img_36_drone-sky.jpg" },
-  { name: "Morning Tea",       file: "img_37_morning-tea.jpg" },
-  { name: "Sunset Road",       file: "img_38_sunset-road.jpg" },
-  { name: "Picnic Park",       file: "img_39_picnic-park.jpg" },
-  { name: "Cozy Reading",      file: "img_40_cozy-reading.jpg" },
-  { name: "Roses",             file: "img_41_roses.jpg" },
-  { name: "Butterfly",         file: "img_42_butterfly.jpg" },
-  { name: "Henna Hands",       file: "img_43_henna-hands.jpg" },
-  { name: "Friends Sunset",    file: "img_44_friends-sunset.jpg" },
-  { name: "Hands Together",    file: "img_45_hands-together.jpg" },
-  { name: "Two Coffees",       file: "img_46_two-coffees.jpg" },
-  { name: "हार मत मानो",         file: "img_47_haar-mat-maano.jpg" },
-  { name: "मेहनत ही सफलता की कुंजी है", file: "img_48_mehnat-safalta.jpg" },
-  { name: "सपने बड़े देखो",      file: "img_49_sapne-bade.jpg" },
-  { name: "आज की मेहनत, कल की सफलता", file: "img_50_aaj-ki-mehnat.jpg" },
-  { name: "Mountain Lake", file: "img_51_mountain-lake.jpg" },
-  { name: "Desert Night", file: "img_52_desert-night.jpg" },
-  { name: "Rain Window", file: "img_53_rain-window.jpg" },
-  { name: "Cherry Blossom", file: "img_54_cherry-blossom.jpg" },
-  { name: "Snowy Village", file: "img_55_snowy-village.jpg" },
-  { name: "Tulip Field", file: "img_56_tulip-field.jpg" },
-  { name: "Lighthouse", file: "img_57_lighthouse.jpg" },
-  { name: "Forest Sunlight", file: "img_58_forest-path-sun.jpg" },
-  { name: "Rainbow Falls", file: "img_59_waterfall-rainbow.jpg" },
-  { name: "Golden Wheat", file: "img_60_golden-wheat.jpg" },
-  { name: "Robot Friend", file: "img_61_robot-friend.jpg" },
-  { name: "AI Brain City", file: "img_62_ai-brain-city.jpg" },
-  { name: "Space Station", file: "img_63_space-station.jpg" },
-  { name: "VR World", file: "img_64_vr-world.jpg" },
-  { name: "Electric Car", file: "img_65_electric-car.jpg" },
-  { name: "Smart Home", file: "img_66_smart-home.jpg" },
-  { name: "Coding Night", file: "img_67_coding-night.jpg" },
-  { name: "Drone Delivery", file: "img_68_drone-delivery.jpg" },
-  { name: "Hologram", file: "img_69_hologram.jpg" },
-  { name: "Future Train", file: "img_70_future-train.jpg" },
-  { name: "Morning Yoga", file: "img_71_morning-yoga.jpg" },
-  { name: "Cycling Hills", file: "img_72_cycling-hills.jpg" },
-  { name: "Family Cooking", file: "img_73_cooking-family.jpg" },
-  { name: "Book Cafe", file: "img_74_book-cafe.jpg" },
-  { name: "Evening Walk", file: "img_75_evening-walk.jpg" },
-  { name: "Guitar Evening", file: "img_76_guitar-evening.jpg" },
-  { name: "Young Artist", file: "img_77_painting-artist.jpg" },
-  { name: "Cricket Ground", file: "img_78_cricket-ground.jpg" },
-  { name: "Chai Stall", file: "img_79_chai-stall.jpg" },
-  { name: "School Morning", file: "img_80_school-morning.jpg" },
-  { name: "Rose Garden", file: "img_81_rose-garden.jpg" },
-  { name: "Peacock Dance", file: "img_82_peacock-dance.jpg" },
-  { name: "Diwali Lights", file: "img_83_diwali-lights.jpg" },
-  { name: "Holi Colours", file: "img_84_holi-colours.jpg" },
-  { name: "Mehndi Design", file: "img_85_mehndi-design.jpg" },
-  { name: "Silk Saree", file: "img_86_silk-saree.jpg" },
-  { name: "Temple Morning", file: "img_87_temple-morning.jpg" },
-  { name: "Kerala Boat", file: "img_88_boat-kerala.jpg" },
-  { name: "Taj Sunrise", file: "img_89_taj-sunrise.jpg" },
-  { name: "Marigold", file: "img_90_marigold.jpg" },
-  { name: "कोशिश करने वालों की कभी हार नहीं होती", file: "img_91_koshish-haar-nahi.jpg" },
-  { name: "सफलता मेहनत से मिलती है", file: "img_92_safalta-mehnat.jpg" },
-  { name: "हर दिन एक नया मौका है", file: "img_93_har-din-mauka.jpg" },
-  { name: "धैर्य ही सबसे बड़ी ताकत है", file: "img_94_dhairya-taakat.jpg" },
-  { name: "मंज़िल उन्हीं को मिलती है जो चलते रहते हैं", file: "img_95_manzil-chalte-raho.jpg" },
-  { name: "आज का दिन सबसे अच्छा दिन है", file: "img_96_aaj-ka-din.jpg" },
-  { name: "दोस्ती ही असली दौलत है", file: "img_97_dosti-daulat.jpg" },
-  { name: "मुस्कान सबसे सुंदर गहना है", file: "img_98_muskan-gehna.jpg" },
-  { name: "सपनों को सच करने का समय आ गया", file: "img_99_sapne-sach.jpg" },
-  { name: "शुभ प्रभात — नया दिन, नई उम्मीद", file: "img_100_shubh-prabhat.jpg" }
+  { name: "Bubbles Blue", file: "img_01_bubbles_blue.jpg", cat: "patterns", tags: ["art", "blue", "bubbles", "calm", "minimal", "patterns", "water"] },
+  { name: "Bubbles Pink", file: "img_02_bubbles_pink.jpg", cat: "patterns", tags: ["art", "bubbles", "minimal", "patterns", "pink", "soft"] },
+  { name: "Bubbles Gold", file: "img_03_bubbles_gold.jpg", cat: "patterns", tags: ["art", "bubbles", "festive", "gold", "minimal", "patterns"] },
+  { name: "Bubbles Teal", file: "img_04_bubbles_teal.jpg", cat: "patterns", tags: ["art", "bubbles", "minimal", "patterns", "teal", "water"] },
+  { name: "Diamond", file: "img_05_shapes_diamond.jpg", cat: "patterns", tags: ["art", "diamond", "geometric", "minimal", "patterns", "shapes"] },
+  { name: "Triangles", file: "img_06_shapes_triangles.jpg", cat: "patterns", tags: ["art", "colourful", "geometric", "minimal", "patterns", "shapes", "triangles"] },
+  { name: "Circles", file: "img_07_shapes_circles.jpg", cat: "patterns", tags: ["art", "circles", "geometric", "minimal", "patterns", "shapes"] },
+  { name: "Waves", file: "img_08_shapes_waves.jpg", cat: "patterns", tags: ["art", "blue", "calm", "minimal", "patterns", "shapes", "water"] },
+  { name: "Mandala Gold", file: "img_09_mandala_gold.jpg", cat: "patterns", tags: ["art", "festival", "gold", "mandala", "minimal", "patterns"] },
+  { name: "Block Print", file: "img_10_blockprint.jpg", cat: "patterns", tags: ["art", "block", "blockprint", "minimal", "patterns", "print", "traditional"] },
+  { name: "Paisley", file: "img_11_paisley.jpg", cat: "patterns", tags: ["art", "minimal", "paisley", "patterns", "traditional"] },
+  { name: "Rangoli", file: "img_12_rangoli.jpg", cat: "patterns", tags: ["art", "colourful", "festival", "minimal", "patterns", "rangoli"] },
+  { name: "Dunes", file: "img_13_dunes.jpg", cat: "nature", tags: ["desert", "dunes", "nature", "sand", "sunset", "warm"] },
+  { name: "Mountains", file: "img_14_mountains.jpg", cat: "nature", tags: ["calm", "mountains", "nature", "sky", "snow"] },
+  { name: "Aurora", file: "img_15_aurora.jpg", cat: "nature", tags: ["aurora", "blue", "dark", "green", "nature", "night", "sky"] },
+  { name: "Lotus", file: "img_16_lotus.jpg", cat: "nature", tags: ["calm", "flowers", "lotus", "nature"] },
+  { name: "Rising Sun", file: "img_17_rising-sun.jpg", cat: "nature", tags: ["morning", "nature", "rising", "sky", "sun", "sunrise"] },
+  { name: "Desert Dunes", file: "img_18_sand-dunes.jpg", cat: "nature", tags: ["day", "desert", "dunes", "nature", "sand"] },
+  { name: "Bicycle Boy", file: "img_19_boy-bicycle.jpg", cat: "daily", tags: ["bicycle", "boy", "daily", "day", "life", "village"] },
+  { name: "Park Flowers", file: "img_20_park-flowers.jpg", cat: "nature", tags: ["flowers", "garden", "green", "nature", "park"] },
+  { name: "SP Ai Agent", file: "img_21_robot-sp-ai-agent.jpg", cat: "tech", tags: ["agent", "ai", "dark", "robot", "sp", "tech"] },
+  { name: "Moonlit Lake", file: "img_22_moonlit-lake.jpg", cat: "nature", tags: ["calm", "dark", "lake", "moon", "moonlit", "nature", "night"] },
+  { name: "Peacock Feather", file: "img_23_peacock-feather.jpg", cat: "nature", tags: ["colourful", "feather", "green", "nature", "peacock"] },
+  { name: "Kites", file: "img_24_kites-sky.jpg", cat: "daily", tags: ["colourful", "daily", "day", "festival", "kites", "life", "sky"] },
+  { name: "City Dusk", file: "img_25_city-dusk.jpg", cat: "nature", tags: ["city", "dusk", "evening", "lights", "nature"] },
+  { name: "Palm Beach", file: "img_26_palm-beach.jpg", cat: "nature", tags: ["beach", "blue", "day", "nature", "palm", "sea"] },
+  { name: "Forest Mist", file: "img_27_forest-mist.jpg", cat: "nature", tags: ["calm", "forest", "green", "mist", "morning", "nature"] },
+  { name: "Waterfall", file: "img_28_waterfall.jpg", cat: "nature", tags: ["green", "nature", "water", "waterfall"] },
+  { name: "Starry Night", file: "img_29_starry-night.jpg", cat: "nature", tags: ["dark", "nature", "night", "sky", "starry", "stars"] },
+  { name: "Ocean Sunset", file: "img_30_ocean-sunset.jpg", cat: "nature", tags: ["blue", "nature", "ocean", "sea", "sunset"] },
+  { name: "Autumn Path", file: "img_31_autumn-path.jpg", cat: "nature", tags: ["autumn", "nature", "path", "trees"] },
+  { name: "Neural Network", file: "img_32_neural-network.jpg", cat: "tech", tags: ["ai", "dark", "network", "neural", "tech"] },
+  { name: "Future City", file: "img_33_future-city.jpg", cat: "tech", tags: ["ai", "city", "dark", "future", "night", "tech"] },
+  { name: "Astronaut", file: "img_34_astronaut.jpg", cat: "tech", tags: ["ai", "astronaut", "dark", "space", "stars", "tech"] },
+  { name: "Circuit Art", file: "img_35_circuit-art.jpg", cat: "tech", tags: ["ai", "art", "blue", "circuit", "dark", "tech"] },
+  { name: "Drone Sky", file: "img_36_drone-sky.jpg", cat: "tech", tags: ["ai", "day", "drone", "sky", "tech"] },
+  { name: "Morning Tea", file: "img_37_morning-tea.jpg", cat: "daily", tags: ["cozy", "daily", "life", "morning", "tea", "warm"] },
+  { name: "Sunset Road", file: "img_38_sunset-road.jpg", cat: "daily", tags: ["daily", "evening", "life", "road", "sunset", "travel"] },
+  { name: "Picnic Park", file: "img_39_picnic-park.jpg", cat: "daily", tags: ["daily", "day", "family", "life", "park", "picnic"] },
+  { name: "Cozy Reading", file: "img_40_cozy-reading.jpg", cat: "daily", tags: ["books", "calm", "cozy", "daily", "life", "reading"] },
+  { name: "Roses", file: "img_41_roses.jpg", cat: "nature", tags: ["flowers", "garden", "nature", "roses"] },
+  { name: "Butterfly", file: "img_42_butterfly.jpg", cat: "nature", tags: ["butterfly", "colourful", "flowers", "garden", "green", "nature"] },
+  { name: "Henna Hands", file: "img_43_henna-hands.jpg", cat: "beauty", tags: ["art", "beauty", "culture", "festival", "hands", "henna"] },
+  { name: "Friends Sunset", file: "img_44_friends-sunset.jpg", cat: "daily", tags: ["daily", "evening", "friends", "life", "sunset", "together"] },
+  { name: "Hands Together", file: "img_45_hands-together.jpg", cat: "daily", tags: ["daily", "friendship", "hands", "life", "together", "warm"] },
+  { name: "Two Coffees", file: "img_46_two-coffees.jpg", cat: "daily", tags: ["coffee", "coffees", "cozy", "daily", "life", "morning", "two"] },
+  { name: "हार मत मानो", file: "img_47_haar-mat-maano.jpg", cat: "quotes", tags: ["haar", "hindi", "maano", "mat", "motivational", "quote", "text"] },
+  { name: "मेहनत ही सफलता की कुंजी है", file: "img_48_mehnat-safalta.jpg", cat: "quotes", tags: ["hindi", "mehnat", "motivational", "quote", "safalta", "text"] },
+  { name: "सपने बड़े देखो", file: "img_49_sapne-bade.jpg", cat: "quotes", tags: ["bade", "hindi", "motivational", "quote", "sapne", "text"] },
+  { name: "आज की मेहनत, कल की सफलता", file: "img_50_aaj-ki-mehnat.jpg", cat: "quotes", tags: ["aaj", "hindi", "ki", "mehnat", "motivational", "quote", "text"] },
+  { name: "Mountain Lake", file: "img_51_mountain-lake.jpg", cat: "nature", tags: ["calm", "green", "lake", "mountain", "mountains", "nature", "water"] },
+  { name: "Desert Night", file: "img_52_desert-night.jpg", cat: "nature", tags: ["dark", "desert", "nature", "night", "stars"] },
+  { name: "Rain Window", file: "img_53_rain-window.jpg", cat: "nature", tags: ["calm", "monsoon", "nature", "rain", "window"] },
+  { name: "Cherry Blossom", file: "img_54_cherry-blossom.jpg", cat: "nature", tags: ["blossom", "cherry", "flowers", "green", "nature", "spring"] },
+  { name: "Snowy Village", file: "img_55_snowy-village.jpg", cat: "nature", tags: ["nature", "snow", "snowy", "village", "winter"] },
+  { name: "Tulip Field", file: "img_56_tulip-field.jpg", cat: "nature", tags: ["colourful", "field", "flowers", "green", "nature", "tulip"] },
+  { name: "Lighthouse", file: "img_57_lighthouse.jpg", cat: "nature", tags: ["blue", "coast", "day", "lighthouse", "nature", "sea"] },
+  { name: "Forest Sunlight", file: "img_58_forest-path-sun.jpg", cat: "nature", tags: ["forest", "green", "morning", "nature", "path", "sun", "sunlight"] },
+  { name: "Rainbow Falls", file: "img_59_waterfall-rainbow.jpg", cat: "nature", tags: ["colourful", "falls", "green", "nature", "rainbow", "water", "waterfall"] },
+  { name: "Golden Wheat", file: "img_60_golden-wheat.jpg", cat: "nature", tags: ["day", "field", "golden", "nature", "wheat"] },
+  { name: "Robot Friend", file: "img_61_robot-friend.jpg", cat: "tech", tags: ["ai", "cute", "friend", "robot", "tech"] },
+  { name: "AI Brain City", file: "img_62_ai-brain-city.jpg", cat: "tech", tags: ["ai", "brain", "city", "dark", "tech"] },
+  { name: "Space Station", file: "img_63_space-station.jpg", cat: "tech", tags: ["ai", "dark", "space", "stars", "station", "tech"] },
+  { name: "VR World", file: "img_64_vr-world.jpg", cat: "tech", tags: ["ai", "colourful", "tech", "virtual", "vr", "world"] },
+  { name: "Electric Car", file: "img_65_electric-car.jpg", cat: "tech", tags: ["ai", "car", "electric", "future", "tech"] },
+  { name: "Smart Home", file: "img_66_smart-home.jpg", cat: "tech", tags: ["ai", "home", "modern", "smart", "tech"] },
+  { name: "Coding Night", file: "img_67_coding-night.jpg", cat: "tech", tags: ["ai", "coding", "computer", "dark", "night", "tech"] },
+  { name: "Drone Delivery", file: "img_68_drone-delivery.jpg", cat: "tech", tags: ["ai", "delivery", "drone", "sky", "tech"] },
+  { name: "Hologram", file: "img_69_hologram.jpg", cat: "tech", tags: ["ai", "blue", "future", "hologram", "tech"] },
+  { name: "Future Train", file: "img_70_future-train.jpg", cat: "tech", tags: ["ai", "future", "tech", "train", "travel"] },
+  { name: "Morning Yoga", file: "img_71_morning-yoga.jpg", cat: "daily", tags: ["calm", "daily", "health", "life", "morning", "yoga"] },
+  { name: "Cycling Hills", file: "img_72_cycling-hills.jpg", cat: "daily", tags: ["cycling", "daily", "day", "hills", "life", "sport"] },
+  { name: "Family Cooking", file: "img_73_cooking-family.jpg", cat: "daily", tags: ["cooking", "daily", "family", "food", "home", "life"] },
+  { name: "Book Cafe", file: "img_74_book-cafe.jpg", cat: "daily", tags: ["book", "books", "cafe", "coffee", "cozy", "daily", "life"] },
+  { name: "Evening Walk", file: "img_75_evening-walk.jpg", cat: "daily", tags: ["calm", "daily", "evening", "life", "park", "walk"] },
+  { name: "Guitar Evening", file: "img_76_guitar-evening.jpg", cat: "daily", tags: ["daily", "evening", "guitar", "life", "music"] },
+  { name: "Young Artist", file: "img_77_painting-artist.jpg", cat: "daily", tags: ["art", "artist", "colourful", "daily", "life", "painting", "young"] },
+  { name: "Cricket Ground", file: "img_78_cricket-ground.jpg", cat: "daily", tags: ["cricket", "daily", "day", "ground", "life", "sport"] },
+  { name: "Chai Stall", file: "img_79_chai-stall.jpg", cat: "daily", tags: ["chai", "daily", "evening", "life", "stall", "street"] },
+  { name: "School Morning", file: "img_80_school-morning.jpg", cat: "daily", tags: ["daily", "day", "kids", "life", "morning", "school"] },
+  { name: "Rose Garden", file: "img_81_rose-garden.jpg", cat: "beauty", tags: ["beauty", "culture", "festival", "flowers", "garden", "rose"] },
+  { name: "Peacock Dance", file: "img_82_peacock-dance.jpg", cat: "beauty", tags: ["beauty", "colourful", "culture", "dance", "festival", "peacock"] },
+  { name: "Diwali Lights", file: "img_83_diwali-lights.jpg", cat: "beauty", tags: ["beauty", "culture", "dark", "diwali", "festival", "lights", "night"] },
+  { name: "Holi Colours", file: "img_84_holi-colours.jpg", cat: "beauty", tags: ["beauty", "colourful", "colours", "culture", "festival", "holi"] },
+  { name: "Mehndi Design", file: "img_85_mehndi-design.jpg", cat: "beauty", tags: ["art", "beauty", "culture", "design", "festival", "mehndi"] },
+  { name: "Silk Saree", file: "img_86_silk-saree.jpg", cat: "beauty", tags: ["beauty", "culture", "fashion", "festival", "saree", "silk", "traditional"] },
+  { name: "Temple Morning", file: "img_87_temple-morning.jpg", cat: "beauty", tags: ["beauty", "calm", "culture", "devotional", "festival", "morning", "temple"] },
+  { name: "Kerala Boat", file: "img_88_boat-kerala.jpg", cat: "beauty", tags: ["backwater", "beauty", "blue", "boat", "culture", "festival", "kerala"] },
+  { name: "Taj Sunrise", file: "img_89_taj-sunrise.jpg", cat: "beauty", tags: ["beauty", "culture", "festival", "monument", "morning", "sunrise", "taj"] },
+  { name: "Marigold", file: "img_90_marigold.jpg", cat: "beauty", tags: ["beauty", "culture", "festival", "flowers", "marigold"] },
+  { name: "कोशिश करने वालों की कभी हार नहीं होती", file: "img_91_koshish-haar-nahi.jpg", cat: "quotes", tags: ["haar", "hindi", "koshish", "motivational", "nahi", "quote", "text"] },
+  { name: "सफलता मेहनत से मिलती है", file: "img_92_safalta-mehnat.jpg", cat: "quotes", tags: ["hindi", "mehnat", "motivational", "quote", "safalta", "text"] },
+  { name: "हर दिन एक नया मौका है", file: "img_93_har-din-mauka.jpg", cat: "quotes", tags: ["din", "har", "hindi", "mauka", "motivational", "quote", "text"] },
+  { name: "धैर्य ही सबसे बड़ी ताकत है", file: "img_94_dhairya-taakat.jpg", cat: "quotes", tags: ["dhairya", "hindi", "motivational", "quote", "taakat", "text"] },
+  { name: "मंज़िल उन्हीं को मिलती है जो चलते रहते हैं", file: "img_95_manzil-chalte-raho.jpg", cat: "quotes", tags: ["chalte", "hindi", "manzil", "motivational", "quote", "raho", "text"] },
+  { name: "आज का दिन सबसे अच्छा दिन है", file: "img_96_aaj-ka-din.jpg", cat: "quotes", tags: ["aaj", "din", "hindi", "ka", "motivational", "quote", "text"] },
+  { name: "दोस्ती ही असली दौलत है", file: "img_97_dosti-daulat.jpg", cat: "quotes", tags: ["daulat", "dosti", "hindi", "motivational", "quote", "text"] },
+  { name: "मुस्कान सबसे सुंदर गहना है", file: "img_98_muskan-gehna.jpg", cat: "quotes", tags: ["gehna", "hindi", "motivational", "muskan", "quote", "text"] },
+  { name: "सपनों को सच करने का समय आ गया", file: "img_99_sapne-sach.jpg", cat: "quotes", tags: ["hindi", "motivational", "quote", "sach", "sapne", "text"] },
+  { name: "शुभ प्रभात — नया दिन, नई उम्मीद", file: "img_100_shubh-prabhat.jpg", cat: "quotes", tags: ["hindi", "morning", "motivational", "prabhat", "quote", "shubh", "text"] },
+];
+
+/* ---- Categories ---- */
+const CATEGORIES = [
+  { id: "patterns", name: "Patterns & Art",      desc: "Bubbles, mandala, rangoli aur geometric designs" },
+  { id: "nature",   name: "Nature",              desc: "Pahaad, samundar, jungle, phool aur aasmaan" },
+  { id: "tech",     name: "Tech & AI",           desc: "Robot, AI, space aur future city" },
+  { id: "daily",    name: "Daily Life",          desc: "Chai, khana, khel, music aur roz ki zindagi" },
+  { id: "beauty",   name: "Beauty & Festivals",  desc: "Diwali, Holi, mehndi, saree aur Indian culture" },
+  { id: "quotes",   name: "Hindi Quotes",        desc: "Prerna dene wale Hindi motivation quotes" }
+];
+
+/* ---- Popular tags (chips) ---- */
+const POPULAR_TAGS = [
+  "minimal", "dark", "night", "day", "sunset",
+  "blue", "green", "flowers", "festival", "quote", "hindi", "morning"
 ];
 
 /* ---- Settings ---- */
 const PAGE_SIZE = 10;   // ek page par kitne wallpapers
 const PAGE_JUMP = 10;   // << / >> kitne pages jump karein
 const PAGE_WINDOW = 10; // pagination mein ek saath kitne page numbers dikhayein
+const HOME_PREVIEW = 4; // home par har category ke kitne thumbnails dikhayein
 
 const IMG_DIR = "images/";   // full-quality JPGs
 const THUMB_DIR = "thumbs/"; // chhote previews (grid ke liye)
 
-const totalPages = Math.max(1, Math.ceil(WALLPAPERS.length / PAGE_SIZE));
-let currentPage = 1;
+// state: home | category | search
+let state = { view: "home", cat: null, q: "", page: 1 };
+// lightbox jis list mein ghoomta hai (category ki poori list ya search results)
+let currentList = WALLPAPERS;
 
-const gridEl = document.getElementById("grid");
-const paginationEl = document.getElementById("pagination");
+const mainEl = document.getElementById("main");
 const countEl = document.getElementById("count");
+const searchEl = document.getElementById("search");
+const chipsEl = document.getElementById("chips");
+const catnavEl = document.getElementById("catnav");
 
 /* ---- Helpers ---- */
-function clampPage(p) {
-  return Math.min(totalPages, Math.max(1, p));
-}
+function idOf(wp) { return wp.file.replace(/\.jpg$/, ""); }
 function fullUrl(file) {
   return new URL(IMG_DIR + file, window.location.href).href;
+}
+function catOf(id) {
+  return CATEGORIES.find(function (c) { return c.id === id; }) || null;
+}
+function catItems(catId) {
+  return WALLPAPERS.filter(function (w) { return w.cat === catId; });
 }
 let toastTimer = null;
 function toast(msg) {
@@ -386,7 +558,17 @@ function toast(msg) {
   t.textContent = msg;
   t.classList.add("show");
   clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  toastTimer = setTimeout(function () { t.classList.remove("show"); }, 2200);
+}
+
+/* ---- Search: har shabd naam, id ya tags mein milna chahiye ---- */
+function searchWallpapers(q) {
+  const words = q.toLowerCase().split(/\s+/).filter(Boolean);
+  if (words.length === 0) return [];
+  return WALLPAPERS.filter(function (wp) {
+    const hay = (wp.name + " " + idOf(wp) + " " + wp.tags.join(" ")).toLowerCase();
+    return words.every(function (w) { return hay.indexOf(w) !== -1; });
+  });
 }
 
 /* ---- Share: Web Share API, warna link copy ---- */
@@ -406,71 +588,79 @@ async function shareWallpaper(wp) {
   }
 }
 
-/* ---- Grid render ---- */
-function renderPage(page) {
-  currentPage = clampPage(page);
+/* ---- Card (ek wallpaper) ---- */
+function cardEl(wp, list, index) {
+  const card = document.createElement("div");
+  card.className = "card";
 
-  const start = (currentPage - 1) * PAGE_SIZE;
-  const items = WALLPAPERS.slice(start, start + PAGE_SIZE);
+  const img = document.createElement("img");
+  img.src = THUMB_DIR + wp.file;
+  img.alt = wp.name + " wallpaper";
+  img.loading = "lazy";
+  img.addEventListener("click", function () { openLightbox(list, index); });
+  card.appendChild(img);
 
-  gridEl.innerHTML = "";
-  items.forEach((wp, i) => {
-    const index = start + i; // lightbox ke liye poori list ka index
-    const card = document.createElement("div");
-    card.className = "card";
+  const body = document.createElement("div");
+  body.className = "card-body";
 
-    const img = document.createElement("img");
-    img.src = THUMB_DIR + wp.file;
-    img.alt = wp.name + " wallpaper";
-    img.loading = "lazy";
-    img.addEventListener("click", () => openLightbox(index));
-    card.appendChild(img);
+  const name = document.createElement("div");
+  name.className = "card-name";
+  name.textContent = wp.name;
+  body.appendChild(name);
 
-    const body = document.createElement("div");
-    body.className = "card-body";
+  // Tags: pehle 3, tap karte hi us tag se search
+  if (wp.tags && wp.tags.length > 0) {
+    const row = document.createElement("div");
+    row.className = "tag-row";
+    wp.tags.slice(0, 3).forEach(function (tag) {
+      const t = document.createElement("button");
+      t.className = "tag";
+      t.textContent = "#" + tag;
+      t.addEventListener("click", function () { setQuery(tag); });
+      row.appendChild(t);
+    });
+    body.appendChild(row);
+  }
 
-    const name = document.createElement("div");
-    name.className = "card-name";
-    name.textContent = wp.name;
-    body.appendChild(name);
+  const actions = document.createElement("div");
+  actions.className = "card-actions";
 
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
+  const dl = document.createElement("a");
+  dl.className = "btn btn-download";
+  dl.href = IMG_DIR + wp.file;
+  dl.download = wp.file;
+  dl.textContent = "⬇ Download";
+  actions.appendChild(dl);
 
-    const dl = document.createElement("a");
-    dl.className = "btn btn-download";
-    dl.href = IMG_DIR + wp.file;
-    dl.download = wp.file;
-    dl.textContent = "⬇ Download";
-    actions.appendChild(dl);
+  const sh = document.createElement("button");
+  sh.className = "btn btn-share";
+  sh.textContent = "↗ Share";
+  sh.addEventListener("click", function () { shareWallpaper(wp); });
+  actions.appendChild(sh);
 
-    const sh = document.createElement("button");
-    sh.className = "btn btn-share";
-    sh.textContent = "↗ Share";
-    sh.addEventListener("click", () => shareWallpaper(wp));
-    actions.appendChild(sh);
+  body.appendChild(actions);
+  card.appendChild(body);
+  return card;
+}
 
-    body.appendChild(actions);
-    card.appendChild(body);
-    gridEl.appendChild(card);
+/* ---- Grid: list ka ek page ---- */
+function gridEl(list, page) {
+  const totalPages = Math.max(1, Math.ceil(list.length / PAGE_SIZE));
+  const p = Math.min(totalPages, Math.max(1, page));
+  const start = (p - 1) * PAGE_SIZE;
+  const grid = document.createElement("div");
+  grid.className = "grid view-grid";
+  list.slice(start, start + PAGE_SIZE).forEach(function (wp, i) {
+    grid.appendChild(cardEl(wp, list, start + i));
   });
-
-  countEl.textContent = "Page " + currentPage + " / " + totalPages +
-    "  •  " + WALLPAPERS.length + " wallpapers";
-
-  renderPagination();
-
-  // URL mein page yaad rakhein (reload/share par wahi page khule)
-  const url = new URL(window.location.href);
-  url.searchParams.set("page", currentPage);
-  history.replaceState(null, "", url);
-
-  window.scrollTo({ top: 0 });
+  return { grid: grid, page: p, totalPages: totalPages };
 }
 
 /* ---- Pagination bar: << < 1 2 3 ... > >> ---- */
-function renderPagination() {
-  paginationEl.innerHTML = "";
+function paginationEl(totalPages, onPage) {
+  const nav = document.createElement("nav");
+  nav.className = "pagination";
+  nav.setAttribute("aria-label", "Pages");
 
   function addBtn(label, target, opts) {
     opts = opts || {};
@@ -479,30 +669,269 @@ function renderPagination() {
     b.disabled = !!opts.disabled;
     if (opts.active) b.classList.add("active");
     if (opts.aria) b.setAttribute("aria-label", opts.aria);
-    if (!opts.disabled) b.addEventListener("click", () => renderPage(target));
-    paginationEl.appendChild(b);
+    if (!opts.disabled) b.addEventListener("click", function () { onPage(target); });
+    nav.appendChild(b);
   }
 
   // << : 10 pages peeche (pehle page par atak jaye)
-  addBtn("«", clampPage(currentPage - PAGE_JUMP),
-    { disabled: currentPage === 1, aria: "10 pages peeche" });
+  addBtn("«", Math.max(1, state.page - PAGE_JUMP),
+    { disabled: state.page === 1, aria: "10 pages peeche" });
   // < : ek page peeche
-  addBtn("‹", currentPage - 1,
-    { disabled: currentPage === 1, aria: "Pichhla page" });
+  addBtn("‹", state.page - 1,
+    { disabled: state.page === 1, aria: "Pichhla page" });
 
   // Page numbers: 10 ka window, current page usi window mein
-  const windowStart = Math.floor((currentPage - 1) / PAGE_WINDOW) * PAGE_WINDOW + 1;
+  const windowStart = Math.floor((state.page - 1) / PAGE_WINDOW) * PAGE_WINDOW + 1;
   const windowEnd = Math.min(windowStart + PAGE_WINDOW - 1, totalPages);
   for (let p = windowStart; p <= windowEnd; p++) {
-    addBtn(String(p), p, { active: p === currentPage, aria: "Page " + p });
+    addBtn(String(p), p, { active: p === state.page, aria: "Page " + p });
   }
 
   // > : ek page aage
-  addBtn("›", currentPage + 1,
-    { disabled: currentPage === totalPages, aria: "Agla page" });
+  addBtn("›", state.page + 1,
+    { disabled: state.page === totalPages, aria: "Agla page" });
   // >> : 10 pages aage (aakhri page par atak jaye)
-  addBtn("»", clampPage(currentPage + PAGE_JUMP),
-    { disabled: currentPage === totalPages, aria: "10 pages aage" });
+  addBtn("»", Math.min(totalPages, state.page + PAGE_JUMP),
+    { disabled: state.page === totalPages, aria: "10 pages aage" });
+
+  return nav;
+}
+
+/* ---- Views ---- */
+function renderHome() {
+  countEl.textContent = WALLPAPERS.length + " wallpapers  •  " + CATEGORIES.length + " categories";
+  CATEGORIES.forEach(function (cat) {
+    const items = catItems(cat.id);
+    if (items.length === 0) return;
+
+    const section = document.createElement("section");
+    section.className = "section";
+
+    const head = document.createElement("div");
+    head.className = "section-head";
+    const h = document.createElement("h2");
+    h.textContent = cat.name + " ";
+    const n = document.createElement("span");
+    n.className = "n";
+    n.textContent = "(" + items.length + ")";
+    h.appendChild(n);
+    head.appendChild(h);
+
+    const viewAll = document.createElement("button");
+    viewAll.className = "view-all";
+    viewAll.textContent = "View all →";
+    viewAll.addEventListener("click", function () { openCategory(cat.id); });
+    head.appendChild(viewAll);
+    section.appendChild(head);
+
+    const desc = document.createElement("div");
+    desc.className = "section-desc";
+    desc.textContent = cat.desc;
+    section.appendChild(desc);
+
+    // Home par sirf pehle 4 thumbnails — poori category Show More se khulti hai
+    const grid = document.createElement("div");
+    grid.className = "grid";
+    items.slice(0, HOME_PREVIEW).forEach(function (wp, i) {
+      grid.appendChild(cardEl(wp, items, i));
+    });
+    section.appendChild(grid);
+
+    if (items.length > HOME_PREVIEW) {
+      const more = document.createElement("button");
+      more.className = "show-more";
+      more.textContent = "Show More — " + cat.name + " ke saare " + items.length + " wallpapers →";
+      more.addEventListener("click", function () { openCategory(cat.id); });
+      section.appendChild(more);
+    }
+
+    mainEl.appendChild(section);
+  });
+}
+
+function renderCategory() {
+  const cat = catOf(state.cat);
+  if (!cat) { state.view = "home"; state.cat = null; render(); return; }
+  const list = catItems(cat.id);
+  currentList = list;
+
+  const head = document.createElement("div");
+  head.className = "view-head";
+  const back = document.createElement("button");
+  back.className = "back-btn";
+  back.textContent = "← All Categories";
+  back.addEventListener("click", goHome);
+  head.appendChild(back);
+  const title = document.createElement("div");
+  title.className = "view-title";
+  title.textContent = cat.name;
+  head.appendChild(title);
+  const desc = document.createElement("div");
+  desc.className = "view-desc";
+  desc.textContent = cat.desc + " — " + list.length + " wallpapers";
+  head.appendChild(desc);
+  mainEl.appendChild(head);
+
+  const g = gridEl(list, state.page);
+  state.page = g.page;
+  mainEl.appendChild(g.grid);
+  countEl.textContent = "Page " + g.page + " / " + g.totalPages + "  •  " + list.length + " wallpapers";
+  mainEl.appendChild(paginationEl(g.totalPages, function (p) {
+    state.page = p;
+    render();
+    window.scrollTo({ top: 0 });
+  }));
+}
+
+function renderSearch() {
+  const list = searchWallpapers(state.q);
+  currentList = list;
+
+  const head = document.createElement("div");
+  head.className = "view-head";
+  const back = document.createElement("button");
+  back.className = "back-btn";
+  back.textContent = "← All Categories";
+  back.addEventListener("click", function () { setQuery(""); });
+  head.appendChild(back);
+  const title = document.createElement("div");
+  title.className = "view-title";
+  title.textContent = "\u201C" + state.q + "\u201D ke results";
+  head.appendChild(title);
+  mainEl.appendChild(head);
+
+  if (list.length === 0) {
+    countEl.textContent = "0 results";
+    const empty = document.createElement("div");
+    empty.className = "empty";
+    empty.textContent = "Kuch nahi mila — alag shabd try karein, jaise naam, colour (blue, green) ya tag (minimal, night, flowers).";
+    const br = document.createElement("br");
+    empty.appendChild(br);
+    const clear = document.createElement("button");
+    clear.textContent = "Search saaf karein";
+    clear.addEventListener("click", function () { setQuery(""); });
+    empty.appendChild(clear);
+    mainEl.appendChild(empty);
+    return;
+  }
+
+  const g = gridEl(list, state.page);
+  state.page = g.page;
+  mainEl.appendChild(g.grid);
+  countEl.textContent = list.length + " results  •  Page " + g.page + " / " + g.totalPages;
+  mainEl.appendChild(paginationEl(g.totalPages, function (p) {
+    state.page = p;
+    render();
+    window.scrollTo({ top: 0 });
+  }));
+}
+
+function render() {
+  mainEl.innerHTML = "";
+  if (state.q) {
+    renderSearch();
+  } else if (state.view === "category") {
+    renderCategory();
+  } else {
+    renderHome();
+  }
+  syncChips();
+  syncUrl();
+}
+
+/* ---- Navigation ---- */
+function openCategory(catId) {
+  state.view = "category";
+  state.cat = catId;
+  state.q = "";
+  state.page = 1;
+  searchEl.value = "";
+  render();
+  window.scrollTo({ top: 0 });
+}
+function goHome() {
+  state.view = "home";
+  state.cat = null;
+  state.q = "";
+  state.page = 1;
+  searchEl.value = "";
+  render();
+  window.scrollTo({ top: 0 });
+}
+function setQuery(q) {
+  state.q = q.trim();
+  state.view = state.q ? "search" : "home";
+  state.cat = null;
+  state.page = 1;
+  searchEl.value = state.q;
+  render();
+  if (state.q) searchEl.focus();
+}
+
+/* ---- Chips + category nav (ek baar bante hain) ---- */
+POPULAR_TAGS.forEach(function (tag) {
+  const c = document.createElement("button");
+  c.className = "chip";
+  c.textContent = "#" + tag;
+  c.dataset.tag = tag;
+  c.addEventListener("click", function () {
+    if (state.q === tag) setQuery(""); else setQuery(tag);
+  });
+  chipsEl.appendChild(c);
+});
+function syncChips() {
+  Array.prototype.forEach.call(chipsEl.children, function (c) {
+    c.classList.toggle("active", c.dataset.tag === state.q);
+  });
+  Array.prototype.forEach.call(catnavEl.children, function (p) {
+    p.classList.toggle("active",
+      (p.dataset.cat === "all" && state.view === "home" && !state.q) ||
+      (p.dataset.cat === state.cat && state.view === "category" && !state.q));
+  });
+}
+
+(function buildCatnav() {
+  const label = document.createElement("span");
+  label.className = "catnav-label";
+  label.textContent = "Categories:";
+  catnavEl.appendChild(label);
+  const all = document.createElement("button");
+  all.className = "catpill";
+  all.textContent = "All";
+  all.dataset.cat = "all";
+  all.addEventListener("click", goHome);
+  catnavEl.appendChild(all);
+  CATEGORIES.forEach(function (cat) {
+    const p = document.createElement("button");
+    p.className = "catpill";
+    p.textContent = cat.name;
+    p.dataset.cat = cat.id;
+    p.addEventListener("click", function () { openCategory(cat.id); });
+    catnavEl.appendChild(p);
+  });
+})();
+
+/* ---- Search events ---- */
+searchEl.addEventListener("input", function () {
+  state.q = searchEl.value.trim();
+  state.view = state.q ? "search" : "home";
+  state.cat = null;
+  state.page = 1;
+  render();
+});
+document.getElementById("clearSearch").addEventListener("click", function () { setQuery(""); });
+
+/* ---- URL state (?q=, ?cat=, ?page=) — reload/share par wahi view khule ---- */
+function syncUrl() {
+  try {
+    const url = new URL(window.location.href);
+    if (state.q) url.searchParams.set("q", state.q); else url.searchParams.delete("q");
+    if (state.view === "category" && state.cat) url.searchParams.set("cat", state.cat);
+    else url.searchParams.delete("cat");
+    if (state.page > 1) url.searchParams.set("page", state.page);
+    else url.searchParams.delete("page");
+    history.replaceState(null, "", url);
+  } catch (e) { /* file:// par bhi bina URL ke chalega */ }
 }
 
 /* ---- Lightbox (full quality) ---- */
@@ -514,16 +943,18 @@ const lightboxShare = document.getElementById("lightboxShare");
 let lightboxIndex = 0;
 
 function showLightboxItem(index) {
+  if (currentList.length === 0) return;
   // Wrap around: aakhri ke baad pehla, pehle se pehle aakhri
-  lightboxIndex = ((index % WALLPAPERS.length) + WALLPAPERS.length) % WALLPAPERS.length;
-  const wp = WALLPAPERS[lightboxIndex];
+  lightboxIndex = ((index % currentList.length) + currentList.length) % currentList.length;
+  const wp = currentList[lightboxIndex];
   lightboxImg.src = IMG_DIR + wp.file; // FULL quality
   lightboxImg.alt = wp.name + " wallpaper";
   lightboxName.textContent = wp.name;
   lightboxDownload.href = IMG_DIR + wp.file;
   lightboxDownload.download = wp.file;
 }
-function openLightbox(index) {
+function openLightbox(list, index) {
+  currentList = list;
   showLightboxItem(index);
   lightboxEl.classList.add("open");
   document.body.style.overflow = "hidden";
@@ -534,21 +965,35 @@ function closeLightbox() {
 }
 
 document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
-document.getElementById("lightboxPrev").addEventListener("click", () => showLightboxItem(lightboxIndex - 1));
-document.getElementById("lightboxNext").addEventListener("click", () => showLightboxItem(lightboxIndex + 1));
-lightboxShare.addEventListener("click", () => shareWallpaper(WALLPAPERS[lightboxIndex]));
+document.getElementById("lightboxPrev").addEventListener("click", function () { showLightboxItem(lightboxIndex - 1); });
+document.getElementById("lightboxNext").addEventListener("click", function () { showLightboxItem(lightboxIndex + 1); });
+lightboxShare.addEventListener("click", function () { shareWallpaper(currentList[lightboxIndex]); });
 // Background par tap = band karein (image/buttons par nahi)
-lightboxEl.addEventListener("click", (e) => { if (e.target === lightboxEl) closeLightbox(); });
-document.addEventListener("keydown", (e) => {
+lightboxEl.addEventListener("click", function (e) { if (e.target === lightboxEl) closeLightbox(); });
+document.addEventListener("keydown", function (e) {
   if (!lightboxEl.classList.contains("open")) return;
   if (e.key === "Escape") closeLightbox();
   if (e.key === "ArrowLeft") showLightboxItem(lightboxIndex - 1);
   if (e.key === "ArrowRight") showLightboxItem(lightboxIndex + 1);
 });
 
-/* ---- Start: ?page=N ho to wahi page kholein ---- */
-const startPage = parseInt(new URLSearchParams(window.location.search).get("page") || "1", 10);
-renderPage(isNaN(startPage) ? 1 : startPage);
+/* ---- Start: ?q= / ?cat= / ?page= ho to wahi view kholein ---- */
+(function start() {
+  const params = new URLSearchParams(window.location.search);
+  const q = (params.get("q") || "").trim();
+  const cat = params.get("cat") || "";
+  const page = parseInt(params.get("page") || "1", 10);
+  if (q) {
+    state.q = q;
+    searchEl.value = q;
+    state.view = "search";
+  } else if (cat && catOf(cat)) {
+    state.view = "category";
+    state.cat = cat;
+  }
+  state.page = isNaN(page) ? 1 : Math.max(1, page);
+  render();
+})();
 </script>
 </body>
 </html>
