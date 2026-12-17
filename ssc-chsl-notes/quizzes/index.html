@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SSC CHSL — 4 दिन Fast Revision Quizzes</title>
+<meta name="description" content="SSC CHSL Tier-I के लिए 17–20 दिसंबर 4 दिन fast revision: Reasoning, General Awareness, Maths और English की Hindi quizzes — हर प्रश्न और हर विकल्प की व्याख्या के साथ।">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif; background: #f6f4ef; color: #222; line-height: 1.55; padding: 16px 12px 56px; }
+  .wrap { max-width: 820px; margin: 0 auto; }
+  a { color: #1a3a5c; }
+  header { text-align: center; padding: 18px 8px 8px; }
+  .badge { display: inline-block; background: #1a3a5c; color: #fff; font-size: .78rem; padding: 3px 12px; border-radius: 20px; margin-bottom: 10px; }
+  header h1 { font-size: 1.65rem; color: #1a3a5c; line-height: 1.3; }
+  header p { color: #555; margin-top: 6px; font-size: .95rem; }
+  .crumb { font-size: .85rem; color: #777; margin: 14px 2px 10px; }
+  .crumb b { color: #1a3a5c; }
+  .crumb button { background: none; border: none; color: #1a3a5c; font: inherit; cursor: pointer; padding: 0; text-decoration: underline; }
+  h2.sec { font-size: 1.15rem; color: #1a3a5c; margin: 26px 2px 10px; }
+  .summary { display: flex; gap: 10px; margin-top: 16px; }
+  .summary .box { flex: 1; background: #fff; border: 1px solid #e3ddd2; border-radius: 12px; padding: 12px 8px; text-align: center; }
+  .summary .num { font-size: 1.35rem; font-weight: 700; color: #1a3a5c; }
+  .summary .lbl { font-size: .78rem; color: #777; }
+  .day { background: #fff; border: 1px solid #e3ddd2; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .day.today { border: 2px solid #1a3a5c; }
+  .day-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 10px; }
+  .day-head h3 { color: #1a3a5c; font-size: 1.05rem; }
+  .day-head .tag { font-size: .75rem; background: #eef3f8; color: #1a3a5c; padding: 2px 10px; border-radius: 12px; white-space: nowrap; }
+  .day.today .tag { background: #1a3a5c; color: #fff; }
+  .quiz-row { display: flex; align-items: center; gap: 10px; width: 100%; text-align: left; background: #faf8f3; border: 1px solid #e9e2d4; border-radius: 10px; padding: 11px 12px; margin-bottom: 8px; cursor: pointer; font: inherit; color: inherit; }
+  .quiz-row:hover { border-color: #1a3a5c; }
+  .quiz-row .ic { font-size: 1.3rem; }
+  .quiz-row .tt { flex: 1; min-width: 0; }
+  .quiz-row .tt .t1 { font-weight: 600; font-size: .95rem; }
+  .quiz-row .tt .t2 { font-size: .8rem; color: #777; }
+  .quiz-row .st { font-size: .8rem; text-align: right; white-space: nowrap; }
+  .done { color: #1e7d32; font-weight: 700; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+  .card { display: block; width: 100%; text-align: left; background: #fff; border: 1px solid #e3ddd2; border-radius: 14px; padding: 18px; cursor: pointer; font: inherit; color: inherit; }
+  .card:hover { border-color: #1a3a5c; }
+  .card .icon { font-size: 1.9rem; }
+  .card h3 { font-size: 1.08rem; color: #1a3a5c; margin: 6px 0 2px; }
+  .card p { font-size: .88rem; color: #555; }
+  .card .meta { margin-top: 8px; font-size: .8rem; color: #888; }
+  .topic { background: #fff; border: 1px solid #e3ddd2; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .topic h3 { color: #1a3a5c; font-size: 1.02rem; margin-bottom: 2px; }
+  .topic .sub { font-size: .83rem; color: #777; margin-bottom: 10px; }
+  .note { margin-top: 22px; background: #fff8e1; border: 1px solid #f0dfa0; border-radius: 12px; padding: 14px 16px; font-size: .9rem; color: #5a4a12; }
+  .btn { display: inline-block; background: #1a3a5c; color: #fff; border: none; border-radius: 10px; padding: 12px 20px; font: inherit; font-weight: 600; cursor: pointer; text-decoration: none; text-align: center; }
+  .btn.secondary { background: #fff; color: #1a3a5c; border: 1.5px solid #1a3a5c; }
+  .btn.danger { background: #b3261e; }
+  .btn:disabled { opacity: .45; cursor: default; }
+  .btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; }
+  .btn-row .btn { flex: 1; min-width: 140px; }
+  /* Quiz play */
+  .play-head { position: sticky; top: 0; background: #f6f4ef; padding: 10px 2px; z-index: 5; display: flex; justify-content: space-between; align-items: center; gap: 10px; border-bottom: 1px solid #e3ddd2; }
+  .play-head .ttl { font-weight: 700; color: #1a3a5c; font-size: .95rem; }
+  .timer { font-variant-numeric: tabular-nums; font-weight: 700; background: #1a3a5c; color: #fff; padding: 4px 14px; border-radius: 16px; white-space: nowrap; }
+  .timer.low { background: #b3261e; }
+  .palette { display: flex; flex-wrap: wrap; gap: 6px; margin: 14px 0; }
+  .palette button { width: 38px; height: 38px; border-radius: 9px; border: 1.5px solid #cfc7b4; background: #fff; font: inherit; font-size: .88rem; cursor: pointer; position: relative; }
+  .palette button.answered { background: #1e7d32; border-color: #1e7d32; color: #fff; }
+  .palette button.marked::after { content: ""; position: absolute; top: 3px; right: 3px; width: 8px; height: 8px; border-radius: 50%; background: #f9a825; border: 1px solid #fff; }
+  .palette button.current { outline: 2.5px solid #1a3a5c; outline-offset: 1px; }
+  .qcard { background: #fff; border: 1px solid #e3ddd2; border-radius: 14px; padding: 18px 16px; }
+  .qmeta { font-size: .8rem; color: #888; margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .qtext { font-size: 1.08rem; font-weight: 600; white-space: pre-wrap; margin-bottom: 16px; }
+  .opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: #faf8f3; border: 1.5px solid #e0d8c6; border-radius: 11px; padding: 13px 14px; margin-bottom: 10px; cursor: pointer; font: inherit; color: inherit; font-size: 1rem; }
+  .opt .letter { flex: none; width: 28px; height: 28px; border-radius: 50%; background: #e9e2d4; color: #1a3a5c; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .88rem; }
+  .opt.selected { border-color: #1a3a5c; background: #eef3f8; }
+  .opt.selected .letter { background: #1a3a5c; color: #fff; }
+  .play-nav { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .play-nav .btn { flex: 1; min-width: 110px; padding: 12px 8px; }
+  .link-btn { background: none; border: none; color: #1a3a5c; font: inherit; font-size: .88rem; cursor: pointer; text-decoration: underline; padding: 6px 2px; }
+  /* Result */
+  .result-hero { background: #fff; border: 1px solid #e3ddd2; border-radius: 16px; padding: 24px 16px; text-align: center; margin-top: 14px; }
+  .result-hero .score { font-size: 2.6rem; font-weight: 800; color: #1a3a5c; line-height: 1.1; }
+  .result-hero .of { color: #888; font-size: .95rem; }
+  .result-hero .msg { margin-top: 8px; font-size: 1rem; }
+  .stat-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 14px; }
+  .stat-grid .box { background: #fff; border: 1px solid #e3ddd2; border-radius: 12px; padding: 12px 4px; text-align: center; }
+  .stat-grid .num { font-size: 1.25rem; font-weight: 700; }
+  .stat-grid .lbl { font-size: .75rem; color: #777; }
+  .green { color: #1e7d32; } .red { color: #b3261e; } .grey { color: #777; } .amber { color: #b26a00; }
+  /* Review */
+  .filters { display: flex; gap: 8px; flex-wrap: wrap; margin: 14px 0; }
+  .filters button { border: 1.5px solid #cfc7b4; background: #fff; border-radius: 18px; padding: 7px 16px; font: inherit; font-size: .88rem; cursor: pointer; }
+  .filters button.active { background: #1a3a5c; color: #fff; border-color: #1a3a5c; }
+  .rev { background: #fff; border: 1px solid #e3ddd2; border-radius: 14px; padding: 16px; margin-bottom: 14px; }
+  .rev .rhead { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .rev .rhead .qn { font-size: .82rem; color: #888; font-weight: 700; }
+  .pill { font-size: .76rem; font-weight: 700; padding: 3px 11px; border-radius: 12px; }
+  .pill.ok { background: #e6f4ea; color: #1e7d32; }
+  .pill.bad { background: #fce8e6; color: #b3261e; }
+  .pill.skip { background: #eee; color: #666; }
+  .rev .qtext { font-size: 1.02rem; margin-bottom: 12px; }
+  .ropt { border: 1.5px solid #e0d8c6; border-radius: 11px; margin-bottom: 9px; overflow: hidden; background: #faf8f3; }
+  .ropt.correct { border-color: #1e7d32; background: #eef7f0; }
+  .ropt.yours-wrong { border-color: #b3261e; background: #fdf0ef; }
+  .ropt .rline { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: none; border: none; padding: 11px 13px; cursor: pointer; font: inherit; color: inherit; font-size: .98rem; }
+  .ropt .letter { flex: none; width: 26px; height: 26px; border-radius: 50%; background: #e9e2d4; color: #1a3a5c; font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .84rem; }
+  .ropt.correct .letter { background: #1e7d32; color: #fff; }
+  .ropt.yours-wrong .letter { background: #b3261e; color: #fff; }
+  .ropt .otext { flex: 1; }
+  .ropt .mark { font-size: .78rem; font-weight: 700; white-space: nowrap; }
+  .ropt .chev { color: #999; font-size: .8rem; }
+  .ropt .onote { display: none; padding: 0 13px 12px 49px; font-size: .9rem; color: #444; }
+  .ropt.open .onote { display: block; }
+  .expl { margin-top: 12px; background: #eef3f8; border: 1px solid #cfdeee; border-radius: 11px; padding: 12px 14px; font-size: .93rem; }
+  .expl b { color: #1a3a5c; }
+  .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,.45); display: flex; align-items: center; justify-content: center; padding: 18px; z-index: 20; }
+  .modal { background: #fff; border-radius: 16px; padding: 22px 18px; max-width: 420px; width: 100%; }
+  .modal h3 { color: #1a3a5c; margin-bottom: 8px; }
+  .modal p { font-size: .93rem; color: #444; }
+  footer { text-align: center; margin-top: 34px; font-size: .82rem; color: #999; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<footer>SSC CHSL Fast Revision Quizzes • <a href="../index.html">Hindi Short Notes</a></footer>
+
+<script src="data-reasoning.js"></script>
+<script src="data-ga.js"></script>
+<script src="data-maths.js"></script>
+<script src="data-english.js"></script>
+<script>
+(function () {
+  "use strict";
+  var SUBJECT_ORDER = ["reasoning", "ga", "maths", "english"];
+  var DAYS = [17, 18, 19, 20];
+  var LETTERS = ["A", "B", "C", "D"];
+  var app = document.getElementById("app");
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  }
+
+  /* ---------- data index ---------- */
+  var subjects = [];
+  var quizIndex = {}; // quizId -> {subject, topic, quiz}
+  SUBJECT_ORDER.forEach(function (key) {
+    var s = (window.QUIZ_DATA || {})[key];
+    if (!s) return;
+    subjects.push(s);
+    s.topics.forEach(function (t) {
+      t.quizzes.forEach(function (q) { quizIndex[q.id] = { subject: s, topic: t, quiz: q }; });
+    });
+  });
+  var allQuizzes = Object.keys(quizIndex).map(function (id) { return quizIndex[id]; });
+
+  /* ---------- progress (localStorage) ---------- */
+  var LS_KEY = "ssc-chsl-quiz-progress-v1";
+  function loadProgress() {
+    try { return JSON.parse(localStorage.getItem(LS_KEY)) || {}; } catch (e) { return {}; }
+  }
+  function saveProgress(p) {
+    try { localStorage.setItem(LS_KEY, JSON.stringify(p)); } catch (e) {}
+  }
+  var progress = loadProgress();
+
+  /* ---------- helpers ---------- */
+  function fmtTime(sec) {
+    sec = Math.max(0, Math.round(sec));
+    var m = Math.floor(sec / 60), s = sec % 60;
+    return (m < 10 ? "0" : "") + m + ":" + (s < 10 ? "0" : "") + s;
+  }
+  function todayDay() {
+    var d = new Date();
+    if (d.getFullYear() === 2026 && d.getMonth() === 11 && DAYS.indexOf(d.getDate()) >= 0) return d.getDate();
+    return null;
+  }
+  function quizStatusHtml(quizId) {
+    var p = progress[quizId];
+    if (!p) return '<span class="grey">शुरू करें ›</span>';
+    return '<span class="done">✓ पूर्ण</span><br><span class="grey">Best: ' + p.best + '/40</span>';
+  }
+  function quizRowHtml(entry) {
+    var q = entry.quiz;
+    return '<button class="quiz-row" data-open-quiz="' + esc(q.id) + '">' +
+      '<span class="ic">' + esc(entry.subject.icon) + '</span>' +
+      '<span class="tt"><span class="t1">' + esc(q.title) + '</span><br>' +
+      '<span class="t2">' + esc(entry.subject.name) + ' • ' + q.questions.length + ' प्रश्न • ' + q.minutes + ' मिनट • +2 / −0.5</span></span>' +
+      '<span class="st">' + quizStatusHtml(q.id) + '</span></button>';
+  }
+  function bindQuizRows() {
+    app.querySelectorAll("[data-open-quiz]").forEach(function (el) {
+      el.addEventListener("click", function () { startQuiz(el.getAttribute("data-open-quiz")); });
+    });
+  }
+  function scrollTop() { window.scrollTo(0, 0); }
+
+  /* ---------- HOME ---------- */
+  function renderHome() {
+    stopTimer();
+    var doneCount = allQuizzes.filter(function (e) { return progress[e.quiz.id]; }).length;
+    var bestSum = allQuizzes.reduce(function (a, e) {
+      var p = progress[e.quiz.id]; return a + (p ? Math.max(0, p.best) : 0);
+    }, 0);
+    var td = todayDay();
+    var html = "";
+    html += '<header><span class="badge">SSC CHSL Tier-I • Exam 23 दिसंबर</span>' +
+      '<h1>4 दिन Fast Revision Quizzes</h1>' +
+      '<p>17–20 दिसंबर • रोज़ चारों subjects की एक-एक quiz (80 प्रश्न)<br>' +
+      'हर प्रश्न की व्याख्या + हर विकल्प की व्याख्या — गलत विकल्प किसके लिए सही है, यह भी।</p></header>';
+    html += '<div class="summary">' +
+      '<div class="box"><div class="num">' + doneCount + '/' + allQuizzes.length + '</div><div class="lbl">Quizzes पूर्ण</div></div>' +
+      '<div class="box"><div class="num">' + bestSum + '</div><div class="lbl">Best score कुल (अधिकतम ' + (allQuizzes.length * 40) + ')</div></div>' +
+      '<div class="box"><div class="num">320</div><div class="lbl">कुल प्रश्न</div></div></div>';
+
+    html += '<h2 class="sec">📅 दिन-वार योजना (17–20 दिसंबर)</h2>';
+    DAYS.forEach(function (day) {
+      var entries = SUBJECT_ORDER.map(function (key) {
+        return allQuizzes.filter(function (e) { return e.subject.id === key && e.quiz.day === day; })[0];
+      }).filter(Boolean);
+      var doneToday = entries.filter(function (e) { return progress[e.quiz.id]; }).length;
+      html += '<div class="day' + (td === day ? " today" : "") + '">' +
+        '<div class="day-head"><h3>' + day + ' दिसंबर' + (td === day ? " — आज" : "") + '</h3>' +
+        '<span class="tag">' + doneToday + '/' + entries.length + ' पूर्ण • 80 प्रश्न</span></div>' +
+        entries.map(quizRowHtml).join("") + '</div>';
+    });
+
+    html += '<h2 class="sec">📚 Subject &gt; Topic &gt; Quiz</h2><div class="grid">';
+    subjects.forEach(function (s) {
+      var total = 0, done = 0;
+      s.topics.forEach(function (t) { t.quizzes.forEach(function (q) { total++; if (progress[q.id]) done++; }); });
+      html += '<button class="card" data-open-subject="' + esc(s.id) + '">' +
+        '<div class="icon">' + esc(s.icon) + '</div><h3>' + esc(s.name) + '</h3>' +
+        '<p>' + esc(s.hindi) + ' — ' + s.topics.map(function (t) { return esc(t.hindi); }).join(" • ") + '</p>' +
+        '<div class="meta">' + s.topics.length + ' topics • ' + total + ' quizzes • ' + done + '/' + total + ' पूर्ण</div></button>';
+    });
+    html += '</div>';
+
+    html += '<div class="note"><b>कैसे करें:</b> Quiz exam mode में है — ' +
+      '20 प्रश्न, 12 मिनट (exam में 25 प्रश्न / 15 मिनट का sectional timer है), सही +2, गलत −0.5। ' +
+      'Quiz के दौरान उत्तर नहीं दिखेगा। Submit के बाद <b>Result</b> और फिर <b>Review</b> में हर प्रश्न, ' +
+      'सही/गलत विकल्प और हर विकल्प की व्याख्या मिलेगी — किसी विकल्प पर tap करके उसकी व्याख्या खोलें। ' +
+      'गलत और छूटे प्रश्नों का review ज़रूर पढ़ें, वही असली revision है। 21 दिसंबर हल्का revision + तैयारी, 22 को जयपुर के लिए निकलना है।</div>';
+    app.innerHTML = html;
+    bindQuizRows();
+    app.querySelectorAll("[data-open-subject]").forEach(function (el) {
+      el.addEventListener("click", function () { renderSubject(el.getAttribute("data-open-subject")); });
+    });
+    scrollTop();
+  }
+
+  /* ---------- SUBJECT > TOPIC > QUIZ ---------- */
+  function renderSubject(subjectId) {
+    stopTimer();
+    var s = subjects.filter(function (x) { return x.id === subjectId; })[0];
+    if (!s) { renderHome(); return; }
+    var html = '<div class="crumb"><button id="crumb-home">Quizzes</button> &gt; <b>' + esc(s.name) + '</b></div>' +
+      '<header style="text-align:left;padding-top:4px"><h1 style="font-size:1.4rem">' + esc(s.icon) + ' ' + esc(s.name) + '</h1>' +
+      '<p>' + esc(s.hindi) + ' — topic चुनकर quiz शुरू करें।</p></header>';
+    s.topics.forEach(function (t) {
+      html += '<div class="topic"><h3>' + esc(t.hindi) + '</h3><div class="sub">' + esc(t.name) + '</div>' +
+        t.quizzes.map(function (q) { return quizRowHtml({ subject: s, topic: t, quiz: q }); }).join("") + '</div>';
+    });
+    html += '<div class="btn-row"><button class="btn secondary" id="back-home">← सभी quizzes</button></div>';
+    app.innerHTML = html;
+    bindQuizRows();
+    document.getElementById("crumb-home").addEventListener("click", renderHome);
+    document.getElementById("back-home").addEventListener("click", renderHome);
+    scrollTop();
+  }
+
+  /* ---------- QUIZ PLAY ---------- */
+  var attempt = null; // {entry, order:[ [optIdx...] per q ], answers:[displayIdx|null], marked:[bool], current, startedAt, endsAt, timerId}
+  function shuffledOrder(n) {
+    var a = []; for (var i = 0; i < n; i++) a.push(i);
+    for (var j = n - 1; j > 0; j--) { var k = Math.floor(Math.random() * (j + 1)); var tmp = a[j]; a[j] = a[k]; a[k] = tmp; }
+    return a;
+  }
+  function startQuiz(quizId) {
+    var entry = quizIndex[quizId];
+    if (!entry) return;
+    var qs = entry.quiz.questions;
+    attempt = {
+      entry: entry,
+      order: qs.map(function (q) { return shuffledOrder(q.options.length); }),
+      answers: qs.map(function () { return null; }),
+      marked: qs.map(function () { return false; }),
+      current: 0,
+      startedAt: Date.now(),
+      endsAt: Date.now() + entry.quiz.minutes * 60 * 1000,
+      timerId: null,
+      submitted: false
+    };
+    renderPlay();
+    attempt.timerId = setInterval(tickTimer, 500);
+    tickTimer();
+  }
+  function stopTimer() {
+    if (attempt && attempt.timerId) { clearInterval(attempt.timerId); attempt.timerId = null; }
+  }
+  function tickTimer() {
+    if (!attempt || attempt.submitted) return;
+    var left = Math.ceil((attempt.endsAt - Date.now()) / 1000);
+    var el = document.getElementById("timer");
+    if (el) {
+      el.textContent = "⏱ " + fmtTime(left);
+      el.classList.toggle("low", left <= 60);
+    }
+    if (left <= 0) submitQuiz(true);
+  }
+  function renderPlay() {
+    var entry = attempt.entry, quiz = entry.quiz, qs = quiz.questions;
+    var i = attempt.current, q = qs[i];
+    var answered = attempt.answers.filter(function (a) { return a !== null; }).length;
+    var html = "";
+    html += '<div class="crumb"><button id="crumb-home">Quizzes</button> &gt; ' +
+      '<button id="crumb-subject">' + esc(entry.subject.name) + '</button> &gt; ' +
+      esc(entry.topic.hindi) + ' &gt; <b>' + esc(quiz.title) + '</b></div>';
+    html += '<div class="play-head"><span class="ttl">' + esc(entry.subject.icon) + ' ' + esc(quiz.title) + '</span>' +
+      '<span class="timer" id="timer">⏱ ' + fmtTime(quiz.minutes * 60) + '</span></div>';
+    html += '<div class="palette" id="palette">' + qs.map(function (_, idx) {
+      var cls = [];
+      if (attempt.answers[idx] !== null) cls.push("answered");
+      if (attempt.marked[idx]) cls.push("marked");
+      if (idx === i) cls.push("current");
+      return '<button class="' + cls.join(" ") + '" data-goto="' + idx + '">' + (idx + 1) + '</button>';
+    }).join("") + '</div>';
+    html += '<div class="qcard"><div class="qmeta"><span>प्रश्न ' + (i + 1) + ' / ' + qs.length + '</span>' +
+      '<span>' + answered + ' उत्तर दिए • सही +2, गलत −0.5</span></div>' +
+      '<div class="qtext">' + esc(q.q) + '</div>';
+    attempt.order[i].forEach(function (optIdx, dispIdx) {
+      var sel = attempt.answers[i] === dispIdx;
+      html += '<button class="opt' + (sel ? " selected" : "") + '" data-opt="' + dispIdx + '">' +
+        '<span class="letter">' + LETTERS[dispIdx] + '</span><span>' + esc(q.options[optIdx]) + '</span></button>';
+    });
+    html += '<div style="display:flex;gap:16px;flex-wrap:wrap">' +
+      '<button class="link-btn" id="clear-ans">उत्तर हटाएँ</button>' +
+      '<button class="link-btn" id="toggle-mark">' + (attempt.marked[i] ? "★ Review चिह्न हटाएँ" : "☆ बाद में देखने के लिए चिह्नित करें") + '</button></div>';
+    html += '</div>';
+    html += '<div class="play-nav">' +
+      '<button class="btn secondary" id="prev-q" ' + (i === 0 ? "disabled" : "") + '>← पिछला</button>' +
+      (i < qs.length - 1
+        ? '<button class="btn" id="next-q">अगला →</button>'
+        : '<button class="btn" id="submit-q">Submit करें ✓</button>') +
+      '</div>';
+    if (i < qs.length - 1) {
+      html += '<div class="btn-row"><button class="btn danger" id="submit-q2">Quiz Submit करें (' + answered + '/' + qs.length + ' उत्तर)</button></div>';
+    }
+    app.innerHTML = html;
+    tickTimer();
+
+    document.getElementById("crumb-home").addEventListener("click", confirmExit);
+    document.getElementById("crumb-subject").addEventListener("click", confirmExit);
+    app.querySelectorAll("[data-goto]").forEach(function (el) {
+      el.addEventListener("click", function () { attempt.current = +el.getAttribute("data-goto"); renderPlay(); });
+    });
+    app.querySelectorAll("[data-opt]").forEach(function (el) {
+      el.addEventListener("click", function () {
+        attempt.answers[attempt.current] = +el.getAttribute("data-opt");
+        renderPlay();
+      });
+    });
+    document.getElementById("clear-ans").addEventListener("click", function () {
+      attempt.answers[attempt.current] = null; renderPlay();
+    });
+    document.getElementById("toggle-mark").addEventListener("click", function () {
+      attempt.marked[attempt.current] = !attempt.marked[attempt.current]; renderPlay();
+    });
+    var prev = document.getElementById("prev-q");
+    if (prev) prev.addEventListener("click", function () { if (attempt.current > 0) { attempt.current--; renderPlay(); } });
+    var next = document.getElementById("next-q");
+    if (next) next.addEventListener("click", function () { if (attempt.current < qs.length - 1) { attempt.current++; renderPlay(); } });
+    ["submit-q", "submit-q2"].forEach(function (id) {
+      var b = document.getElementById(id);
+      if (b) b.addEventListener("click", function () { confirmSubmit(); });
+    });
+  }
+  function confirmExit() {
+    showModal("Quiz छोड़ें?", "यह attempt save नहीं होगा और timer चल रहा है। क्या आप सच में quiz छोड़ना चाहते हैं?",
+      "हाँ, छोड़ें", function () { stopTimer(); attempt = null; renderHome(); });
+  }
+  function confirmSubmit() {
+    var qs = attempt.entry.quiz.questions;
+    var un = attempt.answers.filter(function (a) { return a === null; }).length;
+    var msg = un > 0
+      ? un + " प्रश्न बिना उत्तर के हैं (उन पर कोई negative marking नहीं लगेगी)। क्या आप submit करना चाहते हैं?"
+      : "सभी " + qs.length + " प्रश्नों के उत्तर दिए गए हैं। Submit करें?";
+    showModal("Quiz submit करें?", msg, "हाँ, Submit करें", function () { submitQuiz(false); });
+  }
+  function showModal(title, msg, okText, onOk) {
+    var bg = document.createElement("div");
+    bg.className = "modal-bg";
+    bg.innerHTML = '<div class="modal"><h3>' + esc(title) + '</h3><p>' + esc(msg) + '</p>' +
+      '<div class="btn-row"><button class="btn secondary" id="m-cancel">रद्द करें</button>' +
+      '<button class="btn" id="m-ok">' + esc(okText) + '</button></div></div>';
+    document.body.appendChild(bg);
+    bg.querySelector("#m-cancel").addEventListener("click", function () { bg.remove(); });
+    bg.addEventListener("click", function (e) { if (e.target === bg) bg.remove(); });
+    bg.querySelector("#m-ok").addEventListener("click", function () { bg.remove(); onOk(); });
+  }
+
+  /* ---------- RESULT ---------- */
+  var lastResult = null;
+  function submitQuiz(auto) {
+    if (!attempt || attempt.submitted) return;
+    attempt.submitted = true;
+    stopTimer();
+    var entry = attempt.entry, qs = entry.quiz.questions;
+    var correct = 0, wrong = 0, skipped = 0;
+    var detail = qs.map(function (q, i) {
+      var disp = attempt.answers[i];
+      var chosenOpt = disp === null ? null : attempt.order[i][disp];
+      var status = chosenOpt === null ? "skip" : (chosenOpt === q.answer ? "ok" : "bad");
+      if (status === "ok") correct++; else if (status === "bad") wrong++; else skipped++;
+      return { q: q, order: attempt.order[i], chosenOpt: chosenOpt, status: status };
+    });
+    var score = correct * 2 - wrong * 0.5;
+    var timeTaken = Math.min(entry.quiz.minutes * 60, Math.round((Date.now() - attempt.startedAt) / 1000));
+    lastResult = { entry: entry, detail: detail, correct: correct, wrong: wrong, skipped: skipped,
+                   score: score, timeTaken: timeTaken, auto: auto };
+
+    var prev = progress[entry.quiz.id] || { best: -999, attempts: 0 };
+    progress[entry.quiz.id] = {
+      best: Math.max(prev.best, score),
+      last: score,
+      attempts: (prev.attempts || 0) + 1,
+      date: new Date().toISOString().slice(0, 10)
+    };
+    saveProgress(progress);
+    attempt = null;
+    renderResult();
+  }
+  function nextQuizEntry(entry) {
+    // same day, next subject in order; else next day first subject
+    var day = entry.quiz.day;
+    var idx = SUBJECT_ORDER.indexOf(entry.subject.id);
+    for (var d = day; d <= 20; d++) {
+      var start = d === day ? idx + 1 : 0;
+      for (var s = start; s < SUBJECT_ORDER.length; s++) {
+        var found = allQuizzes.filter(function (e) { return e.subject.id === SUBJECT_ORDER[s] && e.quiz.day === d; })[0];
+        if (found) return found;
+      }
+    }
+    return null;
+  }
+  function renderResult() {
+    var r = lastResult, entry = r.entry;
+    var total = r.detail.length;
+    var attempted = r.correct + r.wrong;
+    var accuracy = attempted ? Math.round(r.correct / attempted * 100) : 0;
+    var msg;
+    if (r.score >= 34) msg = "बहुत बढ़िया! Exam level की तैयारी दिख रही है। 🎉";
+    else if (r.score >= 26) msg = "अच्छा score है — गलत प्रश्नों का review करके इसे और ऊपर ले जाएँ।";
+    else if (r.score >= 16) msg = "ठीक है, अब review में हर गलत विकल्प की व्याख्या पढ़ें — वही marks बढ़ाएगी।";
+    else msg = "घबराएँ नहीं — review ध्यान से पढ़ें, हर विकल्प की व्याख्या ही असली revision है।";
+    var nxt = nextQuizEntry(entry);
+    var html = '<div class="crumb"><button id="crumb-home">Quizzes</button> &gt; ' + esc(entry.subject.name) +
+      ' &gt; ' + esc(entry.topic.hindi) + ' &gt; <b>Result</b></div>';
+    html += '<div class="result-hero"><div class="of">' + esc(entry.quiz.title) + (r.auto ? " • समय समाप्त — auto submit" : "") + '</div>' +
+      '<div class="score">' + r.score + '<span class="of"> / ' + (total * 2) + '</span></div>' +
+      '<div class="msg">' + esc(msg) + '</div></div>';
+    html += '<div class="stat-grid">' +
+      '<div class="box"><div class="num green">' + r.correct + '</div><div class="lbl">सही (+2)</div></div>' +
+      '<div class="box"><div class="num red">' + r.wrong + '</div><div class="lbl">गलत (−0.5)</div></div>' +
+      '<div class="box"><div class="num grey">' + r.skipped + '</div><div class="lbl">छूटे</div></div>' +
+      '<div class="box"><div class="num" style="color:#1a3a5c">' + accuracy + '%</div><div class="lbl">Accuracy</div></div></div>';
+    html += '<p style="text-align:center;color:#777;font-size:.88rem;margin-top:12px">समय लिया: ' + fmtTime(r.timeTaken) +
+      ' • Best score: ' + progress[entry.quiz.id].best + '/' + (total * 2) +
+      ' • Attempts: ' + progress[entry.quiz.id].attempts + '</p>';
+    html += '<div class="btn-row"><button class="btn" id="go-review">📖 Review देखें — हर विकल्प की व्याख्या</button></div>';
+    html += '<div class="btn-row">' +
+      '<button class="btn secondary" id="retry">↻ यही quiz फिर से</button>' +
+      (nxt ? '<button class="btn secondary" id="next-quiz">अगली quiz: ' + esc(nxt.subject.hindi) + ' (' + nxt.quiz.day + ' दिसंबर) →</button>' : '') +
+      '</div>';
+    html += '<div class="btn-row"><button class="btn secondary" id="back-home">← सभी quizzes / दिन-वार योजना</button></div>';
+    app.innerHTML = html;
+    document.getElementById("crumb-home").addEventListener("click", renderHome);
+    document.getElementById("back-home").addEventListener("click", renderHome);
+    document.getElementById("go-review").addEventListener("click", function () { renderReview("all"); });
+    document.getElementById("retry").addEventListener("click", function () { startQuiz(entry.quiz.id); });
+    var nb = document.getElementById("next-quiz");
+    if (nb && nxt) nb.addEventListener("click", function () { startQuiz(nxt.quiz.id); });
+    scrollTop();
+  }
+
+  /* ---------- REVIEW ---------- */
+  function renderReview(filter) {
+    var r = lastResult, entry = r.entry;
+    var counts = { all: r.detail.length, bad: r.wrong, skip: r.skipped, ok: r.correct };
+    var html = '<div class="crumb"><button id="crumb-home">Quizzes</button> &gt; ' + esc(entry.subject.name) +
+      ' &gt; ' + esc(entry.topic.hindi) + ' &gt; <button id="crumb-result">Result</button> &gt; <b>Review</b></div>';
+    html += '<header style="text-align:left;padding-top:4px"><h1 style="font-size:1.35rem">📖 Review — ' + esc(entry.quiz.title) + '</h1>' +
+      '<p>Score: <b>' + r.score + '/' + (r.detail.length * 2) + '</b> • सही ' + r.correct + ' • गलत ' + r.wrong + ' • छूटे ' + r.skipped +
+      '<br>किसी भी विकल्प पर tap करें — उसकी व्याख्या खुलेगी: वह इस प्रश्न के लिए सही/गलत क्यों है, और गलत विकल्प किस अन्य चीज़ के लिए सही है।</p></header>';
+    html += '<div class="filters">' +
+      [["all", "सभी (" + counts.all + ")"], ["bad", "गलत (" + counts.bad + ")"], ["skip", "छूटे (" + counts.skip + ")"], ["ok", "सही (" + counts.ok + ")"]]
+        .map(function (f) {
+          return '<button data-filter="' + f[0] + '"' + (filter === f[0] ? ' class="active"' : "") + '>' + f[1] + '</button>';
+        }).join("") + '</div>';
+
+    var shown = 0;
+    r.detail.forEach(function (d, i) {
+      if (filter !== "all" && d.status !== filter) return;
+      shown++;
+      var pill = d.status === "ok" ? '<span class="pill ok">✓ सही (+2)</span>'
+        : d.status === "bad" ? '<span class="pill bad">✗ गलत (−0.5)</span>'
+        : '<span class="pill skip">— छूटा (0)</span>';
+      html += '<div class="rev"><div class="rhead"><span class="qn">प्रश्न ' + (i + 1) + '</span>' + pill + '</div>' +
+        '<div class="qtext">' + esc(d.q.q) + '</div>';
+      d.order.forEach(function (optIdx, dispIdx) {
+        var isCorrect = optIdx === d.q.answer;
+        var isYours = optIdx === d.chosenOpt;
+        var cls = "ropt" + (isCorrect ? " correct" : (isYours ? " yours-wrong" : ""));
+        if (isCorrect || isYours) cls += " open";
+        var mark = isCorrect ? '<span class="mark green">✓ सही उत्तर</span>'
+          : isYours ? '<span class="mark red">✗ आपका उत्तर</span>' : "";
+        var note = (d.q.optionNotes && d.q.optionNotes[optIdx]) || "";
+        html += '<div class="' + cls + '"><button class="rline" data-toggle-opt="1">' +
+          '<span class="letter">' + LETTERS[dispIdx] + '</span>' +
+          '<span class="otext">' + esc(d.q.options[optIdx]) + '</span>' + mark +
+          '<span class="chev">व्याख्या ▾</span></button>' +
+          (note ? '<div class="onote">' + esc(note) + '</div>' : "") + '</div>';
+      });
+      html += '<div class="expl"><b>व्याख्या:</b> ' + esc(d.q.explanation) + '</div></div>';
+    });
+    if (!shown) html += '<div class="note">इस filter में कोई प्रश्न नहीं है। 🎉</div>';
+    var nxt = nextQuizEntry(entry);
+    html += '<div class="btn-row"><button class="btn secondary" id="retry">↻ यही quiz फिर से</button>' +
+      (nxt ? '<button class="btn" id="next-quiz">अगली quiz: ' + esc(nxt.subject.hindi) + ' (' + nxt.quiz.day + ' दिसंबर) →</button>' : '') + '</div>';
+    html += '<div class="btn-row"><button class="btn secondary" id="back-home">← सभी quizzes / दिन-वार योजना</button></div>';
+    app.innerHTML = html;
+    document.getElementById("crumb-home").addEventListener("click", renderHome);
+    document.getElementById("crumb-result").addEventListener("click", renderResult);
+    document.getElementById("back-home").addEventListener("click", renderHome);
+    document.getElementById("retry").addEventListener("click", function () { startQuiz(entry.quiz.id); });
+    var nb = document.getElementById("next-quiz");
+    if (nb && nxt) nb.addEventListener("click", function () { startQuiz(nxt.quiz.id); });
+    app.querySelectorAll("[data-filter]").forEach(function (el) {
+      el.addEventListener("click", function () { renderReview(el.getAttribute("data-filter")); });
+    });
+    app.querySelectorAll("[data-toggle-opt]").forEach(function (el) {
+      el.addEventListener("click", function () { el.parentElement.classList.toggle("open"); });
+    });
+    scrollTop();
+  }
+
+  renderHome();
+})();
+</script>
+</body>
+</html>
