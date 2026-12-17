@@ -70,6 +70,13 @@
   .pbar > div { height: 100%; background: linear-gradient(90deg, #f59e0b, #ea580c); border-radius: 8px; transition: width .45s; }
   .qcard { background: #fff; border: 2px solid #f3e2c2; border-radius: 20px; padding: 20px 16px; box-shadow: 0 3px 0 #f3e2c2; animation: qin .35s ease; }
   @keyframes qin { from { opacity: 0; transform: translateX(26px); } to { opacity: 1; transform: none; } }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+  .chip { font-size: .76rem; font-weight: 700; padding: 3px 11px; border-radius: 12px; background: #ffedd5; color: #9a3412; border: 1px solid #fed7aa; }
+  .chip.type { background: #e0e7ff; color: #3730a3; border-color: #c7d2fe; }
+  .chip.level { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .chip.level.hard { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
+  .passage { background: #fffbeb; border: 2px solid #fde68a; border-left: 6px solid #f59e0b; border-radius: 12px; padding: 13px 15px; margin-bottom: 16px; font-size: .98rem; white-space: pre-wrap; line-height: 1.65; }
+  .passage b.plabel { display: block; color: #92400e; font-size: .82rem; margin-bottom: 5px; }
   .qtext { font-size: 1.14rem; font-weight: 700; white-space: pre-wrap; margin-bottom: 18px; line-height: 1.5; }
   .opt { border: 2px solid #ecd9b8; border-radius: 14px; margin-bottom: 11px; overflow: hidden; background: #fffdf7; transition: border-color .15s, background .15s; }
   .opt .oline { display: flex; gap: 11px; align-items: center; width: 100%; text-align: left; background: none; border: none; padding: 14px; color: inherit; font-size: 1.02rem; }
@@ -212,6 +219,17 @@
       return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
     });
   }
+  function chipsHtml(q) {
+    var out = '<div class="chips">';
+    if (q.chapter) out += '<span class="chip">📚 ' + esc(q.chapter) + '</span>';
+    if (q.type) out += '<span class="chip type">📝 ' + esc(q.type) + '</span>';
+    if (q.level) out += '<span class="chip level' + (q.level === "चुनौती" ? " hard" : "") + '">' +
+      (q.level === "चुनौती" ? "🔥" : q.level === "मध्यम" ? "⭐" : "🌱") + ' ' + esc(q.level) + '</span>';
+    return out + '</div>';
+  }
+  function passageHtml(q) {
+    return q.passage ? '<div class="passage"><b class="plabel">📖 पहले यह पढ़ो, फिर प्रश्न का उत्तर दो:</b>' + esc(q.passage) + '</div>' : '';
+  }
   function allQuizzes() {
     var out = [];
     SUBJECTS.forEach(function (s) { s.quizzes.forEach(function (q) { out.push({ subject: s, quiz: q }); }); });
@@ -352,7 +370,8 @@
       '<header class="hero"><span class="wave">👋</span>' +
       '<h1>पुष्पेंद्र की Class 6<br>Quiz दुनिया</h1>' +
       '<p>RBSE • Hindi Medium • खेल-खेल में पढ़ाई</p>' +
-      '<span class="notimer">😌 Timer नहीं है — आराम से सोचकर उत्तर दो</span></header>' +
+      '<span class="notimer">😌 Timer नहीं है — आराम से सोचकर उत्तर दो</span>' +
+      '<p style="margin-top:10px;font-size:.9rem">📝 किताब के chapters पर आधारित exam pattern प्रश्न — गद्यांश, सही जोड़ी, कथन और शब्द-प्रश्न</p></header>' +
       walletHtml() +
       '<button class="guide-btn" id="replay-guide">🎬 Quiz कैसे खेलें? Animated guide फिर देखो</button>' +
       '<h2 class="sec">📚 विषय चुनो</h2><div class="grid">' + cards + '</div>' +
@@ -431,7 +450,7 @@
       '<div class="play-head"><span class="ttl">' + s.icon + ' ' + esc(quiz.title) + '</span>' +
       '<span class="qcount">प्रश्न ' + (play.idx + 1) + ' / ' + quiz.questions.length + '</span></div>' +
       '<div class="pbar"><div style="width:' + (play.idx / quiz.questions.length * 100) + '%"></div></div>' +
-      '<div class="qcard"><div class="qtext">' + esc(q.q) + '</div>' + opts +
+      '<div class="qcard">' + chipsHtml(q) + passageHtml(q) + '<div class="qtext">' + esc(q.q) + '</div>' + opts +
       '<p class="hint-line" id="hint">🔍 अब किसी भी विकल्प पर tap करो — उसके अंदर की व्याख्या खुल जाएगी!</p>' +
       '<div class="feedback" id="feedback"></div>' +
       '<div class="btn-row"><button class="btn" id="next-btn" disabled>' +
@@ -574,7 +593,7 @@
       }).join("");
       return '<div class="rev"><div class="rhead"><span class="qn">प्रश्न ' + (qi + 1) + '</span>' +
         '<span class="pill ' + (ok ? "ok" : "bad") + '">' + (ok ? "✅ सही" : "❌ गलत") + '</span></div>' +
-        '<div class="qtext">' + esc(q.q) + '</div>' + opts +
+        chipsHtml(q) + passageHtml(q) + '<div class="qtext">' + esc(q.q) + '</div>' + opts +
         '<div class="expl"><b>📖 व्याख्या:</b> ' + esc(q.explain) + '</div></div>';
     }).join("");
     app.innerHTML =

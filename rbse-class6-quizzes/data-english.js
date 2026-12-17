@@ -1,348 +1,384 @@
 window.SUBJECT_ENGLISH = {
   id: "english", name: "अंग्रेज़ी व्याकरण", icon: "🔤", color: "#2563eb", color2: "#1e40af",
-  desc: "Fill in the blank, सही sentence चुनो और English शब्दों को वाक्य में इस्तेमाल करना सीखो।",
+  desc: "Reading passage, वाक्य में grammar और dialogue — Poorvi units से जुड़ा exam pattern अभ्यास।",
   quizzes: [
     {
-      id: "english-1", title: "Fill the Blank", topic: "Noun, Pronoun, Article — प्रयोग",
+      id: "english-1", title: "Reading Passage & Words", topic: "Passage comprehension, word meaning, opposite/similar words, spelling — प्रयोग",
       questions: [
         {
-          q: "This is ___ umbrella.",
-          options: ["a", "an", "some", "many"], answer: 1,
-          explain: "umbrella की शुरुआत vowel sound (अ) से होती है, इसलिए एक umbrella के लिए an आता है।",
+          q: "Why could the sparrow not fly when Meera found it?",
+          passage: "Meera found a small sparrow under a neem tree after a storm. Its wing was hurt, so it could not fly. She made a soft nest in a shoebox and gave it water and grains every morning. After a week, the sparrow began to hop and chirp happily. Meera opened the box near the tree. The bird flew to a branch, looked back for a moment, and disappeared into the green leaves.",
+          options: ["It was afraid of the neem tree.", "Its wing was hurt in the storm.", "It had eaten too many grains.", "It wanted to stay in the shoebox."],
+          answer: 1, chapter: "Reading Comprehension — Poorvi Unit 3: Nurturing Nature", type: "Passage-based", level: "आसान",
+          explain: "Passage में साफ़ लिखा है — \"Its wing was hurt, so it could not fly.\" इसलिए पंख में चोट ही उड़ न पाने का कारण थी।",
           notes: [
-            "a गलत है, क्योंकि a consonant sound से पहले आता है, जैसे a book, a pen।",
-            "an सही है, क्योंकि umbrella vowel sound से शुरू होता है, जैसे an apple, an egg।",
-            "some गलत है, क्योंकि some गिनी न जा सकने वाली चीज़ या कई चीज़ों के लिए आता है, जैसे some water, some books।",
-            "many गलत है, क्योंकि many कई गिनी जा सकने वाली चीज़ों के लिए आता है, जैसे many umbrellas।"
+            "Passage में डर का कोई उल्लेख नहीं है; चिड़िया पेड़ के नीचे मिली थी, पेड़ से डरी नहीं थी।",
+            "सही है — तूफ़ान के बाद चिड़िया का पंख घायल था, इसलिए वह उड़ नहीं पा रही थी।",
+            "दाने तो Meera ने बाद में खिलाए; उड़ न पाने का कारण खाना नहीं, चोट थी।",
+            "Shoebox तो Meera ने बाद में बनाया; चिड़िया अपनी इच्छा से उसमें नहीं रुकी थी।"
           ]
         },
         {
-          q: "My sister is very kind. ___ helps me in my studies.",
-          options: ["He", "They", "She", "We"], answer: 2,
-          explain: "दूसरे वाक्य में my sister के लिए pronoun आएगा। एक लड़की या महिला के लिए She इस्तेमाल होता है।",
+          q: "What can we infer about Meera from the passage?",
+          passage: "Meera found a small sparrow under a neem tree after a storm. Its wing was hurt, so it could not fly. She made a soft nest in a shoebox and gave it water and grains every morning. After a week, the sparrow began to hop and chirp happily. Meera opened the box near the tree. The bird flew to a branch, looked back for a moment, and disappeared into the green leaves.",
+          options: ["She wanted to keep the sparrow as a pet forever.", "She was careless towards animals.", "She was kind and patient with the injured bird.", "She was afraid of touching the sparrow."],
+          answer: 2, chapter: "Reading Comprehension — Poorvi Unit 3: Nurturing Nature", type: "Passage-based (Inference)", level: "मध्यम",
+          explain: "Inference का मतलब है passage के कामों से अनुमान लगाना। Meera ने घोंसला बनाया, रोज़ पानी-दाना दिया और ठीक होने पर चिड़िया को छोड़ दिया — इससे पता चलता है कि वह दयालु और धैर्यवान थी।",
           notes: [
-            "He गलत है, क्योंकि He एक लड़के या आदमी के लिए आता है, जैसे He is my brother।",
-            "They गलत है, क्योंकि They एक से ज़्यादा लोगों के लिए आता है, जैसे They are my friends।",
-            "She सही है, क्योंकि यहाँ बात एक sister की हो रही है।",
-            "We गलत है, क्योंकि We का मतलब 'हम' होता है, यानी बोलने वाला और उसके साथ के लोग।"
+            "गलत — अगर वह हमेशा रखना चाहती, तो ठीक होने पर box खोलकर उसे उड़ने न देती।",
+            "गलत — रोज़ देखभाल करना लापरवाही नहीं, बल्कि care दिखाता है।",
+            "सही है — घोंसला बनाना, रोज़ खिलाना और फिर स्वतंत्र छोड़ना उसकी दयालुता और धैर्य दिखाता है।",
+            "गलत — उसने चिड़िया को उठाकर box में रखा और देखभाल की, इसलिए डर का अनुमान नहीं बनता।"
           ]
         },
         {
-          q: "___ sun rises in the east.",
-          options: ["The", "A", "An", "Some"], answer: 0,
-          explain: "sun एक ही है और सबको पता है किसकी बात हो रही है, इसलिए sun से पहले the आता है।",
+          q: "Why did Meera open the box near the tree instead of keeping the sparrow at home?",
+          passage: "Meera found a small sparrow under a neem tree after a storm. Its wing was hurt, so it could not fly. She made a soft nest in a shoebox and gave it water and grains every morning. After a week, the sparrow began to hop and chirp happily. Meera opened the box near the tree. The bird flew to a branch, looked back for a moment, and disappeared into the green leaves.",
+          options: ["So that the sparrow could return to its natural home.", "So that the sparrow would forget how to fly.", "Because the shoebox had become too small for grains.", "Because she did not like the sound of chirping."],
+          answer: 0, chapter: "Reading Comprehension — Poorvi Unit 3: Nurturing Nature", type: "Passage-based (Inference)", level: "चुनौती",
+          explain: "यह inference प्रश्न है — उत्तर passage में शब्दशः नहीं दिया, समझकर निकालना है। चिड़िया ठीक हो चुकी थी, इसलिए Meera ने उसे उसके प्राकृतिक घर (पेड़) के पास छोड़ दिया।",
           notes: [
-            "The सही है, क्योंकि the sun, the moon, the earth जैसी एक ही चीज़ों के साथ the लगता है।",
-            "A गलत है, क्योंकि a किसी एक आम चीज़ के लिए आता है, जैसे a star, लेकिन sun एक ही है।",
-            "An गलत है, क्योंकि an vowel sound से पहले आता है और sun consonant sound से शुरू होता है।",
-            "Some गलत है, क्योंकि some का मतलब 'कुछ' होता है और sun के साथ यह नहीं लगेगा।"
+            "सही है — ठीक हुई चिड़िया को पेड़ के पास छोड़ना उसे प्रकृति में वापस भेजना था।",
+            "गलत — छोड़ने का उद्देश्य उड़ना भुलाना नहीं, उड़ने की स्वतंत्रता देना था।",
+            "गलत — box के छोटे होने की बात passage में नहीं है; चिड़िया ठीक हो गई थी, यही कारण था।",
+            "गलत — चहचहाहट से परेशानी का कोई संकेत नहीं; Meera उसकी देखभाल कर रही थी।"
           ]
         },
         {
-          q: "Please give me ___ water.",
-          options: ["many", "a", "an", "some"], answer: 3,
-          explain: "water को गिना नहीं जा सकता, इसलिए 'कुछ पानी' के लिए some water कहते हैं।",
+          q: "Read the sentence: \"After the bell rang, the children disappeared from the playground within a minute.\" The word 'disappeared' here means —",
+          options: ["gathered together", "started playing again", "made a loud noise", "went out of sight"],
+          answer: 3, chapter: "Poorvi Unit 1 — Fables and Folk Tales (Vocabulary)", type: "Word meaning in context", level: "मध्यम",
+          explain: "Disappear का अर्थ है गायब हो जाना / दिखाई न देना। घंटी बजने के बाद बच्चे मैदान से चले गए, इसलिए वे दिखाई नहीं दिए।",
           notes: [
-            "many गलत है, क्योंकि many गिनी जा सकने वाली चीज़ों के लिए है, जैसे many bottles, लेकिन water गिना नहीं जाता।",
-            "a गलत है, क्योंकि a एक गिनी जा सकने वाली चीज़ के लिए आता है, जैसे a bottle।",
-            "an गलत है, क्योंकि an भी एक गिनी जा सकने वाली चीज़ के लिए vowel sound से पहले आता है, जैसे an orange।",
-            "some सही है, क्योंकि some water का मतलब है कुछ पानी।"
+            "Gathered together का अर्थ है इकट्ठा होना — यह disappear का उल्टा भाव है।",
+            "खेल फिर शुरू करने से बच्चे मैदान में दिखते, गायब नहीं होते।",
+            "शोर मचाना disappear से संबंधित नहीं है; शब्द का अर्थ दिखने/न दिखने से है।",
+            "सही है — went out of sight यानी आँखों से ओझल हो गए, यही disappear है।"
           ]
         },
         {
-          q: "These are my books. ___ are new.",
-          options: ["It", "They", "He", "She"], answer: 1,
-          explain: "books एक से ज़्यादा हैं, इसलिए उनके लिए They आएगा।",
+          q: "Choose the opposite of the underlined idea in this sentence: \"Water was scarce in the village during the summer.\"",
+          options: ["dirty", "plentiful", "cold", "deep"],
+          answer: 1, chapter: "Poorvi Unit 3 — Nurturing Nature (Vocabulary)", type: "Opposite word in context", level: "आसान",
+          explain: "Scarce का अर्थ है कमी होना / दुर्लभ। इसका opposite है plentiful, यानी प्रचुर मात्रा में उपलब्ध।",
           notes: [
-            "It गलत है, क्योंकि It एक चीज़ या जानवर के लिए आता है, जैसे It is a book।",
-            "They सही है, क्योंकि books कई हैं और कई चीज़ों के लिए They इस्तेमाल होता है।",
-            "He गलत है, क्योंकि He एक लड़के या आदमी के लिए आता है।",
-            "She गलत है, क्योंकि She एक लड़की या महिला के लिए आता है।"
+            "Dirty (गंदा) पानी की गुणवत्ता बताता है, मात्रा की कमी का opposite नहीं है।",
+            "सही है — plentiful यानी बहुतायत में, जो scarce (कमी) का ठीक उल्टा है।",
+            "Cold (ठंडा) तापमान बताता है, कमी-बहुतायत से इसका संबंध नहीं।",
+            "Deep (गहरा) गहराई बताता है, scarce का opposite नहीं है।"
           ]
         },
         {
-          q: "___ name is Pushpendra.",
-          options: ["My", "Me", "I", "Mine"], answer: 0,
-          explain: "name से पहले 'मेरा' बताने के लिए My आता है — My name is Pushpendra।",
+          q: "Choose the word closest in meaning to 'delighted' in this sentence: \"Ravi was delighted when his team won the final match.\"",
+          options: ["very happy", "very tired", "quite nervous", "rather angry"],
+          answer: 0, chapter: "Poorvi Unit 4 — Sports and Wellness (Vocabulary)", type: "Similar word in context", level: "मध्यम",
+          explain: "Delighted का अर्थ है अत्यंत प्रसन्न। Match जीतने पर Ravi बहुत खुश था, इसलिए very happy सबसे निकट अर्थ है।",
           notes: [
-            "My सही है, क्योंकि My के बाद हमेशा कोई चीज़ आती है, जैसे my name, my school, my book।",
-            "Me गलत है, क्योंकि Me का मतलब 'मुझे' होता है, जैसे Help me।",
-            "I गलत है, क्योंकि I का मतलब 'मैं' होता है, जैसे I am a student, लेकिन I name नहीं कह सकते।",
-            "Mine गलत है, क्योंकि Mine अकेला आता है, जैसे This book is mine, इसके बाद name नहीं आएगा।"
+            "सही है — delighted यानी बहुत खुश; जीत के प्रसंग में यही भाव बैठता है।",
+            "Tired (थका हुआ) जीत की खुशी नहीं बताता; थकान अलग भाव है।",
+            "Nervous (घबराया हुआ) match से पहले हो सकता है, जीत के बाद की खुशी नहीं।",
+            "Angry (नाराज़) जीत के प्रसंग के बिल्कुल विपरीत भाव है।"
           ]
         },
         {
-          q: "There is ___ orange on the table.",
-          options: ["some", "many", "an", "are"], answer: 2,
-          explain: "एक orange है और orange vowel sound (ओ) से शुरू होता है, इसलिए an orange होगा।",
+          q: "Choose the correctly spelt word to complete the sentence: \"We must protect our ___ by planting more trees.\"",
+          options: ["enviroment", "enviornment", "environment", "environmant"],
+          answer: 2, chapter: "Poorvi Unit 3 — Nurturing Nature (Spelling)", type: "Correct spelling in sentence", level: "चुनौती",
+          explain: "सही spelling है environment — environ + ment। बीच में 'n' आता है: e-n-v-i-r-o-n-m-e-n-t। Exam में यही शब्द अक्सर गलत लिखा जाता है।",
           notes: [
-            "some गलत है, क्योंकि some के साथ oranges जैसा plural आता, जैसे some oranges, एक orange के साथ नहीं।",
-            "many गलत है, क्योंकि many के साथ भी plural आता है, जैसे many oranges।",
-            "an सही है, क्योंकि एक orange के लिए और vowel sound से पहले an लगता है।",
-            "are गलत है, क्योंकि are एक verb है, जैसे They are happy, यह orange से पहले नहीं आएगा।"
+            "गलत — इसमें बीच का 'n' गायब है; सही क्रम environ है।",
+            "गलत — 'i' और 'o' का क्रम उल्टा है; सही है envi-ron, envior नहीं।",
+            "सही है — environment की यही प्रमाणिक spelling है।",
+            "गलत — अंत में -ment है, -mant नहीं; ment कई शब्दों का suffix है।"
           ]
         },
         {
-          q: "The dog is hungry. Give ___ some food.",
-          options: ["he", "she", "they", "it"], answer: 3,
-          explain: "जानवर के लिए आमतौर पर it इस्तेमाल होता है, इसलिए dog के लिए it आएगा।",
+          q: "Read the sentence: \"Although everyone encouraged her, Sana was reluctant to speak on the stage.\" The word 'reluctant' here means —",
+          options: ["fully prepared", "very eager", "extremely confident", "not willing"],
+          answer: 3, chapter: "Poorvi Unit 2 — Friendship (Vocabulary)", type: "Word meaning in context", level: "मध्यम",
+          explain: "Reluctant का अर्थ है अनिच्छुक / मन न होना। सबके प्रोत्साहन के बावजूद Sana बोलने को तैयार नहीं थी — although शब्द यही विरोधाभास दिखाता है।",
           notes: [
-            "he गलत है, क्योंकि he लड़के या आदमी के लिए आता है।",
-            "she गलत है, क्योंकि she लड़की या महिला के लिए आता है।",
-            "they गलत है, क्योंकि they एक से ज़्यादा के लिए आता है, जैसे Give them food, लेकिन यहाँ एक dog है।",
-            "it सही है, क्योंकि एक जानवर या चीज़ के लिए it आता है।"
+            "Fully prepared (पूरी तरह तैयार) होता तो वह बिना हिचक बोलती।",
+            "Eager (उत्सुक) reluctant का लगभग opposite है।",
+            "Confident (आत्मविश्वासी) व्यक्ति stage से नहीं हिचकता।",
+            "सही है — not willing यानी इच्छा न होना, यही reluctant का अर्थ है।"
           ]
         },
         {
-          q: "There are thirty ___ in our class.",
-          options: ["student", "students", "studentes", "student's"], answer: 1,
-          explain: "thirty का मतलब है तीस, यानी एक से ज़्यादा, इसलिए student का plural students आएगा।",
+          q: "Choose the opposite of 'transparent' in this sentence: \"The transparent glass of the aquarium lets us see the fish clearly.\"",
+          options: ["breakable", "opaque", "colourful", "shiny"],
+          answer: 1, chapter: "Poorvi Unit 3 — Nurturing Nature (Vocabulary)", type: "Opposite word in context", level: "चुनौती",
+          explain: "Transparent यानी पारदर्शी, जिसके आर-पार दिखे। इसका opposite है opaque यानी अपारदर्शी, जिसके आर-पार न दिखे।",
           notes: [
-            "student गलत है, क्योंकि student एक के लिए है, जैसे one student, लेकिन यहाँ thirty हैं।",
-            "students सही है, क्योंकि एक से ज़्यादा student के लिए आखिर में s जुड़ता है।",
-            "studentes गलत है, क्योंकि student की सही spelling में es नहीं जुड़ता, सिर्फ s जुड़ता है।",
-            "student's गलत है, क्योंकि student's का मतलब 'student का' होता है, जैसे student's bag।"
+            "Breakable (टूटने योग्य) काँच का गुण है, पारदर्शिता का opposite नहीं।",
+            "सही है — opaque यानी अपारदर्शी; इससे आर-पार नहीं दिखता, transparent का ठीक उल्टा।",
+            "Colourful (रंगीन) चीज़ भी transparent हो सकती है, इसलिए यह opposite नहीं।",
+            "Shiny (चमकदार) सतह की चमक है, आर-पार दिखने से अलग बात है।"
           ]
         },
         {
-          q: "This is ___ honest boy.",
-          options: ["an", "a", "many", "some"], answer: 0,
-          explain: "honest में h बोला नहीं जाता, शब्द vowel sound (ऑ) से शुरू होता है, इसलिए an honest boy होगा।",
+          q: "Choose the word that best completes the sentence: \"The instructions were so clear that nobody was ___ about what to do.\"",
+          options: ["pleased", "surprised", "confused", "excited"],
+          answer: 2, chapter: "Poorvi Unit 5 — Culture and Tradition (Vocabulary)", type: "Word meaning in context", level: "मध्यम",
+          explain: "निर्देश स्पष्ट थे, इसलिए कोई confused (भ्रमित) नहीं था। 'So clear that nobody was...' का ढाँचा यही अर्थ माँगता है।",
           notes: [
-            "an सही है, क्योंकि honest की आवाज़ vowel से शुरू होती है, जैसे an hour में भी an आता है।",
-            "a गलत है, क्योंकि a consonant sound से पहले आता है, लेकिन honest में h की आवाज़ नहीं आती।",
-            "many गलत है, क्योंकि many कई के लिए है, जैसे many boys, लेकिन यहाँ एक boy है।",
-            "some गलत है, क्योंकि some के साथ plural या न गिनी जाने वाली चीज़ आती है, एक boy के साथ नहीं।"
+            "Pleased (खुश) हो सकते हैं, पर 'क्या करना है' के साथ confused का ही प्रयोग अर्थपूर्ण है।",
+            "Surprised (हैरान) स्पष्ट निर्देशों का स्वाभाविक परिणाम नहीं है।",
+            "सही है — स्पष्ट निर्देशों से भ्रम (confusion) नहीं होता; वाक्य का भाव यही है।",
+            "Excited (उत्साहित) भावना है, निर्देश समझने-न-समझने से जुड़ी नहीं।"
           ]
         }
       ]
     },
     {
-      id: "english-2", title: "Choose the Correct Sentence", topic: "Verb, Tense (present/past), is-am-are, has-have — प्रयोग",
+      id: "english-2", title: "Grammar in Sentences", topic: "is/am/are, has/have, tense, articles, prepositions, pronouns — वाक्य में प्रयोग",
       questions: [
         {
-          q: "Choose the correct sentence:",
-          options: ["She go to school every day.", "She goes to school every day.", "She going to school every day.", "She gone to school every day."], answer: 1,
-          explain: "every day से पता चलता है कि यह रोज़ का काम है। She के साथ verb में s या es जुड़ता है, इसलिए goes सही है।",
+          q: "My sister and I ___ preparing a chart for the science exhibition tomorrow.",
+          options: ["am", "is", "are", "was"],
+          answer: 2, chapter: "Grammar — Subject-Verb Agreement", type: "Fill in the blank", level: "आसान",
+          explain: "\"My sister and I\" मिलकर plural subject (we) बनता है, इसलिए are आएगा। Tomorrow भविष्य की तैयारी दिखाता है, इसलिए was भी नहीं।",
           notes: [
-            "She go गलत है, क्योंकि he, she, it के साथ verb में s/es जुड़ता है, जैसे He plays, She reads।",
-            "She goes सही है, क्योंकि रोज़ होने वाले काम में she के साथ goes आता है।",
-            "She going गलत है, क्योंकि going से पहले is चाहिए, जैसे She is going to school now।",
-            "She gone गलत है, क्योंकि gone से पहले has चाहिए, जैसे She has gone to school।"
+            "Am केवल I के साथ अकेले आता है; यहाँ subject 'sister and I' है, अकेला I नहीं।",
+            "Is singular subject के लिए है; दो लोग मिलकर plural हो जाते हैं।",
+            "सही है — दो व्यक्तियों के लिए are प्रयोग होता है, जैसे we are।",
+            "Was past tense है, जबकि tomorrow आगे की बात है और subject भी plural है।"
           ]
         },
         {
-          q: "Yesterday we ___ football in the ground.",
-          options: ["played", "play", "plays", "playing"], answer: 0,
-          explain: "Yesterday का मतलब है कल जो बीत गया, इसलिए past form played आएगा।",
+          q: "Each of the students in our class ___ a separate notebook for English.",
+          options: ["has", "have", "are having", "were having"],
+          answer: 0, chapter: "Grammar — Has/Have", type: "Fill in the blank", level: "मध्यम",
+          explain: "\"Each\" हमेशा singular माना जाता है, चाहे उसके बाद students (plural) क्यों न हो। इसलिए has आएगा — यही exam की आम चाल है।",
           notes: [
-            "played सही है, क्योंकि yesterday बीते समय की बात है और play का past played होता है।",
-            "play गलत है, क्योंकि play आज या रोज़ के लिए है, जैसे We play football every day।",
-            "plays गलत है, क्योंकि plays he/she के साथ रोज़ के काम में आता है, जैसे He plays football।",
-            "playing गलत है, क्योंकि playing से पहले was/were चाहिए, जैसे We were playing football।"
+            "सही है — each singular है, इसलिए has; students देखकर have चुनना गलती होगी।",
+            "Have plural subject के लिए है; यहाँ असली subject each है, students नहीं।",
+            "Are having यहाँ गलत है — notebook रखना स्थायी बात है और subject भी singular है।",
+            "Were having past continuous है, वाक्य वर्तमान की सामान्य बात कह रहा है।"
           ]
         },
         {
-          q: "I ___ a student of Class 6.",
-          options: ["is", "are", "be", "am"], answer: 3,
-          explain: "I के साथ हमेशा am आता है — I am a student।",
+          q: "Yesterday, while we ___ football in the ground, it suddenly began to rain.",
+          options: ["play", "were playing", "are playing", "plays"],
+          answer: 1, chapter: "Grammar — Tense (Past Continuous)", type: "Fill in the blank", level: "मध्यम",
+          explain: "Yesterday और suddenly began बताते हैं कि खेल चल रहा था तभी बारिश शुरू हुई — चल रही past क्रिया के लिए were playing (past continuous) आता है।",
           notes: [
-            "is गलत है, क्योंकि is he, she, it या एक नाम के साथ आता है, जैसे He is a student।",
-            "are गलत है, क्योंकि are you, we, they के साथ आता है, जैसे We are students।",
-            "be गलत है, क्योंकि be अकेला इस तरह नहीं आता, जैसे I want to be a teacher में be आता है।",
-            "am सही है, क्योंकि I के साथ हमेशा am लगता है।"
+            "Play present tense है, जबकि yesterday बीता समय है।",
+            "सही है — while के साथ चल रही क्रिया were playing, और बीच में बारिश शुरू हुई।",
+            "Are playing वर्तमान है; yesterday के साथ नहीं चल सकता।",
+            "Plays singular present है — subject we plural है और समय भी past है।"
           ]
         },
         {
-          q: "They ___ happy yesterday.",
-          options: ["is", "are", "were", "was"], answer: 2,
-          explain: "They एक से ज़्यादा हैं और yesterday बीता समय है, इसलिए were आएगा।",
+          q: "She ___ her homework just now, so she can go out to play with her friends.",
+          options: ["finish", "finishes", "finished yesterday", "has finished"],
+          answer: 3, chapter: "Grammar — Tense (Present Perfect)", type: "Fill in the blank", level: "चुनौती",
+          explain: "\"Just now\" और उसका वर्तमान परिणाम (अब खेलने जा सकती है) present perfect माँगता है — has finished।",
           notes: [
-            "is गलत है, क्योंकि is एक के लिए और आज के लिए है, जैसे She is happy today।",
-            "are गलत है, क्योंकि are आज के लिए है, जैसे They are happy today, लेकिन यहाँ yesterday है।",
-            "were सही है, क्योंकि they के साथ बीते समय में were आता है।",
-            "was गलत है, क्योंकि was एक के लिए आता है, जैसे He was happy yesterday।"
+            "Finish base form है; she के साथ अकेला finish नहीं आता।",
+            "Finishes रोज़ की आदत बताता है, 'just now' पूरी हुई क्रिया नहीं।",
+            "Finished yesterday समय को कल ले जाता है, जबकि just now अभी की बात है।",
+            "सही है — has finished अभी-अभी पूरी हुई क्रिया और उसका असर दिखाता है।"
           ]
         },
         {
-          q: "He ___ a new bicycle.",
-          options: ["have", "has", "are", "is have"], answer: 1,
-          explain: "He के साथ has आता है — He has a new bicycle, यानी उसके पास नई साइकिल है।",
+          q: "We waited at the bus stop for ___ hour, but the bus did not come.",
+          options: ["a", "an", "the", "some"],
+          answer: 1, chapter: "Grammar — Articles", type: "Fill in the blank", level: "आसान",
+          explain: "Hour में h silent है, शब्द vowel sound (आ) से शुरू होता है, इसलिए an hour आता है — article शब्द के अक्षर से नहीं, आवाज़ से तय होता है।",
           notes: [
-            "have गलत है, क्योंकि have I, you, we, they के साथ आता है, जैसे I have a bicycle।",
-            "has सही है, क्योंकि he, she, it के साथ has लगता है।",
-            "are गलत है, क्योंकि are का मतलब 'हैं' होता है और यह bicycle होने के लिए नहीं आएगा।",
-            "is have गलत है, क्योंकि is और have इस तरह साथ-साथ नहीं आते।"
+            "A गलत है — hour की आवाज़ vowel से शुरू होती है, इसलिए a नहीं लगेगा।",
+            "सही है — an hour; जैसे an honest boy में भी h silent होता है।",
+            "The किसी निश्चित hour के लिए होता; यहाँ कोई भी एक घंटा है, निश्चित नहीं।",
+            "Some hour नहीं कहते — एक गिनी जाने वाली इकाई के लिए a/an चाहिए।"
           ]
         },
         {
-          q: "Choose the correct sentence about Ram and Shyam:",
-          options: ["Ram and Shyam is friends.", "Ram and Shyam be friends.", "Ram and Shyam was friends.", "Ram and Shyam are friends."], answer: 3,
-          explain: "Ram and Shyam दो लोग हैं, इसलिए उनके साथ are आएगा।",
+          q: "___ Ganga is one of the longest rivers of India.",
+          options: ["The", "A", "An", "No article needed"],
+          answer: 0, chapter: "Grammar — Articles", type: "Fill in the blank", level: "मध्यम",
+          explain: "नदियों के नाम से पहले the लगता है — the Ganga, the Yamuna। यह Class 6 exam का पक्का नियम है।",
           notes: [
-            "is गलत है, क्योंकि is एक के लिए है, जैसे Ram is my friend।",
-            "be गलत है, क्योंकि be अकेला यहाँ नहीं आएगा, जैसे They want to be friends में be आता है।",
-            "was गलत है, क्योंकि was एक के लिए बीते समय में आता है, जैसे Ram was happy।",
-            "are सही है, क्योंकि दो लोगों के लिए are लगता है।"
+            "सही है — नदी, समुद्र, पर्वत-श्रृंखला के नाम से पहले the आता है।",
+            "A किसी अनिश्चित एक चीज़ के लिए है; Ganga एक निश्चित नदी है।",
+            "An vowel sound से पहले आता है, पर नदी के नाम का नियम the है।",
+            "गलत — नदी के नाम से पहले article छोड़ना exam में गलत माना जाता है।"
           ]
         },
         {
-          q: "She ___ her homework last night.",
-          options: ["completed", "complete", "completes", "completing"], answer: 0,
-          explain: "last night बीता समय है, इसलिए complete का past form completed आएगा।",
+          q: "The cat hid ___ the curtain and the wall when the dog entered the room.",
+          options: ["among", "over", "between", "across"],
+          answer: 2, chapter: "Grammar — Prepositions", type: "Fill in the blank", level: "मध्यम",
+          explain: "दो चीज़ों (curtain और wall) के बीच के लिए between आता है। दो से अधिक के बीच among होता है।",
           notes: [
-            "completed सही है, क्योंकि काम कल रात हो चुका है।",
-            "complete गलत है, क्योंकि complete आज या रोज़ के लिए है, जैसे I complete my homework daily।",
-            "completes गलत है, क्योंकि completes she के साथ रोज़ के काम में आता है, जैसे She completes her work daily।",
-            "completing गलत है, क्योंकि completing से पहले was चाहिए, जैसे She was completing her homework।"
+            "Among दो से अधिक चीज़ों/लोगों के बीच के लिए है, जैसे among the trees।",
+            "Over का अर्थ ऊपर से/के ऊपर है; छिपना बीच में हुआ है।",
+            "सही है — दो वस्तुओं के बीच between ही प्रयोग होता है।",
+            "Across का अर्थ आर-पार है, जैसे across the road; यहाँ बीच में छिपना है।"
           ]
         },
         {
-          q: "___ you like mangoes?",
-          options: ["Does", "Is", "Do", "Has"], answer: 2,
-          explain: "you के साथ सवाल बनाने के लिए Do आता है — Do you like mangoes?",
+          q: "The teacher distributed the prizes to Ravi and ___ after the annual function.",
+          options: ["I", "myself", "mine", "me"],
+          answer: 3, chapter: "Grammar — Pronouns", type: "Fill in the blank", level: "चुनौती",
+          explain: "\"To\" के बाद object pronoun आता है — to me। जाँच का तरीका: Ravi हटा दो, \"to me\" सही लगता है, \"to I\" नहीं।",
           notes: [
-            "Does गलत है, क्योंकि Does he/she के साथ आता है, जैसे Does she like mangoes?",
-            "Is गलत है, क्योंकि Is like के साथ नहीं आएगा, Is का सवाल ऐसा होता है — Are you happy?",
-            "Do सही है, क्योंकि you, we, they के साथ Do से सवाल बनता है।",
-            "Has गलत है, क्योंकि Has का सवाल ऐसा होता है — Has he a pen? like के साथ Has नहीं आएगा।"
+            "I subject pronoun है (I went); to के बाद I नहीं आता।",
+            "Myself तब आता है जब कर्ता खुद पर क्रिया करे, जैसे I hurt myself।",
+            "Mine का अर्थ 'मेरा' (संबंध) है; यहाँ व्यक्ति चाहिए, वस्तु नहीं।",
+            "सही है — to Ravi and me; preposition के बाद object रूप me आता है।"
           ]
         },
         {
-          q: "The baby ___ crying now.",
-          options: ["are", "were", "be", "is"], answer: 3,
-          explain: "baby एक है और काम अभी हो रहा है (now), इसलिए is crying होगा।",
+          q: "Choose the correct sentence about the school bus timetable.",
+          options: ["The school bus leaves at seven o'clock every morning.", "The school bus left at seven o'clock every morning.", "The school bus leave at seven o'clock every morning.", "The school bus is leave at seven o'clock every morning."],
+          answer: 0, chapter: "Grammar — Tense (Simple Present)", type: "Correct sentence", level: "मध्यम",
+          explain: "\"Every morning\" रोज़ की निश्चित दिनचर्या है, इसलिए simple present — bus singular है, इसलिए leaves।",
           notes: [
-            "are गलत है, क्योंकि are एक से ज़्यादा के लिए है, जैसे The babies are crying।",
-            "were गलत है, क्योंकि were बीते समय और एक से ज़्यादा के लिए है, जैसे They were crying।",
-            "be गलत है, क्योंकि be अकेला crying से पहले नहीं आएगा।",
-            "is सही है, क्योंकि एक baby के साथ अभी हो रहे काम में is लगता है।"
+            "सही है — every morning दिनचर्या दिखाता है और bus singular है, इसलिए leaves।",
+            "Left past है; रोज़ की timetable के लिए present चाहिए।",
+            "Leave plural/base रूप है; the bus singular के साथ leaves आएगा।",
+            "Is leave गलत ढाँचा है; is के बाद leaving आता, पर timetable के लिए leaves ही सही है।"
           ]
         },
         {
-          q: "We ___ to Jaipur tomorrow.",
-          options: ["goes", "will go", "went", "gone"], answer: 1,
-          explain: "tomorrow आने वाला कल है, इसलिए will go आएगा, यानी हम जाएँगे।",
+          q: "One of my best friends ___ won the first prize in the district-level quiz.",
+          options: ["have", "has", "are", "were"],
+          answer: 1, chapter: "Grammar — Has/Have", type: "Fill in the blank", level: "चुनौती",
+          explain: "\"One of...\" में असली subject one (singular) है, friends नहीं। इसलिए has won आएगा — यह exam में सबसे ज़्यादा फँसाने वाला pattern है।",
           notes: [
-            "goes गलत है, क्योंकि goes he/she के साथ रोज़ के काम में आता है, जैसे She goes to Jaipur every month।",
-            "will go सही है, क्योंकि tomorrow भविष्य की बात है और भविष्य के लिए will लगता है।",
-            "went गलत है, क्योंकि went बीते समय के लिए है, जैसे We went to Jaipur yesterday।",
-            "gone गलत है, क्योंकि gone से पहले has/have चाहिए, जैसे We have gone to Jaipur।"
+            "Have friends देखकर चुना गया होगा, पर subject one है, इसलिए गलत।",
+            "सही है — one singular है, इसलिए has won।",
+            "Are के साथ won नहीं आता; are winning या are winners होता।",
+            "Were के साथ भी won नहीं जुड़ता; were winning संभव था, अर्थ बदल जाता।"
           ]
         }
       ]
     },
     {
-      id: "english-3", title: "Words in Action", topic: "Adjective, Preposition, Opposite words, Spelling — प्रयोग",
+      id: "english-3", title: "Exam Practice: Dialogue & Correction", topic: "Dialogue completion, sentence correction, matching, question-words, punctuation",
       questions: [
         {
-          q: "This bag is ___ than that bag.",
-          options: ["heavy", "heaviest", "heavier", "more heavy"], answer: 2,
-          explain: "दो चीज़ों की तुलना में than आता है और heavy का comparative heavier होता है।",
+          q: "Complete Anil's reply correctly.",
+          passage: "Coach: Anil, why did you miss yesterday's practice?\nAnil: Sir, I had a fever. The doctor advised me ___ complete rest for one more day.\nCoach: All right. Join the team on Monday.",
+          options: ["take", "to take", "taking yesterday", "took"],
+          answer: 1, chapter: "Poorvi Unit 4 — Sports and Wellness (Dialogue)", type: "Dialogue completion", level: "मध्यम",
+          explain: "\"Advise someone to do something\" का ढाँचा है — advised me to take rest। Advise के बाद to + verb आता है।",
           notes: [
-            "heavy गलत है, क्योंकि heavy अकेला तब आता है जब तुलना न हो, जैसे This bag is heavy।",
-            "heaviest गलत है, क्योंकि heaviest सबसे भारी के लिए है और इसके साथ the आता है, जैसे the heaviest bag।",
-            "heavier सही है, क्योंकि than से पहले comparative form आता है, जैसे bigger than, taller than।",
-            "more heavy गलत है, क्योंकि heavy जैसे छोटे शब्दों में er जुड़ता है, more नहीं लगता।"
+            "Advised me take गलत ढाँचा है; advise के बाद to ज़रूरी है।",
+            "सही है — advised me to take complete rest, यही सही pattern है।",
+            "Taking yesterday समय और ढाँचा दोनों से गलत है।",
+            "Took past verb है; advised me took वाक्य नहीं बनता।"
           ]
         },
         {
-          q: "The book is ___ the bag, so I cannot see it.",
-          options: ["in", "on", "under", "near"], answer: 0,
-          explain: "किताब दिख नहीं रही, यानी वह bag के अंदर है, इसलिए in the bag होगा।",
+          q: "Choose the most suitable reply by the Coach.",
+          passage: "Anil: Sir, may I join the practice on Monday?\nCoach: ___",
+          options: ["Yes, you may. Come on time.", "Yes, I am Anil.", "No, Monday is a colour.", "I went to the market."],
+          answer: 0, chapter: "Poorvi Unit 4 — Sports and Wellness (Dialogue)", type: "Dialogue completion", level: "आसान",
+          explain: "\"May I...?\" अनुमति माँगने का प्रश्न है, इसलिए उत्तर भी अनुमति में होगा — Yes, you may।",
           notes: [
-            "in सही है, क्योंकि in का मतलब अंदर होता है, जैसे pen in the box।",
-            "on गलत है, क्योंकि on का मतलब ऊपर होता है, किताब bag के ऊपर होती तो दिखती।",
-            "under गलत है, क्योंकि under का मतलब नीचे होता है, यहाँ किताब bag के अंदर है।",
-            "near गलत है, क्योंकि near का मतलब पास होता है, पास रखी किताब दिख जाती।"
+            "सही है — may से पूछा, may से ही अनुमति मिली; साथ में समय की सलाह भी स्वाभाविक है।",
+            "यह परिचय का उत्तर है, अनुमति के प्रश्न का नहीं।",
+            "Monday दिन है, रंग नहीं — उत्तर अर्थहीन है।",
+            "यह बातचीत से असंबंधित जानकारी है, प्रश्न का उत्तर नहीं।"
           ]
         },
         {
-          q: "The elephant is big, but the ant is ___.",
-          options: ["tall", "long", "strong", "small"], answer: 3,
-          explain: "big का opposite small होता है। हाथी बड़ा होता है और चींटी छोटी होती है।",
+          q: "Choose the correct question-word to complete the dialogue.",
+          passage: "Mother: ___ did you keep your school bag?\nRiya: I kept it near my study table, Mother.",
+          options: ["When", "Who", "Where", "Whose"],
+          answer: 2, chapter: "Grammar — Question Words", type: "Dialogue completion", level: "मध्यम",
+          explain: "उत्तर स्थान बता रहा है (near my study table), इसलिए प्रश्न में where आएगा। उत्तर देखकर question-word चुनना exam की कुंजी है।",
           notes: [
-            "tall गलत है, क्योंकि tall का मतलब लंबा (ऊँचाई में) होता है और इसका opposite short है।",
-            "long गलत है, क्योंकि long का मतलब लंबा होता है और इसका opposite भी short है।",
-            "strong गलत है, क्योंकि strong का मतलब ताक़तवर होता है और इसका opposite weak है।",
-            "small सही है, क्योंकि small big का opposite है।"
+            "When समय पूछता है; उत्तर में समय नहीं, स्थान है।",
+            "Who व्यक्ति पूछता है; यहाँ bag की जगह पूछी गई है।",
+            "सही है — स्थान के उत्तर के लिए where ही सही question-word है।",
+            "Whose स्वामित्व पूछता है (किसका); यहाँ जगह पूछी गई है।"
           ]
         },
         {
-          q: "Our school starts ___ 8 o'clock.",
-          options: ["in", "at", "on", "with"], answer: 1,
-          explain: "घड़ी के समय के साथ at लगता है — at 8 o'clock, at 5 pm।",
+          q: "Choose the correct sentence.",
+          options: ["She do not likes mangoes.", "She does not likes mangoes.", "She do not like mangoes.", "She does not like mangoes."],
+          answer: 3, chapter: "Grammar — Sentence Correction", type: "Sentence correction", level: "मध्यम",
+          explain: "She (singular) के साथ does not आता है, और does के बाद verb का base रूप like रहता है, likes नहीं — s पहले ही does में आ चुका है।",
           notes: [
-            "in गलत है, क्योंकि in महीने और साल के साथ आता है, जैसे in July, in 2026।",
-            "at सही है, क्योंकि ठीक समय बताने के लिए at लगता है।",
-            "on गलत है, क्योंकि on दिन और तारीख़ के साथ आता है, जैसे on Monday, on 15 August।",
-            "with गलत है, क्योंकि with का मतलब 'के साथ' होता है, जैसे I play with my friends।"
+            "Do not she के साथ गलत है; singular के लिए does चाहिए, और likes भी गलत है।",
+            "Does not सही है, पर उसके बाद likes नहीं, like आएगा।",
+            "Like सही है, पर do not she के साथ नहीं चलता।",
+            "सही है — does not + like, दोनों नियम पूरे हैं।"
           ]
         },
         {
-          q: "Choose the correct spelling: My ___ is very kind.",
-          options: ["techer", "teachar", "teacher", "teechur"], answer: 2,
-          explain: "teacher की सही spelling T-E-A-C-H-E-R होती है।",
+          q: "Choose the correctly matched pair of subject and verb.",
+          options: ["The players runs fast.", "He go to school daily.", "They has a big house.", "The baby cries when she is hungry."],
+          answer: 3, chapter: "Grammar — Subject-Verb Agreement", type: "Correct pair / Matching", level: "चुनौती",
+          explain: "Singular subject (the baby) के साथ verb में s/es जुड़ता है — cries। बाकी तीनों में subject-verb का मेल टूटा है।",
           notes: [
-            "techer गलत है, क्योंकि इसमें a ग़ायब है, सही शब्द teach से बनता है।",
-            "teachar गलत है, क्योंकि आखिर में ar नहीं, er आता है।",
-            "teacher सही है, क्योंकि teach + er = teacher, यानी पढ़ाने वाला।",
-            "teechur गलत है, क्योंकि इसमें ee और ur दोनों ग़लत हैं।"
+            "Players plural है, इसलिए run होगा, runs नहीं।",
+            "He singular है, इसलिए goes होगा, go नहीं।",
+            "They plural है, इसलिए have होगा, has नहीं।",
+            "सही है — the baby singular, cries सही मेल है।"
           ]
         },
         {
-          q: "Ravi is the ___ boy in our class.",
-          options: ["tall", "taller", "more tall", "tallest"], answer: 3,
-          explain: "पूरी class में सबसे लंबा बताना है और the भी लगा है, इसलिए tallest आएगा।",
+          q: "Complete the sentence with the correct question-word: \"___ notebook is lying on the teacher's table? It has no name on it.\"",
+          options: ["Who", "Whose", "Where", "When"],
+          answer: 1, chapter: "Grammar — Question Words", type: "Fill in the blank", level: "मध्यम",
+          explain: "Notebook किसकी है — स्वामित्व पूछा जा रहा है, इसलिए whose। नाम न होना ही संकेत है कि मालिक पूछा जा रहा है।",
           notes: [
-            "tall गलत है, क्योंकि tall अकेला तब आता है जब तुलना न हो, जैसे Ravi is tall।",
-            "taller गलत है, क्योंकि taller दो की तुलना में than के साथ आता है, जैसे Ravi is taller than Mohan।",
-            "more tall गलत है, क्योंकि tall में er/est जुड़ता है, more नहीं लगता।",
-            "tallest सही है, क्योंकि the के साथ सबसे ज़्यादा बताने के लिए est वाला form आता है।"
+            "Who व्यक्ति पूछता है; notebook से पहले whose चाहिए, who notebook नहीं कहते।",
+            "सही है — whose notebook यानी किसकी notebook।",
+            "Where स्थान पूछता है; स्थान तो दिया है — teacher's table पर।",
+            "When समय पूछता है; वाक्य में समय की बात ही नहीं है।"
           ]
         },
         {
-          q: "The water is hot, but the ice is ___.",
-          options: ["cold", "warm", "dry", "soft"], answer: 0,
-          explain: "hot का opposite cold होता है। पानी गरम है और बर्फ़ ठंडी होती है।",
+          q: "Choose the sentence with correct capital letters and punctuation.",
+          options: ["my friend lives in jaipur, rajasthan.", "My friend lives in Jaipur, Rajasthan.", "My Friend lives in jaipur Rajasthan", "my friend Lives in Jaipur rajasthan."],
+          answer: 1, chapter: "Grammar — Punctuation & Capital Letters", type: "Correct sentence", level: "मध्यम",
+          explain: "वाक्य की शुरुआत capital से, शहर और राज्य (proper nouns) capital से, और अंत में full stop — यही तीनों नियम दूसरे वाक्य में पूरे हैं।",
           notes: [
-            "cold सही है, क्योंकि cold hot का opposite है।",
-            "warm गलत है, क्योंकि warm का मतलब हल्का गरम होता है, बर्फ़ गरम नहीं होती।",
-            "dry गलत है, क्योंकि dry का मतलब सूखा होता है और इसका opposite wet है।",
-            "soft गलत है, क्योंकि soft का मतलब नरम होता है और इसका opposite hard है।"
+            "वाक्य और स्थान-नाम दोनों छोटे अक्षरों से शुरू हैं — गलत।",
+            "सही है — My, Jaipur, Rajasthan capital और अंत में full stop है।",
+            "Friend सामान्य शब्द है, capital नहीं होगा; Jaipur भी छोटा लिखा है और full stop गायब है।",
+            "My छोटा है और Lives अनावश्यक capital है — दोनों गलतियाँ हैं।"
           ]
         },
         {
-          q: "Birds are flying ___ the sky.",
-          options: ["on", "in", "between", "behind"], answer: 1,
-          explain: "पंछी आसमान में उड़ते हैं, इसलिए in the sky कहते हैं।",
+          q: "Choose the correct sentence comparing the two roads.",
+          options: ["This road is narrower than that road.", "This road is more narrower than that road.", "This road is narrowest than that road.", "This road is more narrowest than that road."],
+          answer: 0, chapter: "Grammar — Degrees of Comparison", type: "Sentence correction", level: "चुनौती",
+          explain: "दो चीज़ों की तुलना में comparative (narrower + than) आता है। More और -er एक साथ नहीं लगते — double comparative exam की आम गलती है।",
           notes: [
-            "on गलत है, क्योंकि on का मतलब किसी चीज़ के ऊपर छूते हुए होता है, जैसे book on the table।",
-            "in सही है, क्योंकि in the sky का मतलब आसमान में होता है।",
-            "between गलत है, क्योंकि between दो चीज़ों के बीच के लिए आता है, जैसे between two trees।",
-            "behind गलत है, क्योंकि behind का मतलब पीछे होता है, जैसे behind the house।"
+            "सही है — narrower than, दो सड़कों की सही तुलना है।",
+            "More narrower double comparative है — या more narrow या narrower, दोनों साथ नहीं।",
+            "Narrowest superlative है, सबसे के लिए; than के साथ नहीं आता।",
+            "More narrowest भी double रूप है और than के साथ superlative गलत है।"
           ]
         },
         {
-          q: "Choose the correct spelling: I write with a ___.",
-          options: ["pensil", "pensel", "pencel", "pencil"], answer: 3,
-          explain: "pencil की सही spelling P-E-N-C-I-L होती है।",
+          q: "Choose the most suitable response: \"Thank you very much for helping me with the project.\"",
+          options: ["I am sorry.", "See you yesterday.", "You are welcome.", "How old are you?"],
+          answer: 2, chapter: "Poorvi Unit 2 — Friendship (Dialogue)", type: "Dialogue completion", level: "आसान",
+          explain: "धन्यवाद के उत्तर में \"You are welcome\" कहा जाता है — यह रोज़ की English का निश्चित प्रयोग है।",
           notes: [
-            "pensil गलत है, क्योंकि बीच में s नहीं, c आता है।",
-            "pensel गलत है, क्योंकि इसमें s और e दोनों ग़लत हैं।",
-            "pencel गलत है, क्योंकि आखिर में el नहीं, il आता है।",
-            "pencil सही है, यही लिखने वाली pencil की सही spelling है।"
+            "I am sorry माफ़ी है; धन्यवाद का उत्तर माफ़ी नहीं होता।",
+            "See you yesterday समय से ही गलत है — yesterday बीत चुका है।",
+            "सही है — thank you का स्वाभाविक उत्तर you are welcome है।",
+            "उम्र पूछना इस बातचीत से असंबंधित है।"
           ]
         },
         {
-          q: "Choose the word similar to 'happy': She is very happy today. She is very ___ today.",
-          options: ["sad", "angry", "glad", "tired"], answer: 2,
-          explain: "glad का मतलब भी ख़ुश होता है, इसलिए happy की जगह glad आ सकता है।",
+          q: "Choose the correct sentence. (Hint: the hostel belongs to many girls.)",
+          options: ["The girl's hostel is near the school gate.", "The girls hostel's is near the school gate.", "The girls' hostel is near the school gate.", "The girls hostel is near the school's gate's."],
+          answer: 2, chapter: "Grammar — Punctuation (Apostrophe)", type: "Correct sentence", level: "चुनौती",
+          explain: "कई लड़कियों (girls) के स्वामित्व में apostrophe s के बाद लगता है — girls' hostel। एक लड़की होती तो girl's होता।",
           notes: [
-            "sad गलत है, क्योंकि sad का मतलब उदास होता है, यह happy का opposite है।",
-            "angry गलत है, क्योंकि angry का मतलब ग़ुस्सा होता है।",
-            "glad सही है, क्योंकि glad और happy दोनों का मतलब ख़ुश होता है।",
-            "tired गलत है, क्योंकि tired का मतलब थका हुआ होता है।"
+            "Girl's एक लड़की का है; संकेत में कई लड़कियाँ हैं, इसलिए गलत।",
+            "Hostel's यहाँ गलत है — स्वामित्व girls का है, hostel का नहीं।",
+            "सही है — plural स्वामित्व girls' सही लिखा है।",
+            "Apostrophe ही गायब है और gate's भी अनावश्यक है।"
           ]
         }
       ]
