@@ -8,12 +8,12 @@ window.SUBJECT_ENGLISH = {
         {
           q: "Why could the sparrow not fly when Meera found it?",
           passage: "Meera found a small sparrow under a neem tree after a storm. Its wing was hurt, so it could not fly. She made a soft nest in a shoebox and gave it water and grains every morning. After a week, the sparrow began to hop and chirp happily. Meera opened the box near the tree. The bird flew to a branch, looked back for a moment, and disappeared into the green leaves.",
-          options: ["It was afraid of the neem tree.", "Its wing was hurt in the storm.", "It had eaten too many grains.", "It wanted to stay in the shoebox."],
+          options: ["It was afraid of the neem tree.", "Its wing was hurt.", "It had eaten too many grains.", "It wanted to stay in the shoebox."],
           answer: 1, chapter: "Reading Comprehension — Poorvi Unit 3: Nurturing Nature", type: "Passage-based", level: "आसान",
           explain: "Passage में साफ़ लिखा है — \"Its wing was hurt, so it could not fly.\" इसलिए पंख में चोट ही उड़ न पाने का कारण थी।",
           notes: [
             "Passage में डर का कोई उल्लेख नहीं है; चिड़िया पेड़ के नीचे मिली थी, पेड़ से डरी नहीं थी।",
-            "सही है — तूफ़ान के बाद चिड़िया का पंख घायल था, इसलिए वह उड़ नहीं पा रही थी।",
+            "सही है — चिड़िया का पंख घायल था, इसलिए वह उड़ नहीं पा रही थी।",
             "दाने तो Meera ने बाद में खिलाए; उड़ न पाने का कारण खाना नहीं, चोट थी।",
             "Shoebox तो Meera ने बाद में बनाया; चिड़िया अपनी इच्छा से उसमें नहीं रुकी थी।"
           ]
@@ -57,7 +57,7 @@ window.SUBJECT_ENGLISH = {
           ]
         },
         {
-          q: "Choose the opposite of the underlined idea in this sentence: \"Water was scarce in the village during the summer.\"",
+          q: "Choose the opposite of 'scarce' in this sentence: \"Water was scarce in the village during the summer.\"",
           options: ["dirty", "plentiful", "cold", "deep"],
           answer: 1, chapter: "Poorvi Unit 3 — Nurturing Nature (Vocabulary)", type: "Opposite word in context", level: "आसान",
           explain: "Scarce का अर्थ है कमी होना / दुर्लभ। इसका opposite है plentiful, यानी प्रचुर मात्रा में उपलब्ध।",
@@ -88,7 +88,7 @@ window.SUBJECT_ENGLISH = {
           notes: [
             "गलत — इसमें बीच का 'n' गायब है; सही क्रम environ है।",
             "गलत — 'i' और 'o' का क्रम उल्टा है; सही है envi-ron, envior नहीं।",
-            "सही है — environment की यही प्रमाणिक spelling है।",
+            "सही है — environment की यही सही spelling है।",
             "गलत — अंत में -ment है, -mant नहीं; ment कई शब्दों का suffix है।"
           ]
         },
@@ -170,15 +170,15 @@ window.SUBJECT_ENGLISH = {
           ]
         },
         {
-          q: "She ___ her homework just now, so she can go out to play with her friends.",
-          options: ["finish", "finishes", "finished yesterday", "has finished"],
-          answer: 3, chapter: "Grammar — Tense (Present Perfect)", type: "Fill in the blank", level: "चुनौती",
-          explain: "\"Just now\" और उसका वर्तमान परिणाम (अब खेलने जा सकती है) present perfect माँगता है — has finished।",
+          q: "She ___ just finished her homework, so she can go out to play with her friends.",
+          options: ["has", "have", "is", "was"],
+          answer: 0, chapter: "Grammar — Tense (Present Perfect)", type: "Fill in the blank", level: "चुनौती",
+          explain: "\"She\" singular है, इसलिए has आएगा — has just finished present perfect है, यानी काम अभी-अभी पूरा हुआ है और उसका परिणाम अब है (वह खेलने जा सकती है)। Just, has और finished (past participle) के बीच आता है।",
           notes: [
-            "Finish base form है; she के साथ अकेला finish नहीं आता।",
-            "Finishes रोज़ की आदत बताता है, 'just now' पूरी हुई क्रिया नहीं।",
-            "Finished yesterday समय को कल ले जाता है, जबकि just now अभी की बात है।",
-            "सही है — has finished अभी-अभी पूरी हुई क्रिया और उसका असर दिखाता है।"
+            "सही है — she के साथ has just finished; just बताता है कि काम अभी-अभी पूरा हुआ है।",
+            "Have I, you, we और they के साथ आता है; she singular के लिए has चाहिए।",
+            "Is के साथ finished जोड़कर यह present perfect नहीं बनता; अभी पूरे हुए काम के लिए has finished चाहिए।",
+            "Was past है और इस ढाँचे में नहीं आता; वर्तमान परिणाम दिखाने के लिए has just finished चाहिए।"
           ]
         },
         {
