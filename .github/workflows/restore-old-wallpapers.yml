@@ -1,0 +1,57 @@
+name: Restore old wallpapers (one-time)
+
+on:
+  push:
+    paths:
+      - ".github/workflows/restore-old-wallpapers.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  restore:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Restore img_* wallpapers from before deletion commit 372075a
+        run: |
+          set -euo pipefail
+          # Safety guard: abort unless current counts are exactly as verified
+          # (old img_* deleted, new wp_* 300+300 present).
+          img_images=$(find wallpapers/images -maxdepth 1 -name 'img_*.jpg' | wc -l)
+          img_thumbs=$(find wallpapers/thumbs -maxdepth 1 -name 'img_*.jpg' | wc -l)
+          wp_images=$(find wallpapers/images -maxdepth 1 -name 'wp_*.jpg' | wc -l)
+          wp_thumbs=$(find wallpapers/thumbs -maxdepth 1 -name 'wp_*.jpg' | wc -l)
+          echo "before: img images=$img_images img thumbs=$img_thumbs wp images=$wp_images wp thumbs=$wp_thumbs"
+          [ "$img_images" -eq 0 ]
+          [ "$img_thumbs" -eq 0 ]
+          [ "$wp_images" -eq 300 ]
+          [ "$wp_thumbs" -eq 300 ]
+          # Restore only the old img_* files from the parent of the
+          # deletion commit 372075afc5e06230d80c384cbf1d910b0b850a21.
+          git checkout 372075afc5e06230d80c384cbf1d910b0b850a21^ -- ':(glob)wallpapers/images/img_*.jpg' ':(glob)wallpapers/thumbs/img_*.jpg'
+          img_images=$(find wallpapers/images -maxdepth 1 -name 'img_*.jpg' | wc -l)
+          img_thumbs=$(find wallpapers/thumbs -maxdepth 1 -name 'img_*.jpg' | wc -l)
+          wp_images=$(find wallpapers/images -maxdepth 1 -name 'wp_*.jpg' | wc -l)
+          wp_thumbs=$(find wallpapers/thumbs -maxdepth 1 -name 'wp_*.jpg' | wc -l)
+          echo "after: img images=$img_images img thumbs=$img_thumbs wp images=$wp_images wp thumbs=$wp_thumbs"
+          [ "$img_images" -eq 200 ]
+          [ "$img_thumbs" -eq 200 ]
+          [ "$wp_images" -eq 300 ]
+          [ "$wp_thumbs" -eq 300 ]
+          git rm -q .github/workflows/restore-old-wallpapers.yml
+          git add wallpapers/images wallpapers/thumbs
+          # Verify staged changes are exactly 400 restored files + this workflow.
+          changed=$(git diff --cached --name-only | wc -l)
+          echo "staged changes=$changed"
+          [ "$changed" -eq 401 ]
+          # Verify every staged path is an img_* wallpaper or this workflow.
+          bad=$(git diff --cached --name-only | awk '!/^wallpapers\/(images|thumbs)\/img_[^/]+\.jpg$/ && !/^\.github\/workflows\/restore-old-wallpapers\.yml$/ {c++} END {print c+0}')
+          echo "unexpected staged paths=$bad"
+          [ "$bad" -eq 0 ]
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Restore old 200 wallpapers alongside 300 photographic (500 total)"
+          git push
